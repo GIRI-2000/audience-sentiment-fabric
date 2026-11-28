@@ -111,6 +111,33 @@ def stage(batch_id, notebook, name):
         print(f"[{status}] {notebook}.{name} {(end - start).total_seconds():.1f}s rows={ctx['rows']} {str(ctx['message'])[:200]}")
 
 
+NOTIFY_SCHEMA = T.StructType([
+    T.StructField("batch_id", T.StringType()), T.StructField("alert_kind", T.StringType()),
+    T.StructField("recipients", T.StringType()), T.StructField("subject", T.StringType()),
+    T.StructField("status", T.StringType()), T.StructField("provider_message_id", T.StringType()),
+    T.StructField("sent_ts", T.TimestampType())])
+
+
+def notify(batch_id, kind, items):
+    """Email an alert to the configured recipients via Azure Communication Services and log it to ops_notifications.
+
+    The ACS connection string is read from Key Vault at runtime and never printed. Never raises: a failed
+    notification is logged as FAILED so it cannot mask the original pipeline outcome."""
+    subject, text = alert_email_content(batch_id, kind, items, CFG.get("workspace_name", ""))
+    try:
+        conn = notebookutils.credentials.getSecret(CFG["key_vault_url"], CFG["acs_secret_name"])
+        ok, res = acs_send_email(conn, CFG["acs_sender"], CFG["alert_recipients"], subject, text)
+        del conn
+        status, mid = ("ACCEPTED" if ok else "FAILED"), (res if ok else "")
+        if not ok:
+            subject = subject + " | " + res[:200]
+    except Exception as ex:
+        status, mid, subject = "FAILED", "", subject + f" | {type(ex).__name__}: {str(ex)[:200]}"
+    _log("ops_notifications", NOTIFY_SCHEMA, [(batch_id, kind, ",".join(CFG.get("alert_recipients", [])), subject, status, mid, now())])
+    print(f"notification {kind}: {status} {mid}")
+    return status
+
+
 def dq_rules_for(table):
     rules = read("bronze", "cfg_dq_rules").where(F.col("table") == table).collect()
     return [r.asDict() for r in rules]

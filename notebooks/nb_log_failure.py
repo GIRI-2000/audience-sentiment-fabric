@@ -23,3 +23,8 @@ write(spark.createDataFrame([(batch_id, "PIPELINE_FAILED", msg, "critical", now(
                             "batch_id string, alert_type string, message string, severity string, raised_ts timestamp"),
       "gold", "ops_alerts", mode="append")
 print(msg)
+
+# %%
+first_error = (failed[0]["message"].splitlines()[0][:300] if failed else "no stage logged an error")
+notify(batch_id, "PIPELINE FAILED", [msg, f"First error: {first_error}",
+                                     "Recovery: fix the cause, then re-run pl_master with the same batch_id."])

@@ -225,4 +225,57 @@ def recurring_concerns(weekly_counts, min_weeks=3, window=4, min_mentions=2, wee
             trend = "rising" if last > first * 1.15 else "falling" if last < first * 0.85 else "stable"
             out[topic] = {"weeks_present": present, "trend": trend, "total": sum(vals)}
     return out
+def normalize_preference(text, taxonomy):
+    """Map a free-text preference to one preference_code from the fixed taxonomy, or 'other'.
+
+    taxonomy: list of {preference_code, keywords, priority}. The lowest priority number among matching
+    categories wins, so 'short, non-intrusive adverts' maps to fewer_ads rather than picture quality."""
+    t = " " + normalize_text(text) + " "
+    hits = [c for c in taxonomy if any(k in t for k in c["keywords"])]
+    if not hits:
+        return "other"
+    return min(hits, key=lambda c: c.get("priority", 100))["preference_code"]
+
+
+def parse_acs_connection_string(conn):
+    """'endpoint=https://x.communication.azure.com/;accesskey=...' -> (endpoint_host, access_key_b64)."""
+    parts = dict(p.split("=", 1) for p in conn.strip().strip(";").split(";") if "=" in p)
+    host = parts["endpoint"].split("//", 1)[-1].rstrip("/")
+    return host, parts["accesskey"]
+
+
+def acs_signed_headers(host, access_key_b64, path_and_query, body_bytes, date_str, method="POST"):
+    """HMAC-SHA256 headers for the Azure Communication Services REST API (no SDK needed)."""
+    import base64 as _b64
+    import hmac as _hmac
+    content_hash = _b64.b64encode(_hashlib.sha256(body_bytes).digest()).decode()
+    to_sign = f"POST\n{path_and_query}\n{date_str};{host};{content_hash}"
+    sig = _b64.b64encode(_hmac.new(_b64.b64decode(access_key_b64), to_sign.encode(), _hashlib.sha256).digest()).decode()
+    return {"x-ms-date": date_str, "x-ms-content-sha256": content_hash, "host": host,
+            "Authorization": f"HMAC-SHA256 SignedHeaders=x-ms-date;host;x-ms-content-sha256&Signature={sig}",
+            "Content-Type": "application/json"}
+
+
+def acs_send_email(conn, sender, recipients, subject, text, html=None, timeout=30):
+    """Send an email through Azure Communication Services Email. Returns (ok, message_id_or_error)."""
+    import email.utils as _eu
+    import requests as _rq
+    host, key = parse_acs_connection_string(conn)
+    pq = "/emails:send?api-version=2023-03-31"
+    body = _json.dumps({"senderAddress": sender, "recipients": {"to": [{"address": r} for r in recipients]},
+                        "content": {"subject": subject, "plainText": text, **({"html": html} if html else {})}}).encode()
+    headers = acs_signed_headers(host, key, pq, body, _eu.formatdate(usegmt=True))
+    r = _rq.post(f"https://{host}{pq}", data=body, headers=headers, timeout=timeout)
+    if r.status_code == 202:
+        return True, r.json().get("id", "")
+    return False, f"HTTP {r.status_code}: {r.text[:300]}"
+
+
+def alert_email_content(batch_id, kind, items, workspace_name):
+    """Subject and plain-text body for an alert email (pure, testable)."""
+    subject = f"[Audience Sentiment] {kind} - batch {batch_id} ({len(items)} item{'s' if len(items) != 1 else ''})"
+    lines = [f"Workspace: {workspace_name}", f"Batch: {batch_id}", f"Alert type: {kind}", ""]
+    lines += [f"- {i}" for i in items]
+    lines += ["", "Details: ops_alerts, ops_dq_results and ops_run_log in lh_gold, and the 'Data quality & ops' report page."]
+    return subject, "\n".join(lines)
 # ---- end transforms.py ----

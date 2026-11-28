@@ -51,16 +51,27 @@ If the model refresh fails with `Invalid object name 'dbo.<table>'`, a new gold 
 * `ops_recon_log`: per batch and source, new files, rows landed, duplicates removed, quarantined, inserted and updated rows, AI calls, cache hits and tokens.
 * `ops_dq_results`: per rule, rows checked and failed, pass rate and status (`PASS` / `WARN` / `FAIL`).
 * `ops_alerts`: missing survey weeks, unknown survey layouts, pipeline failures.
+* **Email alerts** go to the addresses in `config/environment.json` (`alert_recipients`) from the Azure Communication Services sender `acs_sender`: one email when `pl_master` fails (from `nb_log_failure`) and one per run listing that batch's alerts, failed DQ rules and AI exceptions (from `nb_evidence`). Every attempt is logged in `ops_notifications` with status and provider message id.
+* To change recipients: edit `alert_recipients`, then run `python 03_deploy_items.py`.
 
 ## Secrets
 
-The Azure OpenAI key is only in Key Vault (`aoai-key`). To rotate it:
+The Azure OpenAI key (`aoai-key`) and the email connection string (`acs-connection-string`) are only in Key Vault. To rotate the OpenAI key:
 
 ```powershell
 $k = az cognitiveservices account keys regenerate -n aoai-audsent-giri -g rg-audience-sentiment --key-name key1 --query key1 -o tsv; az keyvault secret set --vault-name kv-audsent-sqayl5 -n aoai-key --value $k | Out-Null; Remove-Variable k
 ```
 
 Notebooks read the latest version at runtime, so nothing else changes.
+
+## Source control
+
+* Code repository: `https://github.com/GIRI-2000/audience-sentiment-fabric` (private). Push from this folder with `git push`; run `python deploy/scan_secrets.py` first (it checks the working tree and the full history for the real keys and key-like strings).
+* **Fabric Git integration (manual, one time).** Fabric connects to GitHub with a fine-grained personal access token that only the repo owner should create and enter. Steps:
+  1. GitHub > Settings > Developer settings > Fine-grained tokens: create a token for `audience-sentiment-fabric` with *Contents: Read and write*.
+  2. Fabric > `WS_Audience_Sentiment_Analytics` > Workspace settings > Git integration > GitHub: add the account with that token, choose repo `audience-sentiment-fabric`, branch `main`, folder `/fabric`.
+  3. Choose **Commit to Git** (workspace to repo) for the first sync, so Fabric writes the notebooks, pipeline, semantic model and report as item folders under `/fabric`.
+  The script-based deployment in `deploy/` keeps working alongside it; the `notebooks/*.py` sources remain the reviewed source of truth.
 
 ## Tests
 

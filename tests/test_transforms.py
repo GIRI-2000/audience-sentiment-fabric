@@ -134,3 +134,55 @@ def test_recurring_concerns_share_threshold():
     totals = dict(zip(w, [20, 20, 20, 20]))
     out = t.recurring_concerns(counts, min_mentions=3, week_totals=totals, min_share=0.2)
     assert set(out) == {"ads"}
+
+
+def test_acs_connection_string_parsing():
+    host, key = t.parse_acs_connection_string("endpoint=https://acs-x.unitedstates.communication.azure.com/;accesskey=QUJDRA==")
+    assert host == "acs-x.unitedstates.communication.azure.com" and key == "QUJDRA=="
+
+
+def test_acs_signature_is_deterministic_and_signs_host_date_and_body():
+    import base64, hashlib, hmac
+    key = base64.b64encode(b"secret-key-for-test").decode()
+    body = b'{"a":1}'
+    h = t.acs_signed_headers("acs-x.communication.azure.com", key, "/emails:send?api-version=2023-03-31", body,
+                             "Sat, 28 Nov 2026 17:00:00 GMT")
+    content_hash = base64.b64encode(hashlib.sha256(body).digest()).decode()
+    expected = base64.b64encode(hmac.new(b"secret-key-for-test",
+                                         ("POST\n/emails:send?api-version=2023-03-31\nSat, 28 Nov 2026 17:00:00 GMT;"
+                                          f"acs-x.communication.azure.com;{content_hash}").encode(), hashlib.sha256).digest()).decode()
+    assert h["x-ms-content-sha256"] == content_hash
+    assert h["Authorization"].endswith("Signature=" + expected)
+    assert "SignedHeaders=x-ms-date;host;x-ms-content-sha256" in h["Authorization"]
+
+
+def test_alert_email_content():
+    subject, body = t.alert_email_content("B03", "PIPELINE FAILED", ["stage nb_silver.viewing failed"], "WS")
+    assert subject == "[Audience Sentiment] PIPELINE FAILED - batch B03 (1 item)"
+    assert "- stage nb_silver.viewing failed" in body and "Batch: B03" in body
+
+
+PREF_TAX = json.loads((ROOT / "config" / "cfg_preference_taxonomy.json").read_text())
+
+
+@pytest.mark.parametrize("text,code", [
+    ("short, non-intrusive adverts", "fewer_ads"),
+    ("4K picture quality", "picture_quality"),
+    ("Stunning HDR on my TV", "picture_quality"),
+    ("live football coverage", "live_sports"),
+    ("more original documentaries", "original_new_content"),
+    ("personalised rows on the home page", "personalised_recommendations"),
+    ("subtitle options", "subtitles_audio"),
+    ("clear and simple billing", "fair_price"),
+    ("friendly support agent", "helpful_support"),
+    ("works on all my devices", "multi_device"),
+    ("streams start instantly", "reliable_playback"),
+    ("a purple logo", "other"),
+])
+def test_normalize_preference(text, code):
+    assert t.normalize_preference(text, PREF_TAX) == code
+
+
+def test_preference_taxonomy_codes_unique():
+    codes = [c["preference_code"] for c in PREF_TAX]
+    assert len(codes) == len(set(codes)) == 10

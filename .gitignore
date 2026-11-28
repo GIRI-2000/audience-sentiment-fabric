@@ -9,3 +9,4 @@ data_generator/output/
 notebooks/build/
 deploy/libs/
 evidence/scenario_state.json
+config/environment.local.json

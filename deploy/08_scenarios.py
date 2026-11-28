@@ -41,7 +41,7 @@ def run_pipeline(batch, **params):
     acts = requests.post(f"{f.API}/workspaces/{WS}/datapipelines/pipelineruns/{res['id']}/queryactivityruns", headers=f._h(),
                          json={"filters": [], "orderBy": [{"orderBy": "ActivityRunStart", "order": "ASC"}],
                                "lastUpdatedAfter": "2026-01-01T00:00:00Z", "lastUpdatedBefore": "2027-12-31T00:00:00Z"}).json()
-    out = {"batch": batch, "params": params, "status": res.get("status"), "minutes": round((time.time() - t0) / 60, 1),
+    out = {"batch": batch, "run_id": res.get("id"), "params": params, "status": res.get("status"), "minutes": round((time.time() - t0) / 60, 1),
            "failureReason": (res.get("failureReason") or {}).get("message", "")[:400],
            "activities": [(a["activityName"], a["status"]) for a in acts.get("value", [])]}
     print(json.dumps(out, indent=1))
@@ -54,6 +54,8 @@ def ai_exceptions():
 
 
 step = sys.argv[1]
+FAILB = sys.argv[2] if len(sys.argv) > 2 else "B03-FAIL"
+SUF = "" if FAILB == "B03-FAIL" else "_" + FAILB
 if step == "b02":
     subprocess.run([sys.executable, "02_upload.py", "batch2"], check=True, cwd=ROOT / "deploy")
     state["b02_run1"] = run_pipeline("B02", simulate_api_failure_pct=0.3)
@@ -73,16 +75,18 @@ elif step == "fail":
     rules.append({"rule_id": "BROKEN_RULE", "table": "slv_viewing", "column": "watch_minutes", "rule_type": "regexp_typo",
                   "params": {}, "severity": "error", "action": "quarantine", "description": "deliberately invalid rule type"})
     f.onelake_put(cfg["workspace_name"], "lh_bronze", "config/cfg_dq_rules.json", json.dumps(rules).encode())
-    state["fail_run"] = run_pipeline("B03-FAIL")
+    state["fail_run" + SUF] = run_pipeline(FAILB)
     rl = read_table("gold", "ops_run_log").to_pylist()
-    state["fail_run_log"] = [{k: r[k] for k in ("batch_id", "notebook", "stage", "status", "message")} for r in rl
-                             if r["batch_id"] == "B03-FAIL" and r["status"] == "FAILED"]
+    state["fail_run_log" + SUF] = [{k: r[k] for k in ("batch_id", "notebook", "stage", "status", "message")} for r in rl
+                             if r["batch_id"] == FAILB and r["status"] == "FAILED"]
     al = read_table("gold", "ops_alerts").to_pylist()
-    state["fail_alerts"] = [{k: r[k] for k in ("batch_id", "alert_type", "message")} for r in al if r["batch_id"] == "B03-FAIL"]
+    state["fail_alerts" + SUF] = [{k: r[k] for k in ("batch_id", "alert_type", "message")} for r in al if r["batch_id"] == FAILB]
     save()
 elif step == "recover":
     f.onelake_put(cfg["workspace_name"], "lh_bronze", "config/cfg_dq_rules.json", (ROOT / "config" / "cfg_dq_rules.json").read_bytes())
-    state["recover_run"] = run_pipeline("B03-FAIL")
+    state["recover_run" + SUF] = run_pipeline(FAILB)
+    nt = read_table("gold", "ops_notifications")
+    state["notifications" + SUF] = [] if nt is None else [{k: str(r[k]) for k in ("batch_id", "alert_kind", "recipients", "subject", "status", "provider_message_id", "sent_ts")} for r in nt.to_pylist() if r["batch_id"] == FAILB]
     save()
 elif step == "notes":
     lines = ["## 2.8 Failure, recovery and idempotency drills", ""]
@@ -126,6 +130,16 @@ elif step == "notes":
     if rr:
         lines += ["", f"**Recovery.** The correct config was restored and the same batch id was re-run. Pipeline status: **{rr['status']}** "
                   f"({rr['minutes']} min). Activities: " + ", ".join(f"{a} {s}" for a, s in rr["activities"]) + "."]
+    f4, r4, n4 = state.get("fail_run_B04-ALERT"), state.get("recover_run_B04-ALERT"), state.get("notifications_B04-ALERT") or []
+    if f4:
+        lines += ["", "## 2.9 Alert emails (drill B04-ALERT)", "",
+                  "Alerts are emailed to the owner's signed-in account through Azure Communication Services and logged in `ops_notifications`. "
+                  f"The bad-config drill was repeated as batch B04-ALERT: first run **{f4['status']}** (run id {f4.get('run_id', 'n/a')}), "
+                  f"then config restored and the same batch re-run: **{r4['status'] if r4 else 'not run'}**.", "",
+                  "| sent_ts (UTC) | alert_kind | status | subject | provider_message_id |", "|---|---|---|---|---|"]
+        lines += [f"| {n['sent_ts'][:19]} | {n['alert_kind']} | {n['status']} | {n['subject'].replace('|', '/')} | {n['provider_message_id']} |" for n in n4]
+        lines += ["", "`ACCEPTED` = Azure Communication Services accepted the email for delivery (HTTP 202). Giri confirmed at 23:22 IST (inbox screenshot) that the smoke-test email (22:59 IST) and the PIPELINE FAILED email (23:13 IST) arrived in the Inbox, not spam."]
+        nums["alerts"] = {"summary": f"failure and data-quality alert emails sent and logged ({len(n4)} notifications)"}
     (ROOT / "evidence" / "scenario_notes.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (ROOT / "evidence" / "scenario_numbers.json").write_text(json.dumps(nums, indent=1))
     print("\n".join(lines))

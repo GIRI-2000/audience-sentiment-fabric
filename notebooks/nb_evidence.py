@@ -118,6 +118,10 @@ with stage(batch_id, NB, "collect_evidence") as st:
     ev["satisfaction_by_segment_week"] = rows(read("gold", "agg_viewer_satisfaction").select(
         "week_start", "segment_key", "satisfaction_score", "avg_sentiment", "avg_csat", "completion_rate", "buffering_per_view", "nps")
         .orderBy("week_start", "segment_key"), 40)
+    ev["preferences"] = rows(lambda: read("gold", "fact_feedback_preference").join(read("gold", "dim_preference"), "preference_code")
+                             .groupBy("preference_code", "preference_name").count().orderBy(F.col("count").desc()), 20)
+    ev["preference_examples"] = rows(lambda: read("gold", "fact_feedback_preference").select("preference_text", "preference_code")
+                                     .dropDuplicates(["preference_code"]).orderBy("preference_code"), 20)
     ev["recurring_concerns"] = rows(read("gold", "agg_recurring_concerns").orderBy(F.col("negative_mentions_total").desc()), 20)
     ev["segment_insights_sample"] = rows(read("gold", "agg_segment_insights").orderBy(F.col("week_start").desc()).select(
         "week_start", "segment_key", "feedback_items", "avg_sentiment", "summary", "top_issues_text"), 6)
@@ -128,4 +132,23 @@ with stage(batch_id, NB, "collect_evidence") as st:
     st["rows"] = len(counts)
 
 print(payload[:3000])
+
+# %% [markdown]
+# ## Alert notification
+# Email the batch's data-quality and exception alerts (ops_alerts, failed DQ rules, AI exceptions) to the
+# configured recipients. Every attempt is logged to ops_notifications.
+
+# %%
+with stage(batch_id, NB, "notify_alerts") as st:
+    items = [f"{r.alert_type}: {r.message}" for r in read("gold", "ops_alerts").where(F.col("batch_id") == batch_id)
+             .select("alert_type", "message").distinct().collect()]
+    items += [f"DQ rule {r.rule_id} on {r.table_name}: {r.rows_failed} of {r.rows_checked} rows failed"
+              for r in read("gold", "ops_dq_results").where((F.col("batch_id") == batch_id) & (F.col("status") == "FAIL"))
+              .select("rule_id", "table_name", "rows_failed", "rows_checked").dropDuplicates(["rule_id"]).collect()]
+    if exists("silver", "ai_exceptions"):
+        n_exc = read("silver", "ai_exceptions").where(F.col("batch_id") == batch_id).select("item_id").distinct().count()
+        if n_exc:
+            items.append(f"AI enrichment: {n_exc} items failed after retries (logged in ai_exceptions; retried next run)")
+    st["rows"] = len(items)
+    st["message"] = notify(batch_id, "Data quality alerts", items) if items else "nothing to notify"
 notebookutils.notebook.exit(json.dumps({"batch_id": batch_id}))

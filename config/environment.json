@@ -26,5 +26,10 @@
   },
   "pipeline_id": "e95b7d79-45c8-472c-a985-e75f1a233134",
   "semantic_model_id": "0a13217d-248c-4be2-84fd-ab6d731775d4",
-  "report_id": "c256af88-05bc-4227-906c-a52dd688edd8"
+  "report_id": "c256af88-05bc-4227-906c-a52dd688edd8",
+  "alert_recipients": [
+    "<set in config/environment.local.json (not committed)>"
+  ],
+  "acs_secret_name": "acs-connection-string",
+  "acs_sender": "DoNotReply@e7787131-b8d2-4b9a-93a3-f4f279b2ebbb.azurecomm.net"
 }

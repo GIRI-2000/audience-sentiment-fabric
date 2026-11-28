@@ -14,6 +14,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 NBDIR = ROOT / "notebooks"
 cfg_path = ROOT / "config" / "environment.json"
 cfg = json.loads(cfg_path.read_text())
+_local = ROOT / "config" / "environment.local.json"  # personal settings (alert recipients) kept out of Git
+if _local.exists():
+    cfg.update(json.loads(_local.read_text()))
 WS = cfg["workspace_id"]
 LHS = cfg["lakehouses"]
 
@@ -22,7 +25,8 @@ NOTEBOOKS = {  # name -> default lakehouse
     "nb_gold": "lh_gold", "nb_evidence": "lh_gold", "nb_log_failure": "lh_gold"}
 
 PUBLIC_ENV = {k: cfg[k] for k in ("aoai_endpoint", "aoai_api_version", "aoai_sentiment_deployment",
-                                  "aoai_summary_deployment", "key_vault_url", "key_vault_secret_name")}
+                                  "aoai_summary_deployment", "key_vault_url", "key_vault_secret_name",
+                                  "acs_secret_name", "acs_sender", "alert_recipients", "workspace_name")}
 
 
 def include_source():
@@ -134,4 +138,6 @@ if __name__ == "__main__":
     ids = deploy_notebooks()
     cfg["notebooks"] = ids
     cfg["pipeline_id"] = deploy_pipeline(ids)
-    cfg_path.write_text(json.dumps(cfg, indent=2))
+    saved = json.loads(cfg_path.read_text())
+    saved.update({"notebooks": ids, "pipeline_id": cfg["pipeline_id"]})
+    cfg_path.write_text(json.dumps(saved, indent=2))
