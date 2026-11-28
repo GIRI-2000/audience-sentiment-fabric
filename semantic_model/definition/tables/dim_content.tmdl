@@ -1,0 +1,73 @@
+table dim_content
+	lineageTag: 1f6a75b6-4e11-538b-843a-c89a1f6de824
+	sourceLineageTag: [dbo].[dim_content]
+
+	column content_id
+		dataType: string
+		lineageTag: 0c26c557-b1dd-5f2b-a79d-9f22855e62db
+		sourceLineageTag: content_id
+		summarizeBy: none
+		sourceColumn: content_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: eaea2f2d-14b3-5799-9cd7-64e7e99dde1b
+		sourceLineageTag: title
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column genre
+		dataType: string
+		lineageTag: cc62f11f-c7f9-56bc-a077-1db702898685
+		sourceLineageTag: genre
+		summarizeBy: none
+		sourceColumn: genre
+
+		annotation SummarizationSetBy = Automatic
+
+	column content_type
+		dataType: string
+		lineageTag: 55482394-c4ed-5b0a-9310-2c7f0e02bc40
+		sourceLineageTag: content_type
+		summarizeBy: none
+		sourceColumn: content_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column release_year
+		dataType: int64
+		lineageTag: 321495a1-1521-54ef-b137-91583a4918e2
+		sourceLineageTag: release_year
+		summarizeBy: sum
+		sourceColumn: release_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_min
+		dataType: int64
+		lineageTag: bfab9fbf-39e1-5745-80ce-06b4e3059611
+		sourceLineageTag: duration_min
+		summarizeBy: sum
+		sourceColumn: duration_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_original
+		dataType: boolean
+		lineageTag: ade07c08-61ea-55e3-81a6-b6ac8e3048e9
+		sourceLineageTag: is_original
+		summarizeBy: none
+		sourceColumn: is_original
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_content = entity
+		mode: directLake
+		source
+			entityName: dim_content
+			schemaName: dbo
+			expressionSource: DatabaseQuery

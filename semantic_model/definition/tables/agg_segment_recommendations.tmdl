@@ -1,0 +1,74 @@
+table agg_segment_recommendations
+	lineageTag: b80e4ff0-425e-512a-853f-ae470f724e0a
+	sourceLineageTag: [dbo].[agg_segment_recommendations]
+
+	column week_start
+		dataType: dateTime
+		lineageTag: 1b2171e1-40f4-5bc2-b4c8-09b68a26467d
+		sourceLineageTag: week_start
+		summarizeBy: none
+		sourceColumn: week_start
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_key
+		dataType: string
+		lineageTag: fc381b9b-a5f6-5c43-84ca-432e679a0f3a
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		lineageTag: 9cc750c5-8a20-5ab1-bc9f-b46f2c439feb
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: 994cb9ed-9fad-5bba-b6cb-c0212ed7361a
+		sourceLineageTag: action
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	column owner_team
+		dataType: string
+		lineageTag: 1869598c-b1b8-500f-ab09-9a14c255ba3f
+		sourceLineageTag: owner_team
+		summarizeBy: none
+		sourceColumn: owner_team
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority
+		dataType: string
+		lineageTag: c9ca25e9-0d94-58a1-bcaa-c9d06445e331
+		sourceLineageTag: priority
+		summarizeBy: none
+		sourceColumn: priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column rationale
+		dataType: string
+		lineageTag: 6ffce6bc-1f91-5671-9529-aca2464ba840
+		sourceLineageTag: rationale
+		summarizeBy: none
+		sourceColumn: rationale
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_segment_recommendations = entity
+		mode: directLake
+		source
+			entityName: agg_segment_recommendations
+			schemaName: dbo
+			expressionSource: DatabaseQuery

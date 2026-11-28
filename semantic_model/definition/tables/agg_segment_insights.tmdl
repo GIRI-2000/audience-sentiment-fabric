@@ -1,0 +1,101 @@
+table agg_segment_insights
+	lineageTag: 9368a27b-0e13-5cf1-9bdb-8d9b24d86397
+	sourceLineageTag: [dbo].[agg_segment_insights]
+
+	column week_start
+		dataType: dateTime
+		lineageTag: 9e83c2e5-9c88-5b50-81a0-818354ab2a09
+		sourceLineageTag: week_start
+		summarizeBy: none
+		sourceColumn: week_start
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_key
+		dataType: string
+		lineageTag: 16de5b69-15ca-556d-b002-b073656b5672
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column feedback_items
+		dataType: int64
+		lineageTag: a9fc79c9-237b-58a2-a4c6-cb1b776f3bc8
+		sourceLineageTag: feedback_items
+		summarizeBy: sum
+		sourceColumn: feedback_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_sentiment
+		dataType: double
+		lineageTag: 6de6e708-bce5-5706-93e8-902926b63f43
+		sourceLineageTag: avg_sentiment
+		summarizeBy: sum
+		sourceColumn: avg_sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_negative
+		dataType: double
+		lineageTag: 9dc24657-f294-5afa-afcf-40f43466a514
+		sourceLineageTag: pct_negative
+		summarizeBy: sum
+		sourceColumn: pct_negative
+
+		annotation SummarizationSetBy = Automatic
+
+	column summary
+		dataType: string
+		lineageTag: d99cc8dd-2cad-5a16-82d8-1c8b96fb811f
+		sourceLineageTag: summary
+		summarizeBy: none
+		sourceColumn: summary
+
+		annotation SummarizationSetBy = Automatic
+
+	column recommendations_json
+		dataType: string
+		lineageTag: 985b9f7f-0749-5a1e-841a-4ec7a9c08a3f
+		sourceLineageTag: recommendations_json
+		summarizeBy: none
+		sourceColumn: recommendations_json
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: df5baffe-7e65-576a-b25f-2af4558bae5e
+		sourceLineageTag: model
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		lineageTag: cc7d8251-e8b7-58db-bcaa-cd1f3d5e8a43
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column top_issues_text
+		dataType: string
+		lineageTag: 2acaa3b0-c718-5982-b62b-024494668f8c
+		sourceLineageTag: top_issues_text
+		summarizeBy: none
+		sourceColumn: top_issues_text
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_segment_insights = entity
+		mode: directLake
+		source
+			entityName: agg_segment_insights
+			schemaName: dbo
+			expressionSource: DatabaseQuery

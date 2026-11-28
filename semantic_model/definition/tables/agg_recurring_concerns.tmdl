@@ -1,0 +1,82 @@
+table agg_recurring_concerns
+	lineageTag: 757ce0cc-8812-534b-bbf7-63b11bdb3547
+	sourceLineageTag: [dbo].[agg_recurring_concerns]
+
+	column topic_code
+		dataType: string
+		lineageTag: b5858c00-ad4b-5969-a84c-5b9f9b07be39
+		sourceLineageTag: topic_code
+		summarizeBy: none
+		sourceColumn: topic_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column topic_name
+		dataType: string
+		lineageTag: 373dbadc-919d-5bcc-ad06-ce4e2710cfad
+		sourceLineageTag: topic_name
+		summarizeBy: none
+		sourceColumn: topic_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column negative_mentions_total
+		dataType: int64
+		lineageTag: a4a98db4-0210-5a3e-aa98-cf29fb509613
+		sourceLineageTag: negative_mentions_total
+		summarizeBy: sum
+		sourceColumn: negative_mentions_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column negative_mentions_last_week
+		dataType: int64
+		lineageTag: 64a0f2a3-78a2-5625-b648-853de7c8aec5
+		sourceLineageTag: negative_mentions_last_week
+		summarizeBy: sum
+		sourceColumn: negative_mentions_last_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column weeks_present_last4
+		dataType: int64
+		lineageTag: f222f053-7ca9-5237-a55e-25dc2f1024ac
+		sourceLineageTag: weeks_present_last4
+		summarizeBy: sum
+		sourceColumn: weeks_present_last4
+
+		annotation SummarizationSetBy = Automatic
+
+	column trend
+		dataType: string
+		lineageTag: 44df6bd1-1002-5c3e-b21c-7865140a2def
+		sourceLineageTag: trend
+		summarizeBy: none
+		sourceColumn: trend
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_recurring
+		dataType: boolean
+		lineageTag: f161a9df-78f0-578e-b55e-8bb74f15b43c
+		sourceLineageTag: is_recurring
+		summarizeBy: none
+		sourceColumn: is_recurring
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_evidence
+		dataType: string
+		lineageTag: 2741cb06-859f-500f-b74f-ed28ce3169ef
+		sourceLineageTag: sample_evidence
+		summarizeBy: none
+		sourceColumn: sample_evidence
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_recurring_concerns = entity
+		mode: directLake
+		source
+			entityName: agg_recurring_concerns
+			schemaName: dbo
+			expressionSource: DatabaseQuery

@@ -1,0 +1,436 @@
+{
+ "config": "{\"version\": \"5.43\", \"activeSectionIndex\": 0, \"linguisticSchemaSyncVersion\": 0, \"objects\": {}}",
+ "layoutOptimization": 0,
+ "resourcePackages": [],
+ "sections": [
+  {
+   "name": "ReportSection0",
+   "displayName": "Overview",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "ordinal": 0,
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 5,
+     "z": 1,
+     "width": 900,
+     "height": 40,
+     "config": "{\"name\": \"v001\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 5, \"z\": 1, \"width\": 900, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Viewer Experience & Audience Sentiment - Overview\", \"textStyle\": {\"fontSize\": \"14pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 1060,
+     "y": 5,
+     "z": 2,
+     "width": 200,
+     "height": 80,
+     "config": "{\"name\": \"v002\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 5, \"z\": 2, \"width\": 200, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_segment.segment_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_segment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"segment_name\"}, \"Name\": \"dim_segment.segment_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Segment'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 95,
+     "z": 3,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v003\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 95, \"z\": 3, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_feedback_sentiment.Satisfaction Score\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Satisfaction Score\"}, \"Name\": \"fact_feedback_sentiment.Satisfaction Score\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 178,
+     "y": 95,
+     "z": 4,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v004\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 178, \"y\": 95, \"z\": 4, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_feedback_sentiment.Avg Sentiment\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Avg Sentiment\"}, \"Name\": \"fact_feedback_sentiment.Avg Sentiment\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 336,
+     "y": 95,
+     "z": 5,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v005\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 95, \"z\": 5, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_feedback_sentiment.% Negative\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"% Negative\"}, \"Name\": \"fact_feedback_sentiment.% Negative\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 494,
+     "y": 95,
+     "z": 6,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v006\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 494, \"y\": 95, \"z\": 6, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_viewing_activity.Watch Hours\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_viewing_activity\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Watch Hours\"}, \"Name\": \"fact_viewing_activity.Watch Hours\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 652,
+     "y": 95,
+     "z": 7,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v007\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 652, \"y\": 95, \"z\": 7, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_survey_response.Avg CSAT\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_survey_response\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Avg CSAT\"}, \"Name\": \"fact_survey_response.Avg CSAT\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 810,
+     "y": 95,
+     "z": 8,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v008\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 810, \"y\": 95, \"z\": 8, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_survey_response.NPS\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_survey_response\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"NPS\"}, \"Name\": \"fact_survey_response.NPS\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 968,
+     "y": 95,
+     "z": 9,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v009\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 968, \"y\": 95, \"z\": 9, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_feedback_sentiment.Feedback Items\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Feedback Items\"}, \"Name\": \"fact_feedback_sentiment.Feedback Items\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 1126,
+     "y": 95,
+     "z": 10,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v010\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1126, \"y\": 95, \"z\": 10, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_feedback_sentiment.Needs Review\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Needs Review\"}, \"Name\": \"fact_feedback_sentiment.Needs Review\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 200,
+     "z": 11,
+     "width": 620,
+     "height": 250,
+     "config": "{\"name\": \"v011\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 200, \"z\": 11, \"width\": 620, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.week_start\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_feedback_sentiment.Satisfaction Score\"}], \"Series\": [{\"queryRef\": \"dim_segment.segment_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"dim_segment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_start\"}, \"Name\": \"dim_date.week_start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Satisfaction Score\"}, \"Name\": \"fact_feedback_sentiment.Satisfaction Score\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"segment_name\"}, \"Name\": \"dim_segment.segment_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Satisfaction score by week and segment'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 660,
+     "y": 200,
+     "z": 12,
+     "width": 600,
+     "height": 250,
+     "config": "{\"name\": \"v012\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 200, \"z\": 12, \"width\": 600, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_topic.topic_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_feedback_topic.Negative Topic Mentions\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_topic\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_feedback_topic\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"topic_name\"}, \"Name\": \"dim_topic.topic_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Negative Topic Mentions\"}, \"Name\": \"fact_feedback_topic.Negative Topic Mentions\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Negative mentions by topic'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 465,
+     "z": 13,
+     "width": 1240,
+     "height": 240,
+     "config": "{\"name\": \"v013\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 465, \"z\": 13, \"width\": 1240, \"height\": 240}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"agg_segment_insights.week_start\"}, {\"queryRef\": \"agg_segment_insights.segment_key\"}, {\"queryRef\": \"agg_segment_insights.summary\"}, {\"queryRef\": \"agg_segment_insights.top_issues_text\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"agg_segment_insights\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_start\"}, \"Name\": \"agg_segment_insights.week_start\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"segment_key\"}, \"Name\": \"agg_segment_insights.segment_key\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"summary\"}, \"Name\": \"agg_segment_insights.summary\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"top_issues_text\"}, \"Name\": \"agg_segment_insights.top_issues_text\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'AI weekly segment summaries'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  },
+  {
+   "name": "ReportSection1",
+   "displayName": "Sentiment trend by segment",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "ordinal": 1,
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 5,
+     "z": 14,
+     "width": 900,
+     "height": 40,
+     "config": "{\"name\": \"v014\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 5, \"z\": 14, \"width\": 900, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Sentiment trend by segment\", \"textStyle\": {\"fontSize\": \"14pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 1060,
+     "y": 5,
+     "z": 15,
+     "width": 200,
+     "height": 80,
+     "config": "{\"name\": \"v015\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 5, \"z\": 15, \"width\": 200, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_subscriber.region\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_subscriber\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"region\"}, \"Name\": \"dim_subscriber.region\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Region'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 95,
+     "z": 16,
+     "width": 820,
+     "height": 300,
+     "config": "{\"name\": \"v016\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 95, \"z\": 16, \"width\": 820, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.week_start\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_feedback_sentiment.Avg Sentiment\"}], \"Series\": [{\"queryRef\": \"dim_segment.segment_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"dim_segment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_start\"}, \"Name\": \"dim_date.week_start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Avg Sentiment\"}, \"Name\": \"fact_feedback_sentiment.Avg Sentiment\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"segment_name\"}, \"Name\": \"dim_segment.segment_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average sentiment score (-1..1) by week'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 860,
+     "y": 95,
+     "z": 17,
+     "width": 400,
+     "height": 300,
+     "config": "{\"name\": \"v017\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 860, \"y\": 95, \"z\": 17, \"width\": 400, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_segment.segment_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_feedback_sentiment.% Negative\"}, {\"queryRef\": \"fact_feedback_sentiment.% Positive\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_segment\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"segment_name\"}, \"Name\": \"dim_segment.segment_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"% Negative\"}, \"Name\": \"fact_feedback_sentiment.% Negative\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"% Positive\"}, \"Name\": \"fact_feedback_sentiment.% Positive\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'% negative vs % positive by segment'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 410,
+     "z": 18,
+     "width": 620,
+     "height": 290,
+     "config": "{\"name\": \"v018\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 410, \"z\": 18, \"width\": 620, \"height\": 290}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_subscriber.region\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_feedback_sentiment.Avg Sentiment\"}], \"Series\": [{\"queryRef\": \"dim_segment.segment_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_subscriber\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"dim_segment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"region\"}, \"Name\": \"dim_subscriber.region\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Avg Sentiment\"}, \"Name\": \"fact_feedback_sentiment.Avg Sentiment\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"segment_name\"}, \"Name\": \"dim_segment.segment_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average sentiment by region and segment'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 660,
+     "y": 410,
+     "z": 19,
+     "width": 600,
+     "height": 290,
+     "config": "{\"name\": \"v019\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 410, \"z\": 19, \"width\": 600, \"height\": 290}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_feedback_sentiment.doc_type\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_feedback_sentiment.Feedback Items\"}], \"Series\": [{\"queryRef\": \"fact_feedback_sentiment.sentiment\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"doc_type\"}, \"Name\": \"fact_feedback_sentiment.doc_type\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Feedback Items\"}, \"Name\": \"fact_feedback_sentiment.Feedback Items\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sentiment\"}, \"Name\": \"fact_feedback_sentiment.sentiment\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Feedback by document type and sentiment'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  },
+  {
+   "name": "ReportSection2",
+   "displayName": "Drivers & complaints",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "ordinal": 2,
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 5,
+     "z": 20,
+     "width": 900,
+     "height": 40,
+     "config": "{\"name\": \"v020\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 5, \"z\": 20, \"width\": 900, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Experience drivers, complaints and recurring concerns\", \"textStyle\": {\"fontSize\": \"14pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 55,
+     "z": 21,
+     "width": 620,
+     "height": 260,
+     "config": "{\"name\": \"v021\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 55, \"z\": 21, \"width\": 620, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"agg_recurring_concerns.topic_name\"}, {\"queryRef\": \"Sum(agg_recurring_concerns.negative_mentions_total)\"}, {\"queryRef\": \"Sum(agg_recurring_concerns.weeks_present_last4)\"}, {\"queryRef\": \"agg_recurring_concerns.trend\"}, {\"queryRef\": \"agg_recurring_concerns.is_recurring\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"agg_recurring_concerns\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"topic_name\"}, \"Name\": \"agg_recurring_concerns.topic_name\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"negative_mentions_total\"}}, \"Function\": 0}, \"Name\": \"Sum(agg_recurring_concerns.negative_mentions_total)\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"weeks_present_last4\"}}, \"Function\": 0}, \"Name\": \"Sum(agg_recurring_concerns.weeks_present_last4)\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"trend\"}, \"Name\": \"agg_recurring_concerns.trend\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"is_recurring\"}, \"Name\": \"agg_recurring_concerns.is_recurring\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Recurring concerns (auto-detected)'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 660,
+     "y": 55,
+     "z": 22,
+     "width": 600,
+     "height": 260,
+     "config": "{\"name\": \"v022\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 55, \"z\": 22, \"width\": 600, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"agg_segment_recommendations.priority\"}, {\"queryRef\": \"agg_segment_recommendations.owner_team\"}, {\"queryRef\": \"agg_segment_recommendations.segment_key\"}, {\"queryRef\": \"agg_segment_recommendations.action\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"agg_segment_recommendations\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"priority\"}, \"Name\": \"agg_segment_recommendations.priority\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"owner_team\"}, \"Name\": \"agg_segment_recommendations.owner_team\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"segment_key\"}, \"Name\": \"agg_segment_recommendations.segment_key\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"action\"}, \"Name\": \"agg_segment_recommendations.action\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'AI recommendations'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 330,
+     "z": 23,
+     "width": 1240,
+     "height": 375,
+     "config": "{\"name\": \"v023\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 330, \"z\": 23, \"width\": 1240, \"height\": 375}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_feedback_sentiment.item_date\"}, {\"queryRef\": \"fact_feedback_sentiment.doc_type\"}, {\"queryRef\": \"fact_feedback_sentiment.sentiment\"}, {\"queryRef\": \"Avg(fact_feedback_sentiment.sentiment_score)\"}, {\"queryRef\": \"Avg(fact_feedback_sentiment.confidence)\"}, {\"queryRef\": \"fact_feedback_sentiment.primary_topic\"}, {\"queryRef\": \"fact_feedback_sentiment.complaints_text\"}, {\"queryRef\": \"fact_feedback_sentiment.evidence_quote\"}, {\"queryRef\": \"fact_feedback_sentiment.source_file_name\"}, {\"queryRef\": \"Sum(fact_feedback_sentiment.source_page)\"}, {\"queryRef\": \"fact_feedback_sentiment.needs_review\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"item_date\"}, \"Name\": \"fact_feedback_sentiment.item_date\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"doc_type\"}, \"Name\": \"fact_feedback_sentiment.doc_type\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sentiment\"}, \"Name\": \"fact_feedback_sentiment.sentiment\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sentiment_score\"}}, \"Function\": 1}, \"Name\": \"Avg(fact_feedback_sentiment.sentiment_score)\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"confidence\"}}, \"Function\": 1}, \"Name\": \"Avg(fact_feedback_sentiment.confidence)\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"primary_topic\"}, \"Name\": \"fact_feedback_sentiment.primary_topic\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"complaints_text\"}, \"Name\": \"fact_feedback_sentiment.complaints_text\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"evidence_quote\"}, \"Name\": \"fact_feedback_sentiment.evidence_quote\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"source_file_name\"}, \"Name\": \"fact_feedback_sentiment.source_file_name\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"source_page\"}}, \"Function\": 0}, \"Name\": \"Sum(fact_feedback_sentiment.source_page)\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"needs_review\"}, \"Name\": \"fact_feedback_sentiment.needs_review\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Feedback evidence with source references'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  },
+  {
+   "name": "ReportSection3",
+   "displayName": "Sentiment vs engagement",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "ordinal": 3,
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 5,
+     "z": 24,
+     "width": 900,
+     "height": 40,
+     "config": "{\"name\": \"v024\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 5, \"z\": 24, \"width\": 900, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Sentiment vs viewing behaviour and platform performance\", \"textStyle\": {\"fontSize\": \"14pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 55,
+     "z": 25,
+     "width": 620,
+     "height": 330,
+     "config": "{\"name\": \"v025\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 55, \"z\": 25, \"width\": 620, \"height\": 330}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"agg_subscriber_experience.subscriber_id\", \"active\": true}], \"X\": [{\"queryRef\": \"Sum(agg_subscriber_experience.buffering_per_view)\"}], \"Y\": [{\"queryRef\": \"Sum(agg_subscriber_experience.avg_sentiment)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"agg_subscriber_experience\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"subscriber_id\"}, \"Name\": \"agg_subscriber_experience.subscriber_id\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"buffering_per_view\"}}, \"Function\": 0}, \"Name\": \"Sum(agg_subscriber_experience.buffering_per_view)\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"avg_sentiment\"}}, \"Function\": 0}, \"Name\": \"Sum(agg_subscriber_experience.avg_sentiment)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Per subscriber: buffering per view (x) vs sentiment (y)'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 660,
+     "y": 55,
+     "z": 26,
+     "width": 600,
+     "height": 330,
+     "config": "{\"name\": \"v026\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 55, \"z\": 26, \"width\": 600, \"height\": 330}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"agg_subscriber_experience.subscriber_id\", \"active\": true}], \"X\": [{\"queryRef\": \"Sum(agg_subscriber_experience.watch_hours)\"}], \"Y\": [{\"queryRef\": \"Sum(agg_subscriber_experience.avg_sentiment)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"agg_subscriber_experience\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"subscriber_id\"}, \"Name\": \"agg_subscriber_experience.subscriber_id\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"watch_hours\"}}, \"Function\": 0}, \"Name\": \"Sum(agg_subscriber_experience.watch_hours)\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"avg_sentiment\"}}, \"Function\": 0}, \"Name\": \"Sum(agg_subscriber_experience.avg_sentiment)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Per subscriber: watch hours (x) vs sentiment (y)'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 400,
+     "z": 27,
+     "width": 620,
+     "height": 300,
+     "config": "{\"name\": \"v027\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 400, \"z\": 27, \"width\": 620, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_platform_device.device_type\"}, {\"queryRef\": \"dim_platform_device.os\"}, {\"queryRef\": \"dim_platform_device.app_version\"}, {\"queryRef\": \"fact_platform_usage.Platform Events\"}, {\"queryRef\": \"fact_platform_usage.Error Rate\"}, {\"queryRef\": \"fact_platform_usage.Avg Latency ms\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_platform_device\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_platform_usage\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"device_type\"}, \"Name\": \"dim_platform_device.device_type\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"os\"}, \"Name\": \"dim_platform_device.os\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"app_version\"}, \"Name\": \"dim_platform_device.app_version\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Platform Events\"}, \"Name\": \"fact_platform_usage.Platform Events\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Error Rate\"}, \"Name\": \"fact_platform_usage.Error Rate\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Avg Latency ms\"}, \"Name\": \"fact_platform_usage.Avg Latency ms\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Platform performance by device and app build'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 660,
+     "y": 400,
+     "z": 28,
+     "width": 600,
+     "height": 300,
+     "config": "{\"name\": \"v028\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 400, \"z\": 28, \"width\": 600, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.week_start\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_viewing_activity.Buffering per View\"}, {\"queryRef\": \"fact_feedback_sentiment.Avg Sentiment\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_viewing_activity\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"fact_feedback_sentiment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_start\"}, \"Name\": \"dim_date.week_start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Buffering per View\"}, \"Name\": \"fact_viewing_activity.Buffering per View\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Avg Sentiment\"}, \"Name\": \"fact_feedback_sentiment.Avg Sentiment\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Buffering per view and sentiment by week'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  },
+  {
+   "name": "ReportSection4",
+   "displayName": "Data quality & ops",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "ordinal": 4,
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 5,
+     "z": 29,
+     "width": 900,
+     "height": 40,
+     "config": "{\"name\": \"v029\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 5, \"z\": 29, \"width\": 900, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Data quality, reconciliation and operations\", \"textStyle\": {\"fontSize\": \"14pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 1060,
+     "y": 5,
+     "z": 30,
+     "width": 200,
+     "height": 80,
+     "config": "{\"name\": \"v030\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1060, \"y\": 5, \"z\": 30, \"width\": 200, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"ops_run_log.batch_id\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ops_run_log\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"batch_id\"}, \"Name\": \"ops_run_log.batch_id\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Batch'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 95,
+     "z": 31,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v031\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 95, \"z\": 31, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ops_dq_results.DQ Pass Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ops_dq_results\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"DQ Pass Rate\"}, \"Name\": \"ops_dq_results.DQ Pass Rate\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 178,
+     "y": 95,
+     "z": 32,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v032\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 178, \"y\": 95, \"z\": 32, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ops_dq_results.DQ Rules Failed\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ops_dq_results\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"DQ Rules Failed\"}, \"Name\": \"ops_dq_results.DQ Rules Failed\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 336,
+     "y": 95,
+     "z": 33,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v033\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 95, \"z\": 33, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ops_recon_log.Quarantined Rows\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ops_recon_log\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Quarantined Rows\"}, \"Name\": \"ops_recon_log.Quarantined Rows\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 494,
+     "y": 95,
+     "z": 34,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v034\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 494, \"y\": 95, \"z\": 34, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ops_recon_log.Duplicates Removed\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ops_recon_log\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Duplicates Removed\"}, \"Name\": \"ops_recon_log.Duplicates Removed\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 652,
+     "y": 95,
+     "z": 35,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v035\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 652, \"y\": 95, \"z\": 35, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_platform_usage.Late Events\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_platform_usage\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Late Events\"}, \"Name\": \"fact_platform_usage.Late Events\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 810,
+     "y": 95,
+     "z": 36,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v036\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 810, \"y\": 95, \"z\": 36, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ops_run_log.Failed Stages\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ops_run_log\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Failed Stages\"}, \"Name\": \"ops_run_log.Failed Stages\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 968,
+     "y": 95,
+     "z": 37,
+     "width": 150,
+     "height": 90,
+     "config": "{\"name\": \"v037\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 968, \"y\": 95, \"z\": 37, \"width\": 150, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ops_alerts.Open Alerts\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ops_alerts\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Open Alerts\"}, \"Name\": \"ops_alerts.Open Alerts\"}]}, \"drillFilterOtherVisuals\": true}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 200,
+     "z": 38,
+     "width": 700,
+     "height": 250,
+     "config": "{\"name\": \"v038\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 200, \"z\": 38, \"width\": 700, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"ops_dq_results.batch_id\"}, {\"queryRef\": \"ops_dq_results.rule_id\"}, {\"queryRef\": \"ops_dq_results.table_name\"}, {\"queryRef\": \"Sum(ops_dq_results.rows_checked)\"}, {\"queryRef\": \"Sum(ops_dq_results.rows_failed)\"}, {\"queryRef\": \"ops_dq_results.status\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ops_dq_results\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"batch_id\"}, \"Name\": \"ops_dq_results.batch_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rule_id\"}, \"Name\": \"ops_dq_results.rule_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"table_name\"}, \"Name\": \"ops_dq_results.table_name\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rows_checked\"}}, \"Function\": 0}, \"Name\": \"Sum(ops_dq_results.rows_checked)\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rows_failed\"}}, \"Function\": 0}, \"Name\": \"Sum(ops_dq_results.rows_failed)\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"status\"}, \"Name\": \"ops_dq_results.status\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'DQ rule results'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 740,
+     "y": 200,
+     "z": 39,
+     "width": 520,
+     "height": 250,
+     "config": "{\"name\": \"v039\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 740, \"y\": 200, \"z\": 39, \"width\": 520, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"ops_alerts.batch_id\"}, {\"queryRef\": \"ops_alerts.alert_type\"}, {\"queryRef\": \"ops_alerts.message\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ops_alerts\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"batch_id\"}, \"Name\": \"ops_alerts.batch_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"alert_type\"}, \"Name\": \"ops_alerts.alert_type\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"message\"}, \"Name\": \"ops_alerts.message\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Alerts'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 465,
+     "z": 40,
+     "width": 700,
+     "height": 240,
+     "config": "{\"name\": \"v040\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 465, \"z\": 40, \"width\": 700, \"height\": 240}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"ops_recon_log.batch_id\"}, {\"queryRef\": \"ops_recon_log.source\"}, {\"queryRef\": \"ops_recon_log.layer\"}, {\"queryRef\": \"ops_recon_log.metric\"}, {\"queryRef\": \"Sum(ops_recon_log.row_count)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ops_recon_log\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"batch_id\"}, \"Name\": \"ops_recon_log.batch_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"source\"}, \"Name\": \"ops_recon_log.source\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"layer\"}, \"Name\": \"ops_recon_log.layer\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"metric\"}, \"Name\": \"ops_recon_log.metric\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"row_count\"}}, \"Function\": 0}, \"Name\": \"Sum(ops_recon_log.row_count)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Reconciliation log'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 740,
+     "y": 465,
+     "z": 41,
+     "width": 520,
+     "height": 240,
+     "config": "{\"name\": \"v041\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 740, \"y\": 465, \"z\": 41, \"width\": 520, \"height\": 240}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"ops_run_log.batch_id\"}, {\"queryRef\": \"ops_run_log.notebook\"}, {\"queryRef\": \"ops_run_log.stage\"}, {\"queryRef\": \"ops_run_log.status\"}, {\"queryRef\": \"Sum(ops_run_log.duration_s)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"ops_run_log\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"batch_id\"}, \"Name\": \"ops_run_log.batch_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"notebook\"}, \"Name\": \"ops_run_log.notebook\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"stage\"}, \"Name\": \"ops_run_log.stage\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"status\"}, \"Name\": \"ops_run_log.status\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"duration_s\"}}, \"Function\": 0}, \"Name\": \"Sum(ops_run_log.duration_s)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Run log'\"}}}, \"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+table dim_segment
+	lineageTag: 6d6f08f0-b6ed-5fdc-962f-6dc27b70d4c5
+	sourceLineageTag: [dbo].[dim_segment]
+
+	column segment_key
+		dataType: string
+		lineageTag: 699d9a86-dc21-5032-b7ae-bcf2a9f1c306
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_name
+		dataType: string
+		lineageTag: a64b8212-9ed7-5a6e-a9c3-c748a579aa6c
+		sourceLineageTag: segment_name
+		summarizeBy: none
+		sourceColumn: segment_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_description
+		dataType: string
+		lineageTag: 2721d5d3-91d2-54d1-b5b6-33bbc7a67e3d
+		sourceLineageTag: segment_description
+		summarizeBy: none
+		sourceColumn: segment_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		lineageTag: 62a50f1c-7ac4-5434-842d-cf4901a87903
+		sourceLineageTag: sort_order
+		summarizeBy: sum
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_segment = entity
+		mode: directLake
+		source
+			entityName: dim_segment
+			schemaName: dbo
+			expressionSource: DatabaseQuery

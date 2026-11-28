@@ -1,0 +1,55 @@
+table dim_platform_device
+	lineageTag: a12d6bdf-88c5-5118-9f52-8f22af7869d3
+	sourceLineageTag: [dbo].[dim_platform_device]
+
+	column device_type
+		dataType: string
+		lineageTag: e92f2900-49f8-5dc0-b992-56e02e8b09bc
+		sourceLineageTag: device_type
+		summarizeBy: none
+		sourceColumn: device_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column os
+		dataType: string
+		lineageTag: 43cb84af-d205-52c0-b219-c456ce56b437
+		sourceLineageTag: os
+		summarizeBy: none
+		sourceColumn: os
+
+		annotation SummarizationSetBy = Automatic
+
+	column app_version
+		dataType: string
+		lineageTag: 68d32169-a079-58bb-b1ce-7995aa53ef3b
+		sourceLineageTag: app_version
+		summarizeBy: none
+		sourceColumn: app_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_key
+		dataType: int64
+		lineageTag: 59f7b081-b39c-5444-ab27-9028a1d7055c
+		sourceLineageTag: device_key
+		summarizeBy: none
+		sourceColumn: device_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_legacy_build
+		dataType: boolean
+		lineageTag: 7bb861a9-23fe-540f-a226-046f64d4bdea
+		sourceLineageTag: is_legacy_build
+		summarizeBy: none
+		sourceColumn: is_legacy_build
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_platform_device = entity
+		mode: directLake
+		source
+			entityName: dim_platform_device
+			schemaName: dbo
+			expressionSource: DatabaseQuery

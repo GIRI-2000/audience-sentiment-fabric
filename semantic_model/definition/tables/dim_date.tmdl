@@ -1,0 +1,93 @@
+table dim_date
+	lineageTag: e6e0a93c-9650-5ee3-b43d-9692362c56a3
+	sourceLineageTag: [dbo].[dim_date]
+
+	column date
+		dataType: dateTime
+		lineageTag: 2870fb2f-b84e-5223-b987-41e5d6f40ae6
+		sourceLineageTag: date
+		summarizeBy: none
+		sourceColumn: date
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		lineageTag: 8c3e4774-6503-5915-b04d-690cec95bf04
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_start
+		dataType: dateTime
+		lineageTag: 1f069722-7d65-5fa6-bf2b-e8862cffc64e
+		sourceLineageTag: week_start
+		summarizeBy: none
+		sourceColumn: week_start
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_label
+		dataType: string
+		lineageTag: 5cc8fda0-c284-520a-b189-85d50adc0063
+		sourceLineageTag: week_label
+		summarizeBy: none
+		sourceColumn: week_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_week
+		dataType: int64
+		lineageTag: 2e2e28e7-1ecc-5609-947e-7d78cfb494c5
+		sourceLineageTag: iso_week
+		summarizeBy: sum
+		sourceColumn: iso_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: string
+		lineageTag: c591c6f5-b69d-509c-a481-5ae661ea2ddc
+		sourceLineageTag: month
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 0a052fd7-807d-5742-8702-3adf72d9fd5b
+		sourceLineageTag: month_name
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 2e339f1e-b9bb-5483-b56b-425c2e9c2bc9
+		sourceLineageTag: day_name
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: 9e83230c-1e7b-53a3-8643-00cd2ac90b84
+		sourceLineageTag: is_weekend
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dbo
+			expressionSource: DatabaseQuery

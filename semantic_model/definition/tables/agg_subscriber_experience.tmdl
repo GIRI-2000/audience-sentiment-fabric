@@ -1,0 +1,154 @@
+table agg_subscriber_experience
+	lineageTag: 5c4bf6ca-08e2-53ae-b201-6eac4c4fc45b
+	sourceLineageTag: [dbo].[agg_subscriber_experience]
+
+	column subscriber_id
+		dataType: string
+		lineageTag: 02e6e1fd-cb80-5c1a-a051-e5448168affe
+		sourceLineageTag: subscriber_id
+		summarizeBy: none
+		sourceColumn: subscriber_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_sk
+		dataType: int64
+		lineageTag: e81d7f86-d527-5a4e-8943-59014a5e1171
+		sourceLineageTag: subscriber_sk
+		summarizeBy: none
+		sourceColumn: subscriber_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan_tier
+		dataType: string
+		lineageTag: 5f112ba5-905b-582f-bc33-1f218ef6a43f
+		sourceLineageTag: plan_tier
+		summarizeBy: none
+		sourceColumn: plan_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: bb463d3c-5d74-5289-bfe4-e587ad85c8c8
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_key
+		dataType: string
+		lineageTag: 6546efab-9965-5480-b955-4c383bba7b13
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column watch_hours
+		dataType: double
+		lineageTag: 62b1d825-d2a4-5671-9a70-655b96f45eec
+		sourceLineageTag: watch_hours
+		summarizeBy: sum
+		sourceColumn: watch_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column views
+		dataType: int64
+		lineageTag: e7f875a9-b3f0-5711-ae63-ee457c60ca67
+		sourceLineageTag: views
+		summarizeBy: sum
+		sourceColumn: views
+
+		annotation SummarizationSetBy = Automatic
+
+	column completion_rate
+		dataType: double
+		lineageTag: 3886790c-6f3a-54a5-b4fa-48012743556b
+		sourceLineageTag: completion_rate
+		summarizeBy: sum
+		sourceColumn: completion_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column buffering_per_view
+		dataType: double
+		lineageTag: c7c4e145-d100-5bef-9c6a-cef8a29e1170
+		sourceLineageTag: buffering_per_view
+		summarizeBy: sum
+		sourceColumn: buffering_per_view
+
+		annotation SummarizationSetBy = Automatic
+
+	column error_events
+		dataType: int64
+		lineageTag: f0f2172d-7a8c-529f-8f5e-22ab07e1d040
+		sourceLineageTag: error_events
+		summarizeBy: sum
+		sourceColumn: error_events
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_latency_ms
+		dataType: double
+		lineageTag: 65c7e921-9116-5b4b-99dc-0cf982b3b621
+		sourceLineageTag: avg_latency_ms
+		summarizeBy: sum
+		sourceColumn: avg_latency_ms
+
+		annotation SummarizationSetBy = Automatic
+
+	column events
+		dataType: int64
+		lineageTag: 8d7d9bc0-c910-5d9b-ab63-3ca915b6f593
+		sourceLineageTag: events
+		summarizeBy: sum
+		sourceColumn: events
+
+		annotation SummarizationSetBy = Automatic
+
+	column feedback_items
+		dataType: int64
+		lineageTag: 6921a24a-5cc8-57cb-b5e4-4faa1cfd0a9c
+		sourceLineageTag: feedback_items
+		summarizeBy: sum
+		sourceColumn: feedback_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_sentiment
+		dataType: double
+		lineageTag: 40cc7da8-8dba-50f8-a368-0882010a526b
+		sourceLineageTag: avg_sentiment
+		summarizeBy: sum
+		sourceColumn: avg_sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_csat
+		dataType: double
+		lineageTag: e0c26cd5-fc4f-5e4b-9ca1-2d59ae5c11eb
+		sourceLineageTag: avg_csat
+		summarizeBy: sum
+		sourceColumn: avg_csat
+
+		annotation SummarizationSetBy = Automatic
+
+	column satisfaction_score
+		dataType: double
+		lineageTag: 1b305a94-1522-5302-b44b-20a66bd09114
+		sourceLineageTag: satisfaction_score
+		summarizeBy: sum
+		sourceColumn: satisfaction_score
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_subscriber_experience = entity
+		mode: directLake
+		source
+			entityName: agg_subscriber_experience
+			schemaName: dbo
+			expressionSource: DatabaseQuery

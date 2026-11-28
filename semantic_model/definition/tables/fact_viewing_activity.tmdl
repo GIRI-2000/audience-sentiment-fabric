@@ -1,0 +1,158 @@
+table fact_viewing_activity
+	lineageTag: 3b8d8c1e-e10e-50fd-a275-600a269ad1bc
+	sourceLineageTag: [dbo].[fact_viewing_activity]
+
+	measure 'Watch Hours' = SUM(fact_viewing_activity[watch_hours])
+		formatString: #,0
+		lineageTag: 27524794-1dcf-545c-9bcb-8e57c5b1f345
+
+	measure Views = COUNTROWS(fact_viewing_activity)
+		formatString: #,0
+		lineageTag: 1f6194c6-1566-50f2-ac73-93d199e099ed
+
+	measure 'Active Viewers' = DISTINCTCOUNT(fact_viewing_activity[subscriber_id])
+		formatString: #,0
+		lineageTag: b9c71621-eafb-593c-8954-44cf57f0948e
+
+	measure 'Completion Rate' = AVERAGE(fact_viewing_activity[completed])
+		formatString: 0.0%
+		lineageTag: 67c15436-da86-5a7c-81a9-b2eee0634468
+
+	measure 'Buffering per View' = AVERAGE(fact_viewing_activity[buffering_events])
+		formatString: 0.00
+		lineageTag: f2d503bf-5ef9-5f24-aea1-879493ce51e8
+
+	column view_id
+		dataType: string
+		lineageTag: f3a3ea5a-ec7a-549d-9842-6e9576d25481
+		sourceLineageTag: view_id
+		summarizeBy: none
+		sourceColumn: view_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		lineageTag: 17997dbd-48db-5057-975c-7264c52c5c1e
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_date
+		dataType: dateTime
+		lineageTag: 61ff3d04-eb80-5df4-8f85-878ca01338d5
+		sourceLineageTag: view_date
+		summarizeBy: none
+		sourceColumn: view_date
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_ts
+		dataType: dateTime
+		lineageTag: 7b7a2cd8-fdf9-58cc-b80f-ab74f9960241
+		sourceLineageTag: start_ts
+		summarizeBy: none
+		sourceColumn: start_ts
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_sk
+		dataType: int64
+		lineageTag: bf032dae-3326-50af-baf7-632b1eb96909
+		sourceLineageTag: subscriber_sk
+		summarizeBy: none
+		sourceColumn: subscriber_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_id
+		dataType: string
+		lineageTag: a108ada8-e0d3-5341-bc08-7c6dd4475c87
+		sourceLineageTag: subscriber_id
+		summarizeBy: none
+		sourceColumn: subscriber_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_key
+		dataType: string
+		lineageTag: fdd16b0d-1d05-55fd-9718-716dadd08539
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column content_id
+		dataType: string
+		lineageTag: 5efd8bcc-1a6c-5bd8-ab5e-c8a0aa507b83
+		sourceLineageTag: content_id
+		summarizeBy: none
+		sourceColumn: content_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_key
+		dataType: int64
+		lineageTag: 96d1d026-95a9-5f8a-8255-fa3641d54532
+		sourceLineageTag: device_key
+		summarizeBy: none
+		sourceColumn: device_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column watch_minutes
+		dataType: double
+		lineageTag: 0b5a00ee-25c6-5d52-ac9b-77673d812cee
+		sourceLineageTag: watch_minutes
+		summarizeBy: sum
+		sourceColumn: watch_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column watch_hours
+		dataType: double
+		lineageTag: b7db27a0-da31-5247-b26a-36c19d3cf2d3
+		sourceLineageTag: watch_hours
+		summarizeBy: sum
+		sourceColumn: watch_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column completed
+		dataType: int64
+		lineageTag: fbc43555-a62e-5d33-9cb2-dea9cef89ae6
+		sourceLineageTag: completed
+		summarizeBy: sum
+		sourceColumn: completed
+
+		annotation SummarizationSetBy = Automatic
+
+	column bitrate_kbps
+		dataType: int64
+		lineageTag: 2bae40de-4951-5435-8ffe-ba6453ceae19
+		sourceLineageTag: bitrate_kbps
+		summarizeBy: sum
+		sourceColumn: bitrate_kbps
+
+		annotation SummarizationSetBy = Automatic
+
+	column buffering_events
+		dataType: int64
+		lineageTag: 2a7fd581-b1df-5ce0-9fd0-7ea6edacbad9
+		sourceLineageTag: buffering_events
+		summarizeBy: sum
+		sourceColumn: buffering_events
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_viewing_activity = entity
+		mode: directLake
+		source
+			entityName: fact_viewing_activity
+			schemaName: dbo
+			expressionSource: DatabaseQuery

@@ -1,0 +1,146 @@
+table agg_viewer_satisfaction
+	lineageTag: 1360790f-ca93-5c8d-b2ce-ee665b96031d
+	sourceLineageTag: [dbo].[agg_viewer_satisfaction]
+
+	column week_start
+		dataType: dateTime
+		lineageTag: aa98de15-e8cc-5195-a69a-78e9c15da3fc
+		sourceLineageTag: week_start
+		summarizeBy: none
+		sourceColumn: week_start
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_key
+		dataType: string
+		lineageTag: 85c776bb-3a14-55a7-84f5-4966af3c869d
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column watch_hours
+		dataType: double
+		lineageTag: 0bbc08d5-d607-527a-ae47-9d02d1b30acc
+		sourceLineageTag: watch_hours
+		summarizeBy: sum
+		sourceColumn: watch_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column views
+		dataType: int64
+		lineageTag: e4b6dc29-d34d-58fd-b2c5-2e8d11ae1bba
+		sourceLineageTag: views
+		summarizeBy: sum
+		sourceColumn: views
+
+		annotation SummarizationSetBy = Automatic
+
+	column completion_rate
+		dataType: double
+		lineageTag: afad007b-0d52-53e4-8b42-9805415d8cd2
+		sourceLineageTag: completion_rate
+		summarizeBy: sum
+		sourceColumn: completion_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column buffering_per_view
+		dataType: double
+		lineageTag: 1907ae68-7fc0-5b6a-a525-034cd43f107d
+		sourceLineageTag: buffering_per_view
+		summarizeBy: sum
+		sourceColumn: buffering_per_view
+
+		annotation SummarizationSetBy = Automatic
+
+	column feedback_items
+		dataType: int64
+		lineageTag: cd521f24-1d99-5505-a744-a0959cc74e0d
+		sourceLineageTag: feedback_items
+		summarizeBy: sum
+		sourceColumn: feedback_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_sentiment
+		dataType: double
+		lineageTag: 1ffbcfa3-98d3-5ca1-b2da-a6e4248ade01
+		sourceLineageTag: avg_sentiment
+		summarizeBy: sum
+		sourceColumn: avg_sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_negative
+		dataType: double
+		lineageTag: 87801e64-6d76-5eca-a76f-7a0bd8ca4196
+		sourceLineageTag: pct_negative
+		summarizeBy: sum
+		sourceColumn: pct_negative
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_csat
+		dataType: double
+		lineageTag: a6422a60-27ed-598e-a136-3ef52814e6f6
+		sourceLineageTag: avg_csat
+		summarizeBy: sum
+		sourceColumn: avg_csat
+
+		annotation SummarizationSetBy = Automatic
+
+	column nps_ratio
+		dataType: double
+		lineageTag: 47d00298-5598-52c1-8cd2-04e7f1719e1d
+		sourceLineageTag: nps_ratio
+		summarizeBy: sum
+		sourceColumn: nps_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column survey_responses
+		dataType: int64
+		lineageTag: b4f33191-fa31-5d1b-8204-43647a0da8b0
+		sourceLineageTag: survey_responses
+		summarizeBy: sum
+		sourceColumn: survey_responses
+
+		annotation SummarizationSetBy = Automatic
+
+	column satisfaction_score
+		dataType: double
+		lineageTag: b25ce0b8-ae08-5bc6-8a74-9aa337edf138
+		sourceLineageTag: satisfaction_score
+		summarizeBy: sum
+		sourceColumn: satisfaction_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column nps
+		dataType: double
+		lineageTag: f6ea8808-44c4-5eac-b731-98798858b98a
+		sourceLineageTag: nps
+		summarizeBy: sum
+		sourceColumn: nps
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		lineageTag: 6a039d9c-c8cf-5dee-901a-cfd7255db00c
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_viewer_satisfaction = entity
+		mode: directLake
+		source
+			entityName: agg_viewer_satisfaction
+			schemaName: dbo
+			expressionSource: DatabaseQuery

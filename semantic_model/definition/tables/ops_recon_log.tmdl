@@ -1,0 +1,73 @@
+table ops_recon_log
+	lineageTag: 9ef27452-390e-57be-a06c-86075f962303
+	sourceLineageTag: [dbo].[ops_recon_log]
+
+	measure 'Quarantined Rows' = CALCULATE(SUM(ops_recon_log[row_count]), ops_recon_log[layer] = "quarantine")
+		formatString: #,0
+		lineageTag: 531246cb-d96f-5b24-b64a-2c68d872c17c
+
+	measure 'Duplicates Removed' = CALCULATE(SUM(ops_recon_log[row_count]), ops_recon_log[metric] = "duplicates_removed")
+		formatString: #,0
+		lineageTag: a700fdca-c932-5399-b8a8-9cf7578b373b
+
+	column batch_id
+		dataType: string
+		lineageTag: 672c98d9-c04d-5f25-b513-8fd443c00811
+		sourceLineageTag: batch_id
+		summarizeBy: none
+		sourceColumn: batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: e34af5f2-39b8-5331-b82b-b11017a9f930
+		sourceLineageTag: source
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column layer
+		dataType: string
+		lineageTag: 21570c81-a954-552c-afd7-b5ca76ba34ae
+		sourceLineageTag: layer
+		summarizeBy: none
+		sourceColumn: layer
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: 8b6991ea-a987-557b-b0f0-f3127c60f1a4
+		sourceLineageTag: metric
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column row_count
+		dataType: int64
+		lineageTag: 79c44ebf-4201-5ce4-9def-5cf1b3f27b4d
+		sourceLineageTag: row_count
+		summarizeBy: sum
+		sourceColumn: row_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column logged_ts
+		dataType: dateTime
+		lineageTag: 0e9ca737-4316-59e8-b00f-7ae74c279c46
+		sourceLineageTag: logged_ts
+		summarizeBy: none
+		sourceColumn: logged_ts
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ops_recon_log = entity
+		mode: directLake
+		source
+			entityName: ops_recon_log
+			schemaName: dbo
+			expressionSource: DatabaseQuery

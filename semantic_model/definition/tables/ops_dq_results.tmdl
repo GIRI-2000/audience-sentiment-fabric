@@ -1,0 +1,131 @@
+table ops_dq_results
+	lineageTag: 54560d26-539c-50bd-bf2c-09d0ac977cd5
+	sourceLineageTag: [dbo].[ops_dq_results]
+
+	measure 'DQ Pass Rate' = AVERAGE(ops_dq_results[pass_rate])
+		formatString: 0.0%
+		lineageTag: b2812baa-6f33-54a5-85f9-4c9f01f9046d
+
+	measure 'DQ Rules Failed' = CALCULATE(COUNTROWS(ops_dq_results), ops_dq_results[status] = "FAIL")
+		formatString: #,0
+		lineageTag: 52db9858-7286-5986-96da-4cfa026583de
+
+	measure 'DQ Rows Failed' = SUM(ops_dq_results[rows_failed])
+		formatString: #,0
+		lineageTag: baff1c14-b808-5085-b166-fbb175b2ed1f
+
+	column batch_id
+		dataType: string
+		lineageTag: 8951ee8a-f71a-533b-93ae-32cb9ade12b9
+		sourceLineageTag: batch_id
+		summarizeBy: none
+		sourceColumn: batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_id
+		dataType: string
+		lineageTag: 775efb95-fc4c-5413-8afa-7fe5b51c7a02
+		sourceLineageTag: rule_id
+		summarizeBy: none
+		sourceColumn: rule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column table_name
+		dataType: string
+		lineageTag: fc91afec-2b4a-5599-ba78-3f3cd84aa55d
+		sourceLineageTag: table_name
+		summarizeBy: none
+		sourceColumn: table_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column column_name
+		dataType: string
+		lineageTag: db19dec3-03b5-57c1-868c-0351635e22e7
+		sourceLineageTag: column_name
+		summarizeBy: none
+		sourceColumn: column_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: 2c0ea3a7-8996-50ff-9e1b-2f96386f8ecb
+		sourceLineageTag: severity
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: e41e0668-f0c7-54a6-bea2-bfc604ab2f2c
+		sourceLineageTag: action
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_checked
+		dataType: int64
+		lineageTag: f950403f-b1b6-5d11-9f76-82efbf71347f
+		sourceLineageTag: rows_checked
+		summarizeBy: sum
+		sourceColumn: rows_checked
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_failed
+		dataType: int64
+		lineageTag: f03fd2ba-2818-5a24-b764-d31e81206e74
+		sourceLineageTag: rows_failed
+		summarizeBy: sum
+		sourceColumn: rows_failed
+
+		annotation SummarizationSetBy = Automatic
+
+	column pass_rate
+		dataType: double
+		lineageTag: bcfb0dff-df54-5e17-9f6c-d258def989d6
+		sourceLineageTag: pass_rate
+		summarizeBy: sum
+		sourceColumn: pass_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 9c86f28d-6970-5f63-bcad-22bcc33f6539
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail
+		dataType: string
+		lineageTag: 159b3440-a38d-5287-9ccb-3cf8f98805ca
+		sourceLineageTag: detail
+		summarizeBy: none
+		sourceColumn: detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column logged_ts
+		dataType: dateTime
+		lineageTag: 53d91b4e-ee80-5f06-8bf0-a7b1f97093bf
+		sourceLineageTag: logged_ts
+		summarizeBy: none
+		sourceColumn: logged_ts
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ops_dq_results = entity
+		mode: directLake
+		source
+			entityName: ops_dq_results
+			schemaName: dbo
+			expressionSource: DatabaseQuery

@@ -1,0 +1,185 @@
+table fact_platform_usage
+	lineageTag: bdca0c99-1661-5eb5-a2e0-71fbf353e71c
+	sourceLineageTag: [dbo].[fact_platform_usage]
+
+	measure 'Platform Events' = COUNTROWS(fact_platform_usage)
+		formatString: #,0
+		lineageTag: be5f8df1-7afb-5921-9165-3b1c2d6d5385
+
+	measure 'Error Events' = SUM(fact_platform_usage[is_error])
+		formatString: #,0
+		lineageTag: 16966ff2-b1d6-5617-9e94-6772f4f79eee
+
+	measure 'Error Rate' = DIVIDE(SUM(fact_platform_usage[is_error]), COUNTROWS(fact_platform_usage))
+		formatString: 0.0%
+		lineageTag: f0ca842a-05aa-5405-b96a-384a43c49945
+
+	measure 'Late Events' = SUM(fact_platform_usage[is_late])
+		formatString: #,0
+		lineageTag: a430fd1c-669d-56d2-84fa-b29a188736bc
+
+	measure 'Avg Latency ms' = AVERAGE(fact_platform_usage[latency_ms])
+		formatString: #,0
+		lineageTag: 8724de76-bd2c-5fc3-8a0e-c90bf7030c70
+
+	column event_id
+		dataType: string
+		lineageTag: cbb37c34-ade2-57bb-85a0-ea67e851362b
+		sourceLineageTag: event_id
+		summarizeBy: none
+		sourceColumn: event_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		lineageTag: ceb3bb07-ff75-5b36-9757-2dfb34b94d8c
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_date
+		dataType: dateTime
+		lineageTag: a18fdb20-d444-5707-932d-2b23a199c5ce
+		sourceLineageTag: event_date
+		summarizeBy: none
+		sourceColumn: event_date
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_ts
+		dataType: dateTime
+		lineageTag: 88824d9d-60af-5537-b6ac-de8b0edfa13c
+		sourceLineageTag: event_ts
+		summarizeBy: none
+		sourceColumn: event_ts
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_sk
+		dataType: int64
+		lineageTag: b46c9170-372e-56e4-8c82-5a7fc00cb755
+		sourceLineageTag: subscriber_sk
+		summarizeBy: none
+		sourceColumn: subscriber_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_id
+		dataType: string
+		lineageTag: d7ebbd1e-42f4-5546-8438-256ed03762d5
+		sourceLineageTag: subscriber_id
+		summarizeBy: none
+		sourceColumn: subscriber_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_key
+		dataType: string
+		lineageTag: c4251b98-bf75-57a1-9d25-a5171102252b
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_key
+		dataType: int64
+		lineageTag: 32f29ec7-3d09-5293-9460-7c0631528018
+		sourceLineageTag: device_key
+		summarizeBy: none
+		sourceColumn: device_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_type
+		dataType: string
+		lineageTag: b5a8fba4-45a3-519c-801a-239a2ae0af41
+		sourceLineageTag: event_type
+		summarizeBy: none
+		sourceColumn: event_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_id
+		dataType: string
+		lineageTag: aa8c5b90-1d46-52b5-83df-cf12d695af55
+		sourceLineageTag: session_id
+		summarizeBy: none
+		sourceColumn: session_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column latency_ms
+		dataType: int64
+		lineageTag: 753a0b4c-c432-5e79-9ef5-b770e86ef9fa
+		sourceLineageTag: latency_ms
+		summarizeBy: sum
+		sourceColumn: latency_ms
+
+		annotation SummarizationSetBy = Automatic
+
+	column error_code
+		dataType: string
+		lineageTag: 4f39a0db-46b4-501d-aba5-d4baeb9998ea
+		sourceLineageTag: error_code
+		summarizeBy: none
+		sourceColumn: error_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_error
+		dataType: int64
+		lineageTag: 06c2093b-a9ca-506b-a8c7-85f7f0d2bbb3
+		sourceLineageTag: is_error
+		summarizeBy: sum
+		sourceColumn: is_error
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: int64
+		lineageTag: 2637a13f-ab2e-5207-8015-a019a4eb3b0f
+		sourceLineageTag: is_late
+		summarizeBy: sum
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_days
+		dataType: int64
+		lineageTag: 44719373-2045-59db-ab42-051d3fefc306
+		sourceLineageTag: late_days
+		summarizeBy: sum
+		sourceColumn: late_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column revision
+		dataType: int64
+		lineageTag: 58c915b6-c524-5f6a-97fa-1c1b393ac16b
+		sourceLineageTag: revision
+		summarizeBy: sum
+		sourceColumn: revision
+
+		annotation SummarizationSetBy = Automatic
+
+	column was_revised
+		dataType: boolean
+		lineageTag: d624c3a9-3043-5739-9061-b2a0518691d8
+		sourceLineageTag: was_revised
+		summarizeBy: none
+		sourceColumn: was_revised
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_platform_usage = entity
+		mode: directLake
+		source
+			entityName: fact_platform_usage
+			schemaName: dbo
+			expressionSource: DatabaseQuery

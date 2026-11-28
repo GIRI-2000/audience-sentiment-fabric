@@ -1,0 +1,60 @@
+table ops_alerts
+	lineageTag: a239f9ac-e405-558d-9d81-50e61ad11f92
+	sourceLineageTag: [dbo].[ops_alerts]
+
+	measure 'Open Alerts' = COUNTROWS(ops_alerts)
+		formatString: #,0
+		lineageTag: e3d70c53-5f1b-537d-9c5d-4589a5d24728
+
+	column batch_id
+		dataType: string
+		lineageTag: 0cee470a-61be-53da-a160-05a63424bbdb
+		sourceLineageTag: batch_id
+		summarizeBy: none
+		sourceColumn: batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column alert_type
+		dataType: string
+		lineageTag: d0edd483-23ab-5e3e-8752-daaaed689c3d
+		sourceLineageTag: alert_type
+		summarizeBy: none
+		sourceColumn: alert_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column message
+		dataType: string
+		lineageTag: f3daadaf-e3e4-5cb1-99be-a88bc907aef0
+		sourceLineageTag: message
+		summarizeBy: none
+		sourceColumn: message
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: fb019158-6632-5105-be72-a2ed2dbf7e6d
+		sourceLineageTag: severity
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column raised_ts
+		dataType: dateTime
+		lineageTag: 262078da-107b-5160-a759-364080501be6
+		sourceLineageTag: raised_ts
+		summarizeBy: none
+		sourceColumn: raised_ts
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ops_alerts = entity
+		mode: directLake
+		source
+			entityName: ops_alerts
+			schemaName: dbo
+			expressionSource: DatabaseQuery

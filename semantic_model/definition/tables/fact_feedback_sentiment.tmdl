@@ -1,0 +1,273 @@
+table fact_feedback_sentiment
+	lineageTag: fc74937a-5e91-5623-927a-aacc0d2c8298
+	sourceLineageTag: [dbo].[fact_feedback_sentiment]
+
+	measure 'Feedback Items' = COUNTROWS(fact_feedback_sentiment)
+		formatString: #,0
+		lineageTag: cb77fda8-d18d-5fc9-892e-e14a13d8e7aa
+
+	measure 'Avg Sentiment' = AVERAGE(fact_feedback_sentiment[sentiment_score])
+		formatString: 0.00
+		lineageTag: b620fd36-d1cc-572a-ab25-b2a0ad8df79b
+
+	measure '% Negative' = DIVIDE(SUM(fact_feedback_sentiment[is_negative]), COUNTROWS(fact_feedback_sentiment))
+		formatString: 0.0%
+		lineageTag: fc0631f4-3799-5a64-9723-82f823e1bcb5
+
+	measure '% Positive' = DIVIDE(SUM(fact_feedback_sentiment[is_positive]), COUNTROWS(fact_feedback_sentiment))
+		formatString: 0.0%
+		lineageTag: 1d962423-ef3c-5b78-a541-4cedab1b42be
+
+	measure 'Avg Confidence' = AVERAGE(fact_feedback_sentiment[confidence])
+		formatString: 0.00
+		lineageTag: 03707de1-4258-5d14-ad47-94fc28f058ba
+
+	measure 'Needs Review' = CALCULATE(COUNTROWS(fact_feedback_sentiment), fact_feedback_sentiment[needs_review] = TRUE())
+		formatString: #,0
+		lineageTag: 8b750d39-09d9-5963-baa5-7c0f45193489
+
+	measure 'Satisfaction Score' = VAR s = [Avg Sentiment] VAR c = [Avg CSAT] VAR r = [Completion Rate] VAR b = [Buffering per View] VAR num = IF(ISBLANK(s), 0, 0.4 * (s + 1) / 2) + IF(ISBLANK(c), 0, 0.3 * (c - 1) / 4) + IF(ISBLANK(r), 0, 0.2 * r) + IF(ISBLANK(b), 0, 0.1 * (1 - MIN(b, 10) / 10)) VAR w = IF(ISBLANK(s), 0, 0.4) + IF(ISBLANK(c), 0, 0.3) + IF(ISBLANK(r), 0, 0.2) + IF(ISBLANK(b), 0, 0.1) RETURN IF(w = 0, BLANK(), 100 * num / w)
+		formatString: 0.0
+		lineageTag: 6839b50c-8da8-544d-beb6-b9e34972f390
+
+	column item_id
+		dataType: string
+		lineageTag: db6521bf-dc89-510e-94f9-b655310023b8
+		sourceLineageTag: item_id
+		summarizeBy: none
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		lineageTag: 25bfcf65-8bff-53ba-a014-dd5d4ea8c742
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_date
+		dataType: dateTime
+		lineageTag: 3ee56912-964f-512f-a752-b7ac6a291eba
+		sourceLineageTag: item_date
+		summarizeBy: none
+		sourceColumn: item_date
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_sk
+		dataType: int64
+		lineageTag: ca2c786d-bbe9-5e9d-a5e6-59edae6fb627
+		sourceLineageTag: subscriber_sk
+		summarizeBy: none
+		sourceColumn: subscriber_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_id
+		dataType: string
+		lineageTag: cef9292b-5ada-5558-a136-2f71d86e498d
+		sourceLineageTag: subscriber_id
+		summarizeBy: none
+		sourceColumn: subscriber_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_key
+		dataType: string
+		lineageTag: 54ba5587-547f-506d-8e50-dc60562c1922
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_kind
+		dataType: string
+		lineageTag: a41a10d4-8e50-5686-9e2b-1b0f539fa686
+		sourceLineageTag: source_kind
+		summarizeBy: none
+		sourceColumn: source_kind
+
+		annotation SummarizationSetBy = Automatic
+
+	column doc_type
+		dataType: string
+		lineageTag: 2d49be01-d7b1-56df-9e14-91fa7c7a2449
+		sourceLineageTag: doc_type
+		summarizeBy: none
+		sourceColumn: doc_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column sentiment
+		dataType: string
+		lineageTag: ecc98186-365c-530d-bca4-8e8e73ad990b
+		sourceLineageTag: sentiment
+		summarizeBy: none
+		sourceColumn: sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column sentiment_score
+		dataType: double
+		lineageTag: b2f86955-f0d0-5865-97ce-0e045245339b
+		sourceLineageTag: sentiment_score
+		summarizeBy: sum
+		sourceColumn: sentiment_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column confidence
+		dataType: double
+		lineageTag: fdb51669-794c-54c7-805a-6c876f4ed541
+		sourceLineageTag: confidence
+		summarizeBy: sum
+		sourceColumn: confidence
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_negative
+		dataType: int64
+		lineageTag: f1d0081e-d9f3-579f-bea2-af45a3bb0162
+		sourceLineageTag: is_negative
+		summarizeBy: sum
+		sourceColumn: is_negative
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_positive
+		dataType: int64
+		lineageTag: 7a7a5639-0579-57ea-8b96-e774ca58a372
+		sourceLineageTag: is_positive
+		summarizeBy: sum
+		sourceColumn: is_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	column needs_review
+		dataType: boolean
+		lineageTag: 136d1dfc-96b6-5ebe-a844-df6abfe45f26
+		sourceLineageTag: needs_review
+		summarizeBy: none
+		sourceColumn: needs_review
+
+		annotation SummarizationSetBy = Automatic
+
+	column quote_grounded
+		dataType: boolean
+		lineageTag: ce9cda9f-1ed2-5448-bf33-8959b575fe59
+		sourceLineageTag: quote_grounded
+		summarizeBy: none
+		sourceColumn: quote_grounded
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_topic
+		dataType: string
+		lineageTag: 3e536940-3dbf-5a97-9804-695a7e91eaca
+		sourceLineageTag: primary_topic
+		summarizeBy: none
+		sourceColumn: primary_topic
+
+		annotation SummarizationSetBy = Automatic
+
+	column evidence_quote
+		dataType: string
+		lineageTag: 551cf2cb-4b24-55da-92d6-6c1edd22eb6e
+		sourceLineageTag: evidence_quote
+		summarizeBy: none
+		sourceColumn: evidence_quote
+
+		annotation SummarizationSetBy = Automatic
+
+	column summary
+		dataType: string
+		lineageTag: bd54320e-6c80-5f80-b7d1-f89153f0b25b
+		sourceLineageTag: summary
+		summarizeBy: none
+		sourceColumn: summary
+
+		annotation SummarizationSetBy = Automatic
+
+	column complaints_text
+		dataType: string
+		lineageTag: b7a914f9-5700-5dc1-b446-c9dd84284dfb
+		sourceLineageTag: complaints_text
+		summarizeBy: none
+		sourceColumn: complaints_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column drivers_text
+		dataType: string
+		lineageTag: d5343534-5d97-5925-9425-a2b20808352c
+		sourceLineageTag: drivers_text
+		summarizeBy: none
+		sourceColumn: drivers_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column preferences_text
+		dataType: string
+		lineageTag: 9b38192b-d85a-5aec-986a-a14bff4eb032
+		sourceLineageTag: preferences_text
+		summarizeBy: none
+		sourceColumn: preferences_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file_name
+		dataType: string
+		lineageTag: 306debab-4fa4-5312-8da6-c9d209e2544e
+		sourceLineageTag: source_file_name
+		summarizeBy: none
+		sourceColumn: source_file_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		lineageTag: 0c62fab4-3dee-5d71-87d9-97395d7fe5d7
+		sourceLineageTag: source_file
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_page
+		dataType: int64
+		lineageTag: 345c2718-608c-5de3-baf0-e7af4dfab4f8
+		sourceLineageTag: source_page
+		summarizeBy: sum
+		sourceColumn: source_page
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: fc4cd942-702f-529a-b9c1-38f98b618f70
+		sourceLineageTag: model
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column prompt_version
+		dataType: string
+		lineageTag: 75d69e34-eb9d-5dae-b87d-bc33fedb89ce
+		sourceLineageTag: prompt_version
+		summarizeBy: none
+		sourceColumn: prompt_version
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_feedback_sentiment = entity
+		mode: directLake
+		source
+			entityName: fact_feedback_sentiment
+			schemaName: dbo
+			expressionSource: DatabaseQuery

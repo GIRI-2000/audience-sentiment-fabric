@@ -1,0 +1,82 @@
+table fact_feedback_topic
+	lineageTag: 7449179f-cbbf-5db8-9e58-85557e237c82
+	sourceLineageTag: [dbo].[fact_feedback_topic]
+
+	measure 'Topic Mentions' = COUNTROWS(fact_feedback_topic)
+		formatString: #,0
+		lineageTag: 07d09911-25fd-5faa-8e82-018218dc0524
+
+	measure 'Negative Topic Mentions' = SUM(fact_feedback_topic[is_negative])
+		formatString: #,0
+		lineageTag: a145fa87-d72a-5f21-9705-935c28e00a93
+
+	column item_id
+		dataType: string
+		lineageTag: da0c0a4a-abd0-51f7-99d7-245ea58be7c6
+		sourceLineageTag: item_id
+		summarizeBy: none
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_date
+		dataType: dateTime
+		lineageTag: 4006475c-6390-5e0c-b76c-09aaa7d08c12
+		sourceLineageTag: item_date
+		summarizeBy: none
+		sourceColumn: item_date
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column sentiment
+		dataType: string
+		lineageTag: 8d828bef-44b5-54ff-b5e1-b95cde359c24
+		sourceLineageTag: sentiment
+		summarizeBy: none
+		sourceColumn: sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column sentiment_score
+		dataType: double
+		lineageTag: 725c8795-a79d-507d-806f-3f0d2f95c455
+		sourceLineageTag: sentiment_score
+		summarizeBy: sum
+		sourceColumn: sentiment_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column topic_code
+		dataType: string
+		lineageTag: 39c72d90-1053-5706-8139-02ac8eb8ed51
+		sourceLineageTag: topic_code
+		summarizeBy: none
+		sourceColumn: topic_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		lineageTag: 0f6d367e-bd2a-5c57-b313-efa0ba5648a1
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_negative
+		dataType: int64
+		lineageTag: 395eb5ba-7fff-5a06-802d-3d5b2ff6f947
+		sourceLineageTag: is_negative
+		summarizeBy: sum
+		sourceColumn: is_negative
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_feedback_topic = entity
+		mode: directLake
+		source
+			entityName: fact_feedback_topic
+			schemaName: dbo
+			expressionSource: DatabaseQuery

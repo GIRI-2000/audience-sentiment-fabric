@@ -1,0 +1,139 @@
+table dim_subscriber
+	lineageTag: e16821e8-d84d-562f-becf-9aaba79403a3
+	sourceLineageTag: [dbo].[dim_subscriber]
+
+	column subscriber_id
+		dataType: string
+		lineageTag: 315026b1-10e0-534a-bfdf-8b0e80670147
+		sourceLineageTag: subscriber_id
+		summarizeBy: none
+		sourceColumn: subscriber_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: 7923b3dd-385c-549d-89b6-717aa59dc481
+		sourceLineageTag: first_name
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: e7bd28da-5af3-5a56-a707-e42a68cbb3dc
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: b852214a-303b-5c92-b24b-b3c40a507618
+		sourceLineageTag: country
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan_tier
+		dataType: string
+		lineageTag: c7cb1f29-4512-5de6-a4f5-60b2257e394e
+		sourceLineageTag: plan_tier
+		summarizeBy: none
+		sourceColumn: plan_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band
+		dataType: string
+		lineageTag: 86a7260f-8839-5ef6-a81d-9c690766ddce
+		sourceLineageTag: age_band
+		summarizeBy: none
+		sourceColumn: age_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column signup_date
+		dataType: dateTime
+		lineageTag: a9425247-7e79-5134-b58f-5efcdd84f9e8
+		sourceLineageTag: signup_date
+		summarizeBy: none
+		sourceColumn: signup_date
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 154e9ba6-5836-555a-9708-a985a0386d44
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_from
+		dataType: dateTime
+		lineageTag: 1db5fec4-c27a-5429-abea-e3310fe600ea
+		sourceLineageTag: valid_from
+		summarizeBy: none
+		sourceColumn: valid_from
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_to
+		dataType: dateTime
+		lineageTag: 8ab15271-48a1-5f09-b564-7832c85ab2e0
+		sourceLineageTag: valid_to
+		summarizeBy: none
+		sourceColumn: valid_to
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current
+		dataType: boolean
+		lineageTag: 3af5121f-371a-5e04-bf05-047661cb9a9d
+		sourceLineageTag: is_current
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column version
+		dataType: int64
+		lineageTag: ab978194-a2f5-5730-8f7d-bdcebf7ecde3
+		sourceLineageTag: version
+		summarizeBy: sum
+		sourceColumn: version
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_sk
+		dataType: int64
+		lineageTag: 63ea1d24-fff2-567f-a280-d26a6cfaedd1
+		sourceLineageTag: subscriber_sk
+		summarizeBy: none
+		sourceColumn: subscriber_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_key
+		dataType: string
+		lineageTag: 865ebcf6-3fdf-571b-92ac-00f1416e440a
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_subscriber = entity
+		mode: directLake
+		source
+			entityName: dim_subscriber
+			schemaName: dbo
+			expressionSource: DatabaseQuery

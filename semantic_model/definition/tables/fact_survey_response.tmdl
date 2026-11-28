@@ -1,0 +1,140 @@
+table fact_survey_response
+	lineageTag: 73f1b56e-5c0d-59a1-bd47-347493da5974
+	sourceLineageTag: [dbo].[fact_survey_response]
+
+	measure 'Survey Responses' = COUNTROWS(fact_survey_response)
+		formatString: #,0
+		lineageTag: ccae9a18-9f42-5e41-abed-8b0d2de77d1f
+
+	measure 'Avg CSAT' = AVERAGE(fact_survey_response[csat_score])
+		formatString: 0.00
+		lineageTag: 1fd973c2-7603-57d4-a4a6-06e493d21986
+
+	measure NPS = 100 * AVERAGE(fact_survey_response[nps_bucket])
+		formatString: 0
+		lineageTag: 9e486c28-cb4c-5435-b299-6bdae369f593
+
+	column response_id
+		dataType: string
+		lineageTag: 6b93d84c-eca2-5de1-9c5a-b39b58022b25
+		sourceLineageTag: response_id
+		summarizeBy: none
+		sourceColumn: response_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		lineageTag: 293aff45-b1be-516f-a8a4-37e9387bcc78
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column survey_date
+		dataType: dateTime
+		lineageTag: ee5ede6c-4b2c-5729-9cf6-063694388fa1
+		sourceLineageTag: survey_date
+		summarizeBy: none
+		sourceColumn: survey_date
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_sk
+		dataType: int64
+		lineageTag: 6aba1815-93bc-5928-8592-054e81427f42
+		sourceLineageTag: subscriber_sk
+		summarizeBy: none
+		sourceColumn: subscriber_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_id
+		dataType: string
+		lineageTag: ba6079ca-19d1-5084-aa6a-a05f5e59fb15
+		sourceLineageTag: subscriber_id
+		summarizeBy: none
+		sourceColumn: subscriber_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_key
+		dataType: string
+		lineageTag: 5de89d29-2c7f-5709-ac51-872c7c5494fa
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column survey_version
+		dataType: string
+		lineageTag: 6ee5883f-bc9f-58c9-bbf8-705ac312b480
+		sourceLineageTag: survey_version
+		summarizeBy: none
+		sourceColumn: survey_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column nps_score
+		dataType: int64
+		lineageTag: 52b14477-9819-5a3a-8f84-34317e823248
+		sourceLineageTag: nps_score
+		summarizeBy: sum
+		sourceColumn: nps_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column csat_score
+		dataType: int64
+		lineageTag: 55d444e2-5068-50ef-9175-8302a5ab5c67
+		sourceLineageTag: csat_score
+		summarizeBy: sum
+		sourceColumn: csat_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column content_rating
+		dataType: int64
+		lineageTag: f180f99e-6ccd-5313-a9c8-4589298bd98c
+		sourceLineageTag: content_rating
+		summarizeBy: sum
+		sourceColumn: content_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_quality_rating
+		dataType: int64
+		lineageTag: d98f45f8-e1bb-5360-bc1e-b6ab46d28d74
+		sourceLineageTag: streaming_quality_rating
+		summarizeBy: sum
+		sourceColumn: streaming_quality_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column would_recommend
+		dataType: int64
+		lineageTag: 0058249d-9725-5d87-be00-59c41ec46b14
+		sourceLineageTag: would_recommend
+		summarizeBy: sum
+		sourceColumn: would_recommend
+
+		annotation SummarizationSetBy = Automatic
+
+	column nps_bucket
+		dataType: int64
+		lineageTag: 01a19e6f-79d1-52a9-9673-14076912b31f
+		sourceLineageTag: nps_bucket
+		summarizeBy: sum
+		sourceColumn: nps_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_survey_response = entity
+		mode: directLake
+		source
+			entityName: fact_survey_response
+			schemaName: dbo
+			expressionSource: DatabaseQuery

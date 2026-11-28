@@ -1,0 +1,92 @@
+table agg_sentiment_trend_segment
+	lineageTag: 158bf5c7-2b46-5cf0-862c-b6d5851cb175
+	sourceLineageTag: [dbo].[agg_sentiment_trend_segment]
+
+	column week_start
+		dataType: dateTime
+		lineageTag: 17393364-9472-5f58-8083-7245530dbaef
+		sourceLineageTag: week_start
+		summarizeBy: none
+		sourceColumn: week_start
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_key
+		dataType: string
+		lineageTag: f5126115-1b1d-5de6-bb18-98a07cb86ea3
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: caa4b6f2-7977-5f12-95ef-4f8180f1a38d
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column feedback_items
+		dataType: int64
+		lineageTag: a27b262a-a745-510d-9aeb-1f432f4b563b
+		sourceLineageTag: feedback_items
+		summarizeBy: sum
+		sourceColumn: feedback_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_sentiment
+		dataType: double
+		lineageTag: 1fff8dbe-ea9a-5684-9eac-140a3890d731
+		sourceLineageTag: avg_sentiment
+		summarizeBy: sum
+		sourceColumn: avg_sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_negative
+		dataType: double
+		lineageTag: a1e75851-9ef1-5695-ae36-c54ef6639b21
+		sourceLineageTag: pct_negative
+		summarizeBy: sum
+		sourceColumn: pct_negative
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_positive
+		dataType: double
+		lineageTag: 3bcac8d1-14dc-5678-96d3-2eae29a8ee64
+		sourceLineageTag: pct_positive
+		summarizeBy: sum
+		sourceColumn: pct_positive
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_confidence
+		dataType: double
+		lineageTag: cf091f78-7a43-53bb-bed6-afcb164b5caf
+		sourceLineageTag: avg_confidence
+		summarizeBy: sum
+		sourceColumn: avg_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		lineageTag: 8d85e91f-b6b3-512b-ae5e-e3f247c26257
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_sentiment_trend_segment = entity
+		mode: directLake
+		source
+			entityName: agg_sentiment_trend_segment
+			schemaName: dbo
+			expressionSource: DatabaseQuery

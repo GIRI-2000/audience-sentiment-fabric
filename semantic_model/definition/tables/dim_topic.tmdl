@@ -1,0 +1,46 @@
+table dim_topic
+	lineageTag: 24aad25e-33f7-5708-9bfd-43cddbb40bb4
+	sourceLineageTag: [dbo].[dim_topic]
+
+	column topic_code
+		dataType: string
+		lineageTag: 54aeafc3-a9d0-513f-8f17-495460c010f6
+		sourceLineageTag: topic_code
+		summarizeBy: none
+		sourceColumn: topic_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column topic_name
+		dataType: string
+		lineageTag: a0b0102f-66ea-505c-9dd7-0d80320ec002
+		sourceLineageTag: topic_name
+		summarizeBy: none
+		sourceColumn: topic_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column topic_group
+		dataType: string
+		lineageTag: 5b265228-c936-5a02-a1a6-2e6e1e628364
+		sourceLineageTag: topic_group
+		summarizeBy: none
+		sourceColumn: topic_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column synonyms
+		dataType: string
+		lineageTag: a6c97c5c-049a-5c5d-b57b-c17aca0789ff
+		sourceLineageTag: synonyms
+		summarizeBy: none
+		sourceColumn: synonyms
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_topic = entity
+		mode: directLake
+		source
+			entityName: dim_topic
+			schemaName: dbo
+			expressionSource: DatabaseQuery

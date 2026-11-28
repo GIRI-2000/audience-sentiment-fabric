@@ -1,0 +1,268 @@
+{
+ "properties": {
+  "description": "Master pipeline: ingest -> silver -> AI -> gold -> evidence, with on-failure logging",
+  "activities": [
+   {
+    "name": "Set batch_id",
+    "type": "SetVariable",
+    "dependsOn": [],
+    "policy": {
+     "secureOutput": false,
+     "secureInput": false
+    },
+    "typeProperties": {
+     "variableName": "batch_id",
+     "value": {
+      "value": "@if(empty(pipeline().parameters.batch_id), concat('B', formatDateTime(utcnow(), 'yyyyMMddHHmmss')), pipeline().parameters.batch_id)",
+      "type": "Expression"
+     }
+    }
+   },
+   {
+    "name": "Ingest to Bronze",
+    "type": "TridentNotebook",
+    "dependsOn": [
+     {
+      "activity": "Set batch_id",
+      "dependencyConditions": [
+       "Succeeded"
+      ]
+     }
+    ],
+    "policy": {
+     "timeout": "0.02:00:00",
+     "retry": 1,
+     "retryIntervalInSeconds": 60,
+     "secureOutput": false,
+     "secureInput": false
+    },
+    "typeProperties": {
+     "notebookId": "09f370a5-c472-48f7-9c2f-0ee860839f2f",
+     "workspaceId": "c791329c-4fa7-46c6-9ccc-e219836cc34e",
+     "parameters": {
+      "batch_id": {
+       "value": {
+        "value": "@variables('batch_id')",
+        "type": "Expression"
+       },
+       "type": "string"
+      }
+     }
+    }
+   },
+   {
+    "name": "Silver conform and DQ",
+    "type": "TridentNotebook",
+    "dependsOn": [
+     {
+      "activity": "Ingest to Bronze",
+      "dependencyConditions": [
+       "Succeeded"
+      ]
+     }
+    ],
+    "policy": {
+     "timeout": "0.02:00:00",
+     "retry": 1,
+     "retryIntervalInSeconds": 60,
+     "secureOutput": false,
+     "secureInput": false
+    },
+    "typeProperties": {
+     "notebookId": "21e3aeff-914b-4078-992f-3683a9cfd34c",
+     "workspaceId": "c791329c-4fa7-46c6-9ccc-e219836cc34e",
+     "parameters": {
+      "batch_id": {
+       "value": {
+        "value": "@variables('batch_id')",
+        "type": "Expression"
+       },
+       "type": "string"
+      },
+      "_inlineInstallationEnabled": {
+       "value": "true",
+       "type": "bool"
+      }
+     }
+    }
+   },
+   {
+    "name": "AI enrichment",
+    "type": "TridentNotebook",
+    "dependsOn": [
+     {
+      "activity": "Silver conform and DQ",
+      "dependencyConditions": [
+       "Succeeded"
+      ]
+     }
+    ],
+    "policy": {
+     "timeout": "0.02:00:00",
+     "retry": 1,
+     "retryIntervalInSeconds": 60,
+     "secureOutput": false,
+     "secureInput": false
+    },
+    "typeProperties": {
+     "notebookId": "ab06fbcd-25c8-4864-8eac-bbee7865713c",
+     "workspaceId": "c791329c-4fa7-46c6-9ccc-e219836cc34e",
+     "parameters": {
+      "batch_id": {
+       "value": {
+        "value": "@variables('batch_id')",
+        "type": "Expression"
+       },
+       "type": "string"
+      },
+      "simulate_api_failure_pct": {
+       "value": {
+        "value": "@pipeline().parameters.simulate_api_failure_pct",
+        "type": "Expression"
+       },
+       "type": "float"
+      }
+     }
+    }
+   },
+   {
+    "name": "Gold data product",
+    "type": "TridentNotebook",
+    "dependsOn": [
+     {
+      "activity": "AI enrichment",
+      "dependencyConditions": [
+       "Succeeded"
+      ]
+     }
+    ],
+    "policy": {
+     "timeout": "0.02:00:00",
+     "retry": 1,
+     "retryIntervalInSeconds": 60,
+     "secureOutput": false,
+     "secureInput": false
+    },
+    "typeProperties": {
+     "notebookId": "e0c5102c-d9f6-4334-a429-73034b7350ab",
+     "workspaceId": "c791329c-4fa7-46c6-9ccc-e219836cc34e",
+     "parameters": {
+      "batch_id": {
+       "value": {
+        "value": "@variables('batch_id')",
+        "type": "Expression"
+       },
+       "type": "string"
+      }
+     }
+    }
+   },
+   {
+    "name": "Evidence pack",
+    "type": "TridentNotebook",
+    "dependsOn": [
+     {
+      "activity": "Gold data product",
+      "dependencyConditions": [
+       "Succeeded"
+      ]
+     }
+    ],
+    "policy": {
+     "timeout": "0.02:00:00",
+     "retry": 1,
+     "retryIntervalInSeconds": 60,
+     "secureOutput": false,
+     "secureInput": false
+    },
+    "typeProperties": {
+     "notebookId": "609c60e9-4f8a-41b4-8536-07a678c87a6c",
+     "workspaceId": "c791329c-4fa7-46c6-9ccc-e219836cc34e",
+     "parameters": {
+      "batch_id": {
+       "value": {
+        "value": "@variables('batch_id')",
+        "type": "Expression"
+       },
+       "type": "string"
+      }
+     }
+    }
+   },
+   {
+    "name": "Log failure",
+    "type": "TridentNotebook",
+    "dependsOn": [
+     {
+      "activity": "Evidence pack",
+      "dependencyConditions": [
+       "Failed",
+       "Skipped"
+      ]
+     }
+    ],
+    "policy": {
+     "timeout": "0.02:00:00",
+     "retry": 1,
+     "retryIntervalInSeconds": 60,
+     "secureOutput": false,
+     "secureInput": false
+    },
+    "typeProperties": {
+     "notebookId": "cbb90f3a-1526-47c1-9afe-70a9b0226e59",
+     "workspaceId": "c791329c-4fa7-46c6-9ccc-e219836cc34e",
+     "parameters": {
+      "batch_id": {
+       "value": {
+        "value": "@variables('batch_id')",
+        "type": "Expression"
+       },
+       "type": "string"
+      },
+      "pipeline_run_id": {
+       "value": {
+        "value": "@pipeline().RunId",
+        "type": "Expression"
+       },
+       "type": "string"
+      }
+     }
+    }
+   },
+   {
+    "name": "Fail pipeline",
+    "type": "Fail",
+    "dependsOn": [
+     {
+      "activity": "Log failure",
+      "dependencyConditions": [
+       "Succeeded"
+      ]
+     }
+    ],
+    "typeProperties": {
+     "message": {
+      "value": "@concat('pl_master failed for batch ', variables('batch_id'), '; see ops_run_log')",
+      "type": "Expression"
+     },
+     "errorCode": "500"
+    }
+   }
+  ],
+  "parameters": {
+   "batch_id": {
+    "type": "string",
+    "defaultValue": ""
+   },
+   "simulate_api_failure_pct": {
+    "type": "float",
+    "defaultValue": 0
+   }
+  },
+  "variables": {
+   "batch_id": {
+    "type": "String"
+   }
+  }
+ }
+}

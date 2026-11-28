@@ -1,0 +1,101 @@
+table ops_run_log
+	lineageTag: 4c213b25-930b-5228-b368-28790d040d30
+	sourceLineageTag: [dbo].[ops_run_log]
+
+	measure 'Stage Runs' = COUNTROWS(ops_run_log)
+		formatString: #,0
+		lineageTag: ed9e040c-7ad6-5384-ab06-f879015f4f51
+
+	measure 'Failed Stages' = CALCULATE(COUNTROWS(ops_run_log), ops_run_log[status] = "FAILED")
+		formatString: #,0
+		lineageTag: 09096572-751b-5e3f-bacf-5cd7e4c30df9
+
+	column batch_id
+		dataType: string
+		lineageTag: 8a2d8249-cf15-5a3a-8eae-21eec7e0d54a
+		sourceLineageTag: batch_id
+		summarizeBy: none
+		sourceColumn: batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column notebook
+		dataType: string
+		lineageTag: fd875752-aeb1-59a7-b6aa-4c85b32805e7
+		sourceLineageTag: notebook
+		summarizeBy: none
+		sourceColumn: notebook
+
+		annotation SummarizationSetBy = Automatic
+
+	column stage
+		dataType: string
+		lineageTag: 7bba088d-7f04-5ba4-92e3-af5a0cbfca25
+		sourceLineageTag: stage
+		summarizeBy: none
+		sourceColumn: stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: c4bd814f-f810-5df6-825c-fa185a08cb35
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_ts
+		dataType: dateTime
+		lineageTag: eff16c29-5ed5-5a7d-9ccd-181da9179ab4
+		sourceLineageTag: start_ts
+		summarizeBy: none
+		sourceColumn: start_ts
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_ts
+		dataType: dateTime
+		lineageTag: ddf37eeb-5d71-5ff3-9e00-9bf6a93b2b13
+		sourceLineageTag: end_ts
+		summarizeBy: none
+		sourceColumn: end_ts
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_s
+		dataType: double
+		lineageTag: c2d92095-a9e2-59c6-b453-424c5961f802
+		sourceLineageTag: duration_s
+		summarizeBy: sum
+		sourceColumn: duration_s
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_out
+		dataType: int64
+		lineageTag: db1ac3da-999f-5bc9-ae0a-a4fe609aff69
+		sourceLineageTag: rows_out
+		summarizeBy: sum
+		sourceColumn: rows_out
+
+		annotation SummarizationSetBy = Automatic
+
+	column message
+		dataType: string
+		lineageTag: c3d4d48c-a1b9-50d3-889c-2d20c872abaf
+		sourceLineageTag: message
+		summarizeBy: none
+		sourceColumn: message
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ops_run_log = entity
+		mode: directLake
+		source
+			entityName: ops_run_log
+			schemaName: dbo
+			expressionSource: DatabaseQuery

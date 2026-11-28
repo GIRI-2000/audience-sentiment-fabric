@@ -1,0 +1,111 @@
+relationship 3d3c0d29-74d1-5036-8dbd-69af2f23ef0b
+	fromColumn: fact_viewing_activity.date_key
+	toColumn: dim_date.date_key
+
+relationship 94da2120-b308-597a-8d6b-8c67347ffffb
+	fromColumn: fact_viewing_activity.subscriber_sk
+	toColumn: dim_subscriber.subscriber_sk
+
+relationship 5ca1ee7b-15f0-540c-af79-6e16356f72ad
+	fromColumn: fact_viewing_activity.content_id
+	toColumn: dim_content.content_id
+
+relationship 1f32a270-d087-5f26-b536-e9e7a00bb518
+	fromColumn: fact_viewing_activity.device_key
+	toColumn: dim_platform_device.device_key
+
+relationship 486f4b2d-1175-5bec-a01a-e011737615d4
+	fromColumn: fact_viewing_activity.segment_key
+	toColumn: dim_segment.segment_key
+
+relationship 10bd7527-1122-55c3-a2e2-929e8b56a482
+	fromColumn: fact_platform_usage.date_key
+	toColumn: dim_date.date_key
+
+relationship ab60831b-2dcb-5454-a51b-aa9095349f03
+	fromColumn: fact_platform_usage.subscriber_sk
+	toColumn: dim_subscriber.subscriber_sk
+
+relationship a6d8706d-61fe-58a1-8b93-297fba07cbc8
+	fromColumn: fact_platform_usage.device_key
+	toColumn: dim_platform_device.device_key
+
+relationship e843f15d-88f8-53f7-9702-081a286acba9
+	fromColumn: fact_platform_usage.segment_key
+	toColumn: dim_segment.segment_key
+
+relationship 7787a6eb-6c50-588f-a896-896225401388
+	fromColumn: fact_feedback_sentiment.date_key
+	toColumn: dim_date.date_key
+
+relationship 64eb7b8d-2e8e-5d58-ad16-faf8c7721f00
+	fromColumn: fact_feedback_sentiment.subscriber_sk
+	toColumn: dim_subscriber.subscriber_sk
+
+relationship 75dc9c18-41f8-54ef-ba6f-bb366a485f58
+	fromColumn: fact_feedback_sentiment.segment_key
+	toColumn: dim_segment.segment_key
+
+relationship c63a67a7-4618-5c84-8b46-690a14955cdd
+	fromColumn: fact_feedback_sentiment.primary_topic
+	toColumn: dim_topic.topic_code
+
+relationship 20652a3b-dedb-5df9-89c6-269589c57891
+	fromColumn: fact_feedback_topic.topic_code
+	toColumn: dim_topic.topic_code
+
+relationship 38240640-2bab-5e3d-b12c-53d18a5e047c
+	fromColumn: fact_feedback_topic.date_key
+	toColumn: dim_date.date_key
+
+relationship 099a514d-d9a9-5ea5-a37b-2ff8b9b27bfb
+	fromColumn: fact_survey_response.date_key
+	toColumn: dim_date.date_key
+
+relationship 289c86a5-3e07-50d5-92cd-97f8425f327e
+	fromColumn: fact_survey_response.subscriber_sk
+	toColumn: dim_subscriber.subscriber_sk
+
+relationship c1e0dfbd-b132-514f-98e1-9abf04a2b51c
+	fromColumn: fact_survey_response.segment_key
+	toColumn: dim_segment.segment_key
+
+relationship c97dd73b-55e9-5018-8af7-f2c4f0eda217
+	fromColumn: agg_viewer_satisfaction.date_key
+	toColumn: dim_date.date_key
+
+relationship d4b8b500-1aef-5f72-ab60-3280eb9e7358
+	fromColumn: agg_viewer_satisfaction.segment_key
+	toColumn: dim_segment.segment_key
+
+relationship 4836f284-ba69-53cd-a9b3-5de6e92412f9
+	fromColumn: agg_sentiment_trend_segment.date_key
+	toColumn: dim_date.date_key
+
+relationship b2ee76a6-cebb-5af6-a930-6b6c37277ec2
+	fromColumn: agg_sentiment_trend_segment.segment_key
+	toColumn: dim_segment.segment_key
+
+relationship f7dd5d2d-d37b-54f2-9f9c-eebe62d3dc4f
+	fromColumn: agg_subscriber_experience.subscriber_sk
+	toColumn: dim_subscriber.subscriber_sk
+
+relationship acc108b2-c400-5a95-8791-f81d38840cd3
+	fromColumn: agg_segment_insights.date_key
+	toColumn: dim_date.date_key
+
+relationship 7a9600ad-7802-55ee-92a6-9602b88ba8e1
+	fromColumn: agg_segment_insights.segment_key
+	toColumn: dim_segment.segment_key
+
+relationship 63b531f4-11b8-566d-b2ee-24e20fa18625
+	fromColumn: agg_segment_recommendations.date_key
+	toColumn: dim_date.date_key
+
+relationship e764f199-dfc3-5838-9ed5-4e072a1ee6f9
+	fromColumn: agg_segment_recommendations.segment_key
+	toColumn: dim_segment.segment_key
+
+relationship 021a7f26-cd37-51ed-9e7b-e3ec8863953f
+	fromColumn: agg_recurring_concerns.topic_code
+	toColumn: dim_topic.topic_code
