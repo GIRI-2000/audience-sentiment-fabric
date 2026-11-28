@@ -1,0 +1,30 @@
+{
+  "subscription": "Azure subscription 1",
+  "resource_group": "rg-audience-sentiment",
+  "region": "eastus2",
+  "aoai_endpoint": "https://aoai-audsent-giri.openai.azure.com/",
+  "aoai_api_version": "2025-04-01-preview",
+  "aoai_sentiment_deployment": "sentiment-luna",
+  "aoai_summary_deployment": "summary-gpt5",
+  "key_vault_url": "https://kv-audsent-sqayl5.vault.azure.net/",
+  "key_vault_secret_name": "aoai-key",
+  "fabric_capacity_id": "d88337e1-6b21-4240-ba72-d85ea93336bd",
+  "workspace_name": "WS_Audience_Sentiment_Analytics",
+  "workspace_id": "c791329c-4fa7-46c6-9ccc-e219836cc34e",
+  "lakehouses": {
+    "lh_bronze": "0ce5a7f0-e398-4038-b6ac-41c31309e22a",
+    "lh_silver": "543367ec-1788-44be-aa67-3279aa1597d5",
+    "lh_gold": "721865cd-dcc0-4aed-ac7d-cb031b98c8a4"
+  },
+  "notebooks": {
+    "nb_ingest_bronze": "09f370a5-c472-48f7-9c2f-0ee860839f2f",
+    "nb_silver": "21e3aeff-914b-4078-992f-3683a9cfd34c",
+    "nb_ai_enrich": "ab06fbcd-25c8-4864-8eac-bbee7865713c",
+    "nb_gold": "e0c5102c-d9f6-4334-a429-73034b7350ab",
+    "nb_evidence": "609c60e9-4f8a-41b4-8536-07a678c87a6c",
+    "nb_log_failure": "cbb90f3a-1526-47c1-9afe-70a9b0226e59"
+  },
+  "pipeline_id": "e95b7d79-45c8-472c-a985-e75f1a233134",
+  "semantic_model_id": "0a13217d-248c-4be2-84fd-ab6d731775d4",
+  "report_id": "c256af88-05bc-4227-906c-a52dd688edd8"
+}

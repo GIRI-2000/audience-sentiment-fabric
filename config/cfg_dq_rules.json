@@ -1,0 +1,13 @@
+[
+  {"rule_id": "SUB_ID_VALID", "table": "slv_subscriber", "column": "subscriber_id", "rule_type": "not_null", "params": {}, "severity": "error", "action": "quarantine", "description": "Subscriber ID could be standardised"},
+  {"rule_id": "SUB_PLAN_SET", "table": "slv_subscriber", "column": "plan_tier", "rule_type": "in_set", "params": {"values": ["Basic", "Standard", "Premium"]}, "severity": "error", "action": "quarantine", "description": "Plan tier is a known value"},
+  {"rule_id": "VIEW_SUB_VALID", "table": "slv_viewing", "column": "subscriber_id", "rule_type": "not_null", "params": {}, "severity": "error", "action": "quarantine", "description": "Viewing row has a valid subscriber"},
+  {"rule_id": "VIEW_MINUTES_RANGE", "table": "slv_viewing", "column": "watch_minutes", "rule_type": "range", "params": {"min": 0, "max": 600}, "severity": "error", "action": "quarantine", "description": "Watch minutes between 0 and 600"},
+  {"rule_id": "VIEW_CONTENT_KNOWN", "table": "slv_viewing", "column": "content_known", "rule_type": "expression", "params": {"sql": "content_known = true"}, "severity": "warning", "action": "flag", "description": "Content ID exists in the catalogue"},
+  {"rule_id": "EVT_ID_NOT_NULL", "table": "slv_platform_events", "column": "event_id", "rule_type": "not_null", "params": {}, "severity": "error", "action": "quarantine", "description": "Event has an ID"},
+  {"rule_id": "EVT_TS_NOT_NULL", "table": "slv_platform_events", "column": "event_ts", "rule_type": "not_null", "params": {}, "severity": "error", "action": "quarantine", "description": "Event timestamp parses"},
+  {"rule_id": "EVT_TYPE_SET", "table": "slv_platform_events", "column": "event_type", "rule_type": "in_set", "params": {"values": ["app_start", "play_start", "buffering", "playback_error", "crash", "search", "login"]}, "severity": "warning", "action": "flag", "description": "Known event type"},
+  {"rule_id": "SURVEY_CSAT_RANGE", "table": "slv_survey", "column": "csat_score", "rule_type": "range", "params": {"min": 1, "max": 5}, "severity": "error", "action": "quarantine", "description": "CSAT between 1 and 5"},
+  {"rule_id": "SURVEY_NPS_RANGE", "table": "slv_survey", "column": "nps_score", "rule_type": "range", "params": {"min": 0, "max": 10}, "severity": "error", "action": "quarantine", "description": "NPS between 0 and 10"},
+  {"rule_id": "FB_TEXT_PRESENT", "table": "slv_feedback", "column": "text_length", "rule_type": "range", "params": {"min": 20}, "severity": "error", "action": "quarantine", "description": "Extracted text has at least 20 characters"}
+]

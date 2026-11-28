@@ -1,0 +1,11 @@
+.env
+*.env
+secrets*
+*.key
+__pycache__/
+.pytest_cache/
+*.pyc
+data_generator/output/
+notebooks/build/
+deploy/libs/
+evidence/scenario_state.json

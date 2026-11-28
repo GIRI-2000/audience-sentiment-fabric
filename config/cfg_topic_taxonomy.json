@@ -1,0 +1,12 @@
+[
+  {"topic_code": "streaming_quality", "topic_name": "Streaming quality", "topic_group": "Platform", "synonyms": ["buffering", "resolution", "freezing", "stutter", "lag"]},
+  {"topic_code": "app_stability", "topic_name": "App stability", "topic_group": "Platform", "synonyms": ["crash", "logout", "error code", "freeze"]},
+  {"topic_code": "device_compatibility", "topic_name": "Device compatibility", "topic_group": "Platform", "synonyms": ["smart tv", "casting", "older device"]},
+  {"topic_code": "live_events", "topic_name": "Live events", "topic_group": "Platform", "synonyms": ["live match", "kick-off", "live stream"]},
+  {"topic_code": "content_library", "topic_name": "Content library", "topic_group": "Content", "synonyms": ["catalogue", "originals", "removed", "new films"]},
+  {"topic_code": "recommendations", "topic_name": "Recommendations", "topic_group": "Content", "synonyms": ["personalised", "home page", "suggestions"]},
+  {"topic_code": "subtitles_audio", "topic_name": "Subtitles and audio", "topic_group": "Content", "synonyms": ["subtitles", "audio", "sound"]},
+  {"topic_code": "pricing_billing", "topic_name": "Pricing and billing", "topic_group": "Commercial", "synonyms": ["price", "charged", "upgrade", "billing"]},
+  {"topic_code": "ads", "topic_name": "Advertising", "topic_group": "Commercial", "synonyms": ["adverts", "ads", "commercials"]},
+  {"topic_code": "customer_support", "topic_name": "Customer support", "topic_group": "Service", "synonyms": ["support", "agent", "chat", "service"]}
+]

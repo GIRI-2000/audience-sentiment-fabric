@@ -1,0 +1,4 @@
+{
+  "v1": {"signature": ["satisfaction_1to5"], "rename": {"satisfaction_1to5": "csat_score"}},
+  "v2": {"signature": ["csat_score", "would_recommend"], "rename": {}}
+}
