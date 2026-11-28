@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v037",
+  "position": {
+    "x": 740,
+    "y": 465,
+    "z": 37,
+    "height": 240,
+    "width": 520,
+    "tabOrder": 37
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_run_log"
+                    }
+                  },
+                  "Property": "batch_id"
+                }
+              },
+              "queryRef": "ops_run_log.batch_id",
+              "nativeQueryRef": "batch_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_run_log"
+                    }
+                  },
+                  "Property": "notebook"
+                }
+              },
+              "queryRef": "ops_run_log.notebook",
+              "nativeQueryRef": "notebook"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_run_log"
+                    }
+                  },
+                  "Property": "stage"
+                }
+              },
+              "queryRef": "ops_run_log.stage",
+              "nativeQueryRef": "stage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_run_log"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "ops_run_log.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ops_run_log"
+                        }
+                      },
+                      "Property": "duration_s"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ops_run_log.duration_s)",
+              "nativeQueryRef": "Sum of duration_s"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Run log'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v019",
+  "position": {
+    "x": 20,
+    "y": 55,
+    "z": 19,
+    "height": 260,
+    "width": 410,
+    "tabOrder": 19
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_recurring_concerns"
+                    }
+                  },
+                  "Property": "topic_name"
+                }
+              },
+              "queryRef": "agg_recurring_concerns.topic_name",
+              "nativeQueryRef": "topic_name"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "agg_recurring_concerns"
+                        }
+                      },
+                      "Property": "negative_mentions_total"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(agg_recurring_concerns.negative_mentions_total)",
+              "nativeQueryRef": "Sum of negative_mentions_total"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "agg_recurring_concerns"
+                        }
+                      },
+                      "Property": "weeks_present_last4"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(agg_recurring_concerns.weeks_present_last4)",
+              "nativeQueryRef": "Sum of weeks_present_last4"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_recurring_concerns"
+                    }
+                  },
+                  "Property": "trend"
+                }
+              },
+              "queryRef": "agg_recurring_concerns.trend",
+              "nativeQueryRef": "trend"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_recurring_concerns"
+                    }
+                  },
+                  "Property": "is_recurring"
+                }
+              },
+              "queryRef": "agg_recurring_concerns.is_recurring",
+              "nativeQueryRef": "is_recurring"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Recurring concerns (auto-detected)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

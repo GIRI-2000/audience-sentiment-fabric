@@ -1,14 +1,9 @@
 {
- "version": "1.0",
- "datasetReference": {
-  "byPath": null,
-  "byConnection": {
-   "connectionString": null,
-   "pbiServiceModelId": null,
-   "pbiModelVirtualServerName": "sobe_wowvirtualserver",
-   "pbiModelDatabaseName": "0a13217d-248c-4be2-84fd-ab6d731775d4",
-   "name": "EntityDataSource",
-   "connectionType": "pbiServiceXmlaStyleLive"
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+  "version": "4.0",
+  "datasetReference": {
+    "byConnection": {
+      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/WS_Audience_Sentiment_Analytics;initial catalog=\"sm_audience_sentiment\";integrated security=ClaimsToken;semanticmodelid=0a13217d-248c-4be2-84fd-ab6d731775d4"
+    }
   }
- }
 }

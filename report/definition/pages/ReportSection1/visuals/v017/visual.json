@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v017",
+  "position": {
+    "x": 660,
+    "y": 410,
+    "z": 17,
+    "height": 290,
+    "width": 600,
+    "tabOrder": 17
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "doc_type"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.doc_type",
+              "nativeQueryRef": "doc_type"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "Feedback Items"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.Feedback Items",
+              "nativeQueryRef": "Feedback Items"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "sentiment"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.sentiment",
+              "nativeQueryRef": "sentiment"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Feedback by document type and sentiment'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

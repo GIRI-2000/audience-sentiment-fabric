@@ -1,0 +1,214 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v021",
+  "position": {
+    "x": 20,
+    "y": 330,
+    "z": 21,
+    "height": 375,
+    "width": 1240,
+    "tabOrder": 21
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "item_date"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.item_date",
+              "nativeQueryRef": "item_date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "doc_type"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.doc_type",
+              "nativeQueryRef": "doc_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "sentiment"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.sentiment",
+              "nativeQueryRef": "sentiment"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_feedback_sentiment"
+                        }
+                      },
+                      "Property": "sentiment_score"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(fact_feedback_sentiment.sentiment_score)",
+              "nativeQueryRef": "Average of sentiment_score"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_feedback_sentiment"
+                        }
+                      },
+                      "Property": "confidence"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(fact_feedback_sentiment.confidence)",
+              "nativeQueryRef": "Average of confidence"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "primary_topic"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.primary_topic",
+              "nativeQueryRef": "primary_topic"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "complaints_text"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.complaints_text",
+              "nativeQueryRef": "complaints_text"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "evidence_quote"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.evidence_quote",
+              "nativeQueryRef": "evidence_quote"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "source_file_name"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.source_file_name",
+              "nativeQueryRef": "source_file_name"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_feedback_sentiment"
+                        }
+                      },
+                      "Property": "source_page"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_feedback_sentiment.source_page)",
+              "nativeQueryRef": "Sum of source_page"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "needs_review"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.needs_review",
+              "nativeQueryRef": "needs_review"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Feedback evidence with source references'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

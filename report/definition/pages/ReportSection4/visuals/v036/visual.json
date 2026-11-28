@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v036",
+  "position": {
+    "x": 20,
+    "y": 465,
+    "z": 36,
+    "height": 240,
+    "width": 700,
+    "tabOrder": 36
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_recon_log"
+                    }
+                  },
+                  "Property": "batch_id"
+                }
+              },
+              "queryRef": "ops_recon_log.batch_id",
+              "nativeQueryRef": "batch_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_recon_log"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "ops_recon_log.source",
+              "nativeQueryRef": "source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_recon_log"
+                    }
+                  },
+                  "Property": "layer"
+                }
+              },
+              "queryRef": "ops_recon_log.layer",
+              "nativeQueryRef": "layer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_recon_log"
+                    }
+                  },
+                  "Property": "metric"
+                }
+              },
+              "queryRef": "ops_recon_log.metric",
+              "nativeQueryRef": "metric"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ops_recon_log"
+                        }
+                      },
+                      "Property": "row_count"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ops_recon_log.row_count)",
+              "nativeQueryRef": "Sum of row_count"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reconciliation log'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

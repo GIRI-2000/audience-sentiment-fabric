@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v025",
+  "position": {
+    "x": 660,
+    "y": 400,
+    "z": 25,
+    "height": 300,
+    "width": 600,
+    "tabOrder": 25
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "week_start"
+                }
+              },
+              "queryRef": "dim_date.week_start",
+              "nativeQueryRef": "week_start"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_viewing_activity"
+                    }
+                  },
+                  "Property": "Buffering per View"
+                }
+              },
+              "queryRef": "fact_viewing_activity.Buffering per View",
+              "nativeQueryRef": "Buffering per View"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_sentiment"
+                    }
+                  },
+                  "Property": "Avg Sentiment"
+                }
+              },
+              "queryRef": "fact_feedback_sentiment.Avg Sentiment",
+              "nativeQueryRef": "Avg Sentiment"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Buffering per view and sentiment by week'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

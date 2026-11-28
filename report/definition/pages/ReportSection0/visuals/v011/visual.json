@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v011",
+  "position": {
+    "x": 660,
+    "y": 200,
+    "z": 11,
+    "height": 250,
+    "width": 600,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_topic"
+                    }
+                  },
+                  "Property": "topic_name"
+                }
+              },
+              "queryRef": "dim_topic.topic_name",
+              "nativeQueryRef": "topic_name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_topic"
+                    }
+                  },
+                  "Property": "Negative Topic Mentions"
+                }
+              },
+              "queryRef": "fact_feedback_topic.Negative Topic Mentions",
+              "nativeQueryRef": "Negative Topic Mentions"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Negative mentions by topic'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

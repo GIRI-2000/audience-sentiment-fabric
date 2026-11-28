@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v024",
+  "position": {
+    "x": 20,
+    "y": 400,
+    "z": 24,
+    "height": 300,
+    "width": 620,
+    "tabOrder": 24
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_platform_device"
+                    }
+                  },
+                  "Property": "device_type"
+                }
+              },
+              "queryRef": "dim_platform_device.device_type",
+              "nativeQueryRef": "device_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_platform_device"
+                    }
+                  },
+                  "Property": "os"
+                }
+              },
+              "queryRef": "dim_platform_device.os",
+              "nativeQueryRef": "os"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_platform_device"
+                    }
+                  },
+                  "Property": "app_version"
+                }
+              },
+              "queryRef": "dim_platform_device.app_version",
+              "nativeQueryRef": "app_version"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_platform_usage"
+                    }
+                  },
+                  "Property": "Platform Events"
+                }
+              },
+              "queryRef": "fact_platform_usage.Platform Events",
+              "nativeQueryRef": "Platform Events"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_platform_usage"
+                    }
+                  },
+                  "Property": "Error Rate"
+                }
+              },
+              "queryRef": "fact_platform_usage.Error Rate",
+              "nativeQueryRef": "Error Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_platform_usage"
+                    }
+                  },
+                  "Property": "Avg Latency ms"
+                }
+              },
+              "queryRef": "fact_platform_usage.Avg Latency ms",
+              "nativeQueryRef": "Avg Latency ms"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Platform performance by device and app build'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

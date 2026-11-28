@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v012",
+  "position": {
+    "x": 20,
+    "y": 465,
+    "z": 12,
+    "height": 240,
+    "width": 1240,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_segment_insights"
+                    }
+                  },
+                  "Property": "week_start"
+                }
+              },
+              "queryRef": "agg_segment_insights.week_start",
+              "nativeQueryRef": "week_start"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_segment_insights"
+                    }
+                  },
+                  "Property": "segment_key"
+                }
+              },
+              "queryRef": "agg_segment_insights.segment_key",
+              "nativeQueryRef": "segment_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_segment_insights"
+                    }
+                  },
+                  "Property": "summary"
+                }
+              },
+              "queryRef": "agg_segment_insights.summary",
+              "nativeQueryRef": "summary"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_segment_insights"
+                    }
+                  },
+                  "Property": "top_issues_text"
+                }
+              },
+              "queryRef": "agg_segment_insights.top_issues_text",
+              "nativeQueryRef": "top_issues_text"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AI weekly segment summaries'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

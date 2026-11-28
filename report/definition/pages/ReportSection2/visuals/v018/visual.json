@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v018",
+  "position": {
+    "x": 440,
+    "y": 55,
+    "z": 18,
+    "height": 260,
+    "width": 400,
+    "tabOrder": 18
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_preference"
+                    }
+                  },
+                  "Property": "preference_name"
+                }
+              },
+              "queryRef": "dim_preference.preference_name",
+              "nativeQueryRef": "preference_name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_feedback_preference"
+                    }
+                  },
+                  "Property": "Preference Mentions"
+                }
+              },
+              "queryRef": "fact_feedback_preference.Preference Mentions",
+              "nativeQueryRef": "Preference Mentions"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Viewer preferences (normalised taxonomy)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

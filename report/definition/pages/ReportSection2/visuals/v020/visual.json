@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v020",
+  "position": {
+    "x": 860,
+    "y": 55,
+    "z": 20,
+    "height": 260,
+    "width": 400,
+    "tabOrder": 20
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_segment_recommendations"
+                    }
+                  },
+                  "Property": "priority"
+                }
+              },
+              "queryRef": "agg_segment_recommendations.priority",
+              "nativeQueryRef": "priority"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_segment_recommendations"
+                    }
+                  },
+                  "Property": "owner_team"
+                }
+              },
+              "queryRef": "agg_segment_recommendations.owner_team",
+              "nativeQueryRef": "owner_team"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_segment_recommendations"
+                    }
+                  },
+                  "Property": "segment_key"
+                }
+              },
+              "queryRef": "agg_segment_recommendations.segment_key",
+              "nativeQueryRef": "segment_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_segment_recommendations"
+                    }
+                  },
+                  "Property": "action"
+                }
+              },
+              "queryRef": "agg_segment_recommendations.action",
+              "nativeQueryRef": "action"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AI recommendations'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v035",
+  "position": {
+    "x": 740,
+    "y": 200,
+    "z": 35,
+    "height": 250,
+    "width": 520,
+    "tabOrder": 35
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_alerts"
+                    }
+                  },
+                  "Property": "batch_id"
+                }
+              },
+              "queryRef": "ops_alerts.batch_id",
+              "nativeQueryRef": "batch_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_alerts"
+                    }
+                  },
+                  "Property": "alert_type"
+                }
+              },
+              "queryRef": "ops_alerts.alert_type",
+              "nativeQueryRef": "alert_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_alerts"
+                    }
+                  },
+                  "Property": "message"
+                }
+              },
+              "queryRef": "ops_alerts.message",
+              "nativeQueryRef": "message"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alerts'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

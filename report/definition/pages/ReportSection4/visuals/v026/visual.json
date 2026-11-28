@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "v026",
+  "position": {
+    "x": 1060,
+    "y": 5,
+    "z": 26,
+    "height": 80,
+    "width": 200,
+    "tabOrder": 26
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ops_run_log"
+                    }
+                  },
+                  "Property": "batch_id"
+                }
+              },
+              "queryRef": "ops_run_log.batch_id",
+              "nativeQueryRef": "batch_id"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Batch'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

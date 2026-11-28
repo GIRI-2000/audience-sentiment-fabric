@@ -38,6 +38,8 @@ findings = []
 files = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
                        capture_output=True, text=True, check=True).stdout.splitlines()
 for rel in files:
+    if not (ROOT / rel).exists():  # deleted in the working tree; its history is scanned below
+        continue
     data = (ROOT / rel).read_bytes()
     for name, val in secrets.items():
         if val.encode() in data:

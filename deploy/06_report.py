@@ -1,10 +1,11 @@
-"""Generate and deploy the Power BI report `rpt_audience_sentiment` (PBIR-Legacy report.json).
+"""Generate and deploy the Power BI report `rpt_audience_sentiment` in PBIR folder format (definition/pages/visuals).
 
 Five pages: Overview; Sentiment trend by segment; Drivers & complaints; Sentiment vs engagement;
 Data quality & ops. Bound to sm_audience_sentiment.
 """
 import json
 import pathlib
+import sys
 
 import fabric as f
 
@@ -31,51 +32,36 @@ def lit(v):
 
 
 def visual(vtype, x, y, w, h, roles, title=None, extra_objects=None):
+    """One PBIR visual container (definition/pages/<page>/visuals/<name>/visual.json)."""
     _vid[0] += 1
-    aliases, frm, select, proj = {}, [], [], {}
+    name = f"v{_vid[0]:03d}"
+    qs = {}
     for role, fields in roles.items():
-        proj[role] = []
+        projs = []
         for fld in fields:
             t = fld[1]
-            if t not in aliases:
-                aliases[t] = f"t{len(aliases)}"
-                frm.append({"Name": aliases[t], "Entity": t, "Type": 0})
-            src = {"SourceRef": {"Source": aliases[t]}}
+            src = {"SourceRef": {"Entity": t}}
             if fld[0] == "m":
-                name = f"{t}.{fld[2]}"
-                expr = {"Measure": {"Expression": src, "Property": fld[2]}}
+                field, qref, nref = {"Measure": {"Expression": src, "Property": fld[2]}}, f"{t}.{fld[2]}", fld[2]
             elif fld[0] == "c":
-                name = f"{t}.{fld[2]}"
-                expr = {"Column": {"Expression": src, "Property": fld[2]}}
+                field, qref, nref = {"Column": {"Expression": src, "Property": fld[2]}}, f"{t}.{fld[2]}", fld[2]
             else:
-                name = f"{'Sum' if fld[3] == 0 else 'Avg'}({t}.{fld[2]})"
-                expr = {"Aggregation": {"Expression": {"Column": {"Expression": src, "Property": fld[2]}}, "Function": fld[3]}}
-            if not any(s["Name"] == name for s in select):
-                select.append(dict(expr, Name=name))
-            ref = {"queryRef": name}
-            if role == "Category":
-                ref["active"] = True
-            proj[role].append(ref)
-    sv = {"visualType": vtype, "projections": proj,
-          "prototypeQuery": {"Version": 2, "From": frm, "Select": select}, "drillFilterOtherVisuals": True}
-    vc = {}
+                fn = "Sum" if fld[3] == 0 else "Average"
+                field = {"Aggregation": {"Expression": {"Column": {"Expression": src, "Property": fld[2]}}, "Function": fld[3]}}
+                qref, nref = f"{'Sum' if fld[3] == 0 else 'Avg'}({t}.{fld[2]})", f"{fn} of {fld[2]}"
+            projs.append({"field": field, "queryRef": qref, "nativeQueryRef": nref})
+        qs[role] = {"projections": projs}
+    v = {"visualType": vtype, "query": {"queryState": qs}}
     if title:
-        vc["title"] = [{"properties": {"text": lit(f"'{title}'"), "show": lit("true")}}]
-    if vc:
-        sv["vcObjects"] = vc
+        v["visualContainerObjects"] = {"title": [{"properties": {"show": lit("true"), "text": lit(f"'{title}'")}}]}
     if extra_objects:
-        sv["objects"] = extra_objects
-    conf = {"name": f"v{_vid[0]:03d}", "layouts": [{"id": 0, "position": {"x": x, "y": y, "z": _vid[0], "width": w, "height": h}}],
-            "singleVisual": sv}
-    return {"x": x, "y": y, "z": _vid[0], "width": w, "height": h, "config": json.dumps(conf), "filters": "[]"}
+        v["objects"] = extra_objects
+    return {"$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+            "name": name, "position": {"x": x, "y": y, "z": _vid[0], "height": h, "width": w, "tabOrder": _vid[0]}, "visual": v}
 
 
-def textbox(x, y, w, h, text, size="14pt", bold=True):
-    _vid[0] += 1
-    conf = {"name": f"v{_vid[0]:03d}", "layouts": [{"id": 0, "position": {"x": x, "y": y, "z": _vid[0], "width": w, "height": h}}],
-            "singleVisual": {"visualType": "textbox", "drillFilterOtherVisuals": True, "objects": {"general": [{"properties": {"paragraphs": [
-                {"textRuns": [{"value": text, "textStyle": {"fontSize": size, "fontWeight": "bold" if bold else "normal"}}]}]}}]}}}
-    return {"x": x, "y": y, "z": _vid[0], "width": w, "height": h, "config": json.dumps(conf), "filters": "[]"}
+def textbox(*_args, **_kw):
+    return None  # page titles are shown by the page tabs; plain text boxes are omitted in PBIR
 
 
 def cards(y, measures, x0=20, w=150, h=90, gap=8):
@@ -158,20 +144,51 @@ pages.append(("Data quality & ops", [
                                                      C("ops_run_log", "status"), A("ops_run_log", "duration_s")]}, "Run log"),
 ]))
 
-report = {"config": json.dumps({"version": "5.43", "activeSectionIndex": 0, "linguisticSchemaSyncVersion": 0, "objects": {}}),
-          "layoutOptimization": 0, "resourcePackages": [],
-          "sections": [{"name": f"ReportSection{i}", "displayName": name, "displayOption": 1, "width": 1280, "height": 720,
-                        "config": "{}", "filters": "[]", "ordinal": i, "visualContainers": vis}
-                       for i, (name, vis) in enumerate(pages)]}
-pbir = {"version": "1.0", "datasetReference": {"byPath": None, "byConnection": {
-    "connectionString": None, "pbiServiceModelId": None, "pbiModelVirtualServerName": "sobe_wowvirtualserver",
-    "pbiModelDatabaseName": SM, "name": "EntityDataSource", "connectionType": "pbiServiceXmlaStyleLive"}}}
-parts = {"definition.pbir": json.dumps(pbir), "report.json": json.dumps(report)}
+SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"
+THEME = "CY24SU10"
+ws_name = cfg["workspace_name"]
+parts = {
+    "definition.pbir": json.dumps({
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+        "version": "4.0",
+        "datasetReference": {"byConnection": {"connectionString":
+            f"Data Source=powerbi://api.powerbi.com/v1.0/myorg/{ws_name};initial catalog=\"sm_audience_sentiment\";"
+            f"integrated security=ClaimsToken;semanticmodelid={SM}"}}}, indent=2),
+    f"StaticResources/SharedResources/BaseThemes/{THEME}.json": json.dumps({
+        "name": THEME, "dataColors": ["#118DFF", "#12239E", "#E66C37", "#6B007B", "#E044A7", "#744EC2"],
+        "foreground": "#252423", "background": "#FFFFFF", "tableAccent": "#118DFF"}, indent=2),
+    "definition/version.json": json.dumps({"$schema": f"{SCHEMA}/versionMetadata/1.0.0/schema.json", "version": "2.0.0"}, indent=2),
+    "definition/report.json": json.dumps({
+        "$schema": f"{SCHEMA}/report/3.0.0/schema.json",
+        "themeCollection": {"baseTheme": {"name": THEME, "reportVersionAtImport": {"visual": "1.8.93", "page": "1.3.20", "report": "2.0.43"},
+                                          "type": "SharedResources"}},
+        "resourcePackages": [{"name": "SharedResources", "type": "RegisteredResources",
+                              "items": [{"name": THEME, "path": f"BaseThemes/{THEME}.json", "type": "BaseTheme"}]}],
+        "settings": {"useStylableVisualContainerHeader": True}}, indent=2),
+}
+page_ids = []
+for i, (pname, vis) in enumerate(pages):
+    pid = f"ReportSection{i}"
+    page_ids.append(pid)
+    parts[f"definition/pages/{pid}/page.json"] = json.dumps({
+        "$schema": f"{SCHEMA}/page/2.0.0/schema.json", "name": pid, "displayName": pname,
+        "displayOption": "FitToPage", "height": 720, "width": 1280}, indent=2)
+    for v in vis:
+        if v is None:
+            continue
+        parts[f"definition/pages/{pid}/visuals/{v['name']}/visual.json"] = json.dumps(v, indent=2)
+parts["definition/pages/pages.json"] = json.dumps({"$schema": f"{SCHEMA}/pagesMetadata/1.0.0/schema.json",
+                                                   "pageOrder": page_ids, "activePageName": page_ids[0]}, indent=2)
 out = ROOT / "report"
-out.mkdir(exist_ok=True)
-(out / "definition.pbir").write_text(json.dumps(pbir, indent=1))
-(out / "report.json").write_text(json.dumps(report, indent=1))
-item = f.ensure_item(WS, "rpt_audience_sentiment", "Report", parts, description="Audience sentiment & viewer experience report")
+import shutil
+if out.exists():
+    shutil.rmtree(out)
+for path, content in parts.items():
+    fp = out / path
+    fp.parent.mkdir(parents=True, exist_ok=True)
+    fp.write_text(content, encoding="utf-8")
+NAME = sys.argv[1] if len(sys.argv) > 1 else "rpt_audience_sentiment"
+item = f.ensure_item(WS, NAME, "Report", parts, description="Audience sentiment & viewer experience report (PBIR)")
 print("report", item["id"])
 cfg["report_id"] = item["id"]
 (ROOT / "config" / "environment.json").write_text(json.dumps(cfg, indent=2))
