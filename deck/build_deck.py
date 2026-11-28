@@ -231,7 +231,8 @@ def block_html(b):
     if b[0] == "svg":
         return f"<div class='fig'>{b[1]}</div>"
     if b[0] == "img":
-        return f"<div class='fig'><img src='{b[1]}' alt='{h(b[2])} diagram'></div>"
+        return (f"<div class='fig'><a href='img/{h(b[2])}.png' target='_blank' title='Open full size'>"
+                f"<img src='{b[1]}' alt='{h(b[2])} diagram'></a><div class='cap'>Click the diagram to open it full size</div></div>")
     return ""
 
 
@@ -254,7 +255,7 @@ table{{border-collapse:collapse;width:100%;font-size:13.5px;margin:0 0 12px}} th
 td{{border-bottom:1px solid var(--line);padding:4px 8px;vertical-align:top}}
 .kpis{{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:8px 0 18px}} .kpi{{background:var(--bg);border-radius:8px;padding:16px}}
 .kpi b{{display:block;font-size:32px;color:var(--accent);font-variant-numeric:tabular-nums}} .kpi span{{color:var(--muted);font-size:14px}}
-.fig svg{{width:100%;height:auto;max-height:330px}} .fig img{{display:block;margin:0 auto;max-width:100%;max-height:min(52vh,470px);object-fit:contain}}
+.fig svg{{width:100%;height:auto;max-height:330px}} .fig .cap{{text-align:center;color:var(--muted);font-size:12px;margin-top:4px}} .fig img{{display:block;margin:0 auto;cursor:zoom-in;max-width:100%;max-height:min(52vh,470px);object-fit:contain}}
 footer{{position:absolute;right:28px;bottom:14px;color:var(--muted);font-size:13px}}
 .nav{{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);color:#c9d3e0;font-size:13px}}
 @media print{{body{{background:#fff}} .slide{{display:flex!important;page-break-after:always;margin:0;border-radius:0}} .nav{{display:none}}}}
@@ -263,6 +264,7 @@ footer{{position:absolute;right:28px;bottom:14px;color:var(--muted);font-size:13
 const s=[...document.querySelectorAll('.slide')];let i=Math.max(0,parseInt(location.hash.slice(2)||1)-1);
 function show(n){{i=Math.min(s.length-1,Math.max(0,n));s.forEach((x,k)=>x.classList.toggle('active',k===i));history.replaceState(null,'','#s'+(i+1));}}
 document.addEventListener('keydown',e=>{{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);}});
+window.addEventListener('hashchange',()=>{{const n=parseInt(location.hash.slice(2)||1)-1;if(n!==i)show(n);}});
 document.addEventListener('click',e=>{{if(e.target.closest('a,table'))return;show(e.clientX>innerWidth/2?i+1:i-1);}});show(i);
 </script></body></html>"""
 (ROOT / "deck" / "index.html").write_text(page, encoding="utf-8")
