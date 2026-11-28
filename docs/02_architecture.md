@@ -135,6 +135,8 @@ erDiagram
     dim_topic ||--o{ fact_feedback_topic : topic_code
     dim_topic ||--o{ fact_feedback_sentiment : primary_topic
     dim_topic ||--o{ agg_recurring_concerns : topic_code
+    dim_preference ||--o{ fact_feedback_preference : preference_code
+    dim_date ||--o{ fact_feedback_preference : date_key
 
     dim_subscriber {
         bigint subscriber_sk PK
@@ -193,6 +195,8 @@ erDiagram
 
 **Viewer satisfaction score (0 to 100).** 40% feedback sentiment (rescaled from -1..1), 30% survey CSAT (1..5), 20% completion rate, 10% playback quality (buffering events per view, capped at 10). Missing components are dropped and the weights re-normalised. The same formula is implemented in `transforms.satisfaction_score` (gold tables) and as the `Satisfaction Score` DAX measure (so it responds to report filters).
 
+**Preference taxonomy.** Free-text preferences from the model are mapped to 10 fixed categories (`cfg_preference_taxonomy`, keyword rules with priorities, unit-tested) in `dim_preference` and the bridge `fact_feedback_preference`; anything unmatched is `other`.
+
 **SCD2.** `dim_subscriber` tracks plan tier, region, country and status across weekly extracts. Facts get the surrogate key of the version valid on the fact's date. An unknown member (`-1`) catches unmatched IDs instead of dropping rows.
 
 ## 5. Fabric items
@@ -204,8 +208,8 @@ erDiagram
 | nb_silver | Notebook | Standardise, dedupe, DQ, MERGE, surveys, text extraction |
 | nb_ai_enrich | Notebook | Azure OpenAI enrichment, cache, exceptions, segment summaries |
 | nb_gold | Notebook | Dimensions, facts, aggregates |
-| nb_evidence | Notebook | Evidence pack JSON per batch |
-| nb_log_failure | Notebook | On-failure branch: run log + alert |
+| nb_evidence | Notebook | Evidence pack JSON per batch; emails the batch's DQ and exception alerts |
+| nb_log_failure | Notebook | On-failure branch: run log, alert row and alert email |
 | pl_master | Data pipeline | Set batch, run stages in order, on-failure logging, Fail activity |
-| sm_audience_sentiment | Semantic model | Direct Lake over lh_gold, 21 tables, measures |
+| sm_audience_sentiment | Semantic model | Direct Lake over lh_gold, 23 tables, measures |
 | rpt_audience_sentiment | Report | Overview, Sentiment trend by segment, Drivers & complaints, Sentiment vs engagement, Data quality & ops |

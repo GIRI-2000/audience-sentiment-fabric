@@ -57,3 +57,14 @@ Alert raised in `ops_alerts`:
 * `PIPELINE_FAILED`: pl_master run 8d0c1245-8479-40cd-8021-4c4a66e7d931 failed at nb_silver.viewing, nb_silver.viewing
 
 **Recovery.** The correct config was restored and the same batch id was re-run. Pipeline status: **Completed** (13.1 min). Activities: Set batch_id Succeeded, Ingest to Bronze Succeeded, Silver conform and DQ Succeeded, AI enrichment Succeeded, Gold data product Succeeded, Evidence pack Succeeded.
+
+## 2.9 Alert emails (drill B04-ALERT)
+
+Alerts are emailed to the owner's signed-in account through Azure Communication Services and logged in `ops_notifications`. The bad-config drill was repeated as batch B04-ALERT: first run **Failed** (run id c82f05c1-78b0-4d06-b428-a978f324a268), then config restored and the same batch re-run: **Completed**.
+
+| sent_ts (UTC) | alert_kind | status | subject | provider_message_id |
+|---|---|---|---|---|
+| 2026-11-28 17:43:06 | PIPELINE FAILED | ACCEPTED | [Audience Sentiment] PIPELINE FAILED - batch B04-ALERT (3 items) | 9c14d256-4324-4ae2-a139-471a2e795b70 |
+| 2026-11-28 17:58:34 | Data quality alerts | ACCEPTED | [Audience Sentiment] Data quality alerts - batch B04-ALERT (3 items) | 0a8e79a9-77c8-4d8d-874c-0fb80929f693 |
+
+`ACCEPTED` = Azure Communication Services accepted the email for delivery (HTTP 202). Giri confirmed at 23:22 IST (inbox screenshot) that the smoke-test email (22:59 IST) and the PIPELINE FAILED email (23:13 IST) arrived in the Inbox, not spam.

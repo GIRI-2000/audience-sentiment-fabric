@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant S as nb_silver
+    participant A as nb_ai_enrich
+    participant KV as Key Vault
+    participant C as ai_cache (Delta)
+    participant M as Azure OpenAI (gpt-6-luna)
+    participant G as Summary model (gpt-5)
+    S->>S: extract text (pypdf, [page N] markers), content hash, dedupe
+    A->>KV: getSecret(aoai-key) at runtime
+    A->>C: which content hashes are already analysed for prompt fb-v1?
+    loop each uncached item (8 in parallel)
+        A->>M: system prompt + taxonomy + text, response_format = JSON schema
+        alt 429 / 5xx / empty
+            A->>A: exponential backoff, up to 5 retries
+        end
+        M-->>A: doc_type, sentiment, score, confidence, topics, drivers, complaints, preferences, evidence_quote, source_page
+        A->>C: store result + tokens + latency
+    end
+    A->>A: validate (clamp ranges, taxonomy only), check quote appears verbatim in source
+    A->>A: needs_review if confidence < 0.6, quote not grounded, unknown type or invalid fields
+    A->>G: per week x segment: stats, complaints, quotes
+    G-->>A: summary, top issues, prioritised recommendations with owner team

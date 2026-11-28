@@ -25,6 +25,11 @@ cfg = json.loads((ROOT / "config" / "environment.json").read_text())
 e1 = json.loads((ROOT / "evidence" / "evidence_B01.json").read_text())
 e2 = json.loads((ROOT / "evidence" / "evidence_B02.json").read_text())
 scen = json.loads((ROOT / "evidence" / "scenario_state.json").read_text()) if (ROOT / "evidence" / "scenario_state.json").exists() else {}
+_fin = ROOT / "evidence" / "evidence_B05-FINAL.json"
+if _fin.exists():  # preference taxonomy was added in the final run; take those fields from its evidence pack
+    _f = json.loads(_fin.read_text())
+    for _k in ("preferences", "preference_examples"):
+        e2[_k] = _f.get(_k)
 ACCENT = RGBColor(0x1F, 0x4E, 0x99)
 
 doc = Document()
@@ -338,7 +343,9 @@ numbered(["dim_date: calendar Sep-Dec 2026 with week start, ISO week and month."
           "agg_sentiment_trend_segment: weekly sentiment, % negative and % positive by segment and region.",
           "agg_recurring_concerns: a topic is recurring when its negative mentions are at least 3 and at least 20% of that week's negative feedback in 3 of the last 4 weeks; trend is rising, stable or falling.",
           "agg_subscriber_experience: per subscriber engagement, platform errors, latency, sentiment and satisfaction, used for the correlation analysis.",
-          "agg_segment_insights and agg_segment_recommendations: the AI summaries and an exploded table of recommendations."])
+          "agg_segment_insights and agg_segment_recommendations: the AI summaries and an exploded table of recommendations.",
+          "Preference taxonomy: every free-text preference the model extracted is mapped to one of 10 categories in cfg_preference_taxonomy "
+          "(keyword rules with priorities, unit-tested; unmatched -> 'other'), giving dim_preference and the bridge fact_feedback_preference."])
 code(excerpt("nb_gold.py", r"def with_sk", 11))
 p("Satisfaction score formula (same as the DAX measure in the semantic model):", bold=True)
 code(excerpt("common/transforms.py", r"^def satisfaction_score", 22))
@@ -354,8 +361,8 @@ p("Collects the proof for each run into lh_gold/Files/evidence/evidence_<batch>.
   "satisfaction by segment, recurring concerns and AI recommendations. docs/05_evidence.md and the deck are generated from these files.")
 doc.add_heading("7. nb_log_failure and pipeline failure handling", 1)
 p("pl_master links Log failure to the last stage (Evidence pack) on the Failed or Skipped conditions. If any stage fails, the later "
-  "stages are skipped, so this branch runs exactly once. It finds the failing stage in ops_run_log, writes a pipeline-level FAILED row "
-  "and a PIPELINE_FAILED alert, and then a Fail activity marks the run as failed. Because every stage is idempotent per batch, recovery "
+  "stages are skipped, so this branch runs exactly once. It finds the failing stage in ops_run_log, writes a pipeline-level FAILED row, "
+  "a PIPELINE_FAILED alert and an alert email (section 9), and then a Fail activity marks the run as failed. Because every stage is idempotent per batch, recovery "
   "is to fix the cause and re-run the same batch id.")
 fr, rr = scen.get("fail_run"), scen.get("recover_run")
 if fr:
@@ -482,7 +489,55 @@ p("Feedback sentiment falls as buffering, latency and errors rise, and rises wit
   "platform table (SmartTV TizenOS on app build 4.2.0 has roughly double the error rate and latency of every other device), this "
   "points to a platform fix for that cohort.")
 
-doc.add_heading("9. Where to find things", 1)
+prefs = [r for r in (e2.get("preferences") or []) if "preference_name" in r]
+if prefs:
+    doc.add_heading("8.10 Preference taxonomy normalisation", 2)
+    p("Free-text preferences returned by the model are mapped to a fixed taxonomy so they can be counted and trended:")
+    table(["Preference category", "Mentions"], [[r["preference_name"], r["count"]] for r in prefs], widths=[9, 3])
+    table(["Example preference text (model output)", "Mapped to"],
+          [[r["preference_text"], r["preference_code"]] for r in (e2.get("preference_examples") or []) if "preference_text" in r], widths=[11, 5])
+tti_p = ROOT / "evidence" / "time_to_insight.json"
+if tti_p.exists():
+    tti = json.loads(tti_p.read_text())
+    doc.add_heading("8.11 Time to insight", 2)
+    p(f"Measured: a weekly batch runs end to end in {tti['weekly_pipeline_minutes']} minutes, unattended (Fabric jobs API). "
+      f"Manual baseline: an ESTIMATE of {tti['manual_total_hours']} analyst hours per week, about {tti['speedup']}x longer. "
+      "The manual hours are assumptions, listed below so they can be replaced with real timings.")
+    table(["Pipeline run", "Batch", "What", "Minutes"], [[m["job_id"][:8], m["batch"], m["what"], m["minutes"]] for m in tti["measured_pipeline_runs"]], widths=[2.5, 2.5, 9, 2.5])
+    table(["Manual task (assumed)", "Hours"], [[t, h] for t, h in tti["manual_estimate_hours"]], widths=[13, 3])
+
+doc.add_heading("9. Alert notifications", 1)
+p("Alerts are emailed, not only logged. Two notebooks call notify(), which reads the Azure Communication Services connection string "
+  "from Key Vault at runtime, sends from an Azure-managed sender domain to the configured recipients, and logs every attempt in "
+  "ops_notifications. A failed send is logged as FAILED and never hides the pipeline's own result.")
+table(["When", "Sent by", "Content"], [
+    ["pl_master fails at any stage", "nb_log_failure (on-failure branch)", "Failing notebook and stage, first error line, recovery instruction"],
+    ["End of every run with alerts", "nb_evidence (notify_alerts stage)", "That batch's ops_alerts rows, failed DQ rules and AI exceptions"]],
+      widths=[4, 5, 8])
+code(excerpt("common/nb_common.py", r"^def notify", 20))
+nts = scen.get("notifications_B04-ALERT") or []
+fr4, rr4 = scen.get("fail_run_B04-ALERT"), scen.get("recover_run_B04-ALERT")
+if fr4:
+    p(f"Drill B04-ALERT: a broken DQ rule was deployed and pl_master was run (status {fr4['status']}), then the config was restored "
+      f"and the same batch re-run (status {rr4['status'] if rr4 else 'not run'}). Notifications logged:", bold=True)
+    table(["sent_ts (UTC)", "alert_kind", "status", "subject", "provider_message_id"],
+          [[n["sent_ts"][:19], n["alert_kind"], n["status"], n["subject"], n["provider_message_id"]] for n in nts], widths=[3, 2.8, 1.8, 6, 3.4], size=7.5)
+    p("'ACCEPTED' means Azure Communication Services accepted the message for delivery (HTTP 202). Inbox receipt is confirmed by the recipient.", italic=True, size=9)
+
+doc.add_heading("10. Approvals record and sign-off", 1)
+appr = json.loads((ROOT / "docs" / "approvals.json").read_text(encoding="utf-8"))
+p(f"Every human approval and every decision Claude took on Giri's behalf, in time order ({appr['timezone']}). Rows marked "
+  "'awaiting' need Giri's confirmation.")
+table(["When", "Approver", "Decision", "Scope", "Evidence", "Status"],
+      [[r["when"], r["approver"], r["decision"], r["scope"], r["evidence"], r["status"]] for r in appr["approvals"]],
+      widths=[2.1, 2.2, 3.6, 3.6, 3.2, 2.3], size=7)
+doc.add_heading("AI-generated artifact review log", 2)
+table(["Artifact", "Produced by", "Reviewed by", "Outcome"],
+      [[r["artifact"], r["produced_by"], r["reviewed_by"], r["outcome"]] for r in appr["ai_artifact_reviews"]], widths=[4.5, 3, 4.5, 5], size=8)
+doc.add_heading("Sign-off", 2)
+table(["Role", "Name", "Date", "Signature"], [[r["role"], r["name"], r["date"] or "", ""] for r in appr["sign_off"]], widths=[4, 5.5, 3, 4.5], size=9)
+
+doc.add_heading("11. Where to find things", 1)
 table(["Item", "Location"], [
     ["Notebook sources", "notebooks/*.py (percent format); built ipynb in notebooks/build/"],
     ["Pipeline definition", "pipelines/pl_master.json"], ["Semantic model (TMDL)", "semantic_model/"], ["Report definition", "report/"],

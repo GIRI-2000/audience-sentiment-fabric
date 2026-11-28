@@ -1,0 +1,76 @@
+erDiagram
+    dim_date ||--o{ fact_viewing_activity : date_key
+    dim_date ||--o{ fact_platform_usage : date_key
+    dim_date ||--o{ fact_feedback_sentiment : date_key
+    dim_date ||--o{ fact_survey_response : date_key
+    dim_date ||--o{ fact_feedback_topic : date_key
+    dim_subscriber ||--o{ fact_viewing_activity : subscriber_sk
+    dim_subscriber ||--o{ fact_platform_usage : subscriber_sk
+    dim_subscriber ||--o{ fact_feedback_sentiment : subscriber_sk
+    dim_subscriber ||--o{ fact_survey_response : subscriber_sk
+    dim_segment ||--o{ fact_viewing_activity : segment_key
+    dim_segment ||--o{ fact_feedback_sentiment : segment_key
+    dim_segment ||--o{ agg_viewer_satisfaction : segment_key
+    dim_segment ||--o{ agg_sentiment_trend_segment : segment_key
+    dim_content ||--o{ fact_viewing_activity : content_id
+    dim_platform_device ||--o{ fact_viewing_activity : device_key
+    dim_platform_device ||--o{ fact_platform_usage : device_key
+    dim_topic ||--o{ fact_feedback_topic : topic_code
+    dim_topic ||--o{ fact_feedback_sentiment : primary_topic
+    dim_topic ||--o{ agg_recurring_concerns : topic_code
+    dim_preference ||--o{ fact_feedback_preference : preference_code
+    dim_date ||--o{ fact_feedback_preference : date_key
+
+    dim_subscriber {
+        bigint subscriber_sk PK
+        string subscriber_id
+        string plan_tier
+        string region
+        date valid_from
+        date valid_to
+        bool is_current
+    }
+    fact_feedback_sentiment {
+        string item_id PK
+        int date_key FK
+        bigint subscriber_sk FK
+        string doc_type
+        string sentiment
+        double sentiment_score
+        double confidence
+        string evidence_quote
+        string source_file
+        int source_page
+        bool needs_review
+    }
+    fact_viewing_activity {
+        string view_id PK
+        int date_key FK
+        bigint subscriber_sk FK
+        string content_id FK
+        bigint device_key FK
+        double watch_hours
+        int completed
+        int buffering_events
+    }
+    fact_platform_usage {
+        string event_id PK
+        int date_key FK
+        bigint subscriber_sk FK
+        string event_type
+        bigint latency_ms
+        int is_error
+        int is_late
+        int revision
+    }
+    fact_survey_response {
+        string response_id PK
+        string survey_version
+        int csat_score
+        int nps_score
+    }
+    agg_viewer_satisfaction {
+        date week_start
+        string segment_key
+        double satisfaction_score
+    }

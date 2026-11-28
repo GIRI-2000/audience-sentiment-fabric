@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph Bronze[nb_ingest_bronze]
+        C0[cfg_*.json -> cfg_sources, cfg_dq_rules,<br/>cfg_survey_mapping, cfg_topic_taxonomy]
+        C1[List landing files, skip files in ingest_file_log]
+        C2[CSV: read per file, unionByName,<br/>mergeSchema, keep header list]
+        C3[JSON: explicit schema, PERMISSIVE,<br/>_corrupt_record]
+        C4[Docs: binaryFile]
+        C3 -->|malformed| Q1[(quarantine_events)]
+    end
+    subgraph Silver[nb_silver]
+        D1[Subscriber IDs -> SUB-nnnnn<br/>map_subscriber_id crosswalk]
+        D2[Dedupe: per extract, per view_id,<br/>per content hash of documents]
+        D3[DQ rules from cfg_dq_rules<br/>-> ops_dq_results]
+        D4[Events MERGE on event_id:<br/>insert late, update higher revision,<br/>is_late + late_days]
+        D5[Surveys: detect version, rename<br/>satisfaction_1to5 -> csat_score,<br/>expected-week check -> ops_alerts]
+        D6[pypdf text extraction,<br/>layout-agnostic metadata parsing]
+        D3 -->|errors| Q2[(quarantine_viewing / _subscribers /<br/>_survey / _events_dq / _feedback)]
+    end
+    subgraph AI[nb_ai_enrich]
+        E1[Feedback + survey comments]
+        E2[ai_cache lookup by content hash]
+        E3[Azure OpenAI calls, retry + backoff]
+        E4[Validate, ground quote, needs_review]
+        E5[Weekly segment summaries + recommendations]
+        E3 -->|final failure| Q3[(ai_exceptions)]
+    end
+    subgraph Gold[nb_gold + nb_evidence]
+        F1[dim_* incl. SCD2 dim_subscriber]
+        F2[fact_* with point-in-time subscriber_sk]
+        F3[agg_* satisfaction, trends, recurring concerns]
+        F4[evidence JSON pack]
+    end
+    Bronze --> Silver --> AI --> Gold

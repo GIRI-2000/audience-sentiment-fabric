@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph SRC[Sources - synthetic, fictional]
+        S1[Subscriber master<br/>weekly CSV]
+        S2[Viewing activity<br/>daily CSV]
+        S3[Platform usage events<br/>JSON lines]
+        S4[Surveys<br/>weekly CSV v1/v2]
+        S5[Feedback docs<br/>transcripts, reviews,<br/>free text, PDFs]
+    end
+    subgraph FAB[Microsoft Fabric - WS_Audience_Sentiment_Analytics]
+        direction LR
+        L[lh_bronze/Files/landing<br/>OneLake]
+        B[(lh_bronze<br/>raw Delta + cfg_* tables<br/>ingest_file_log)]
+        SV[(lh_silver<br/>conformed, deduped<br/>quarantine_*, ai_cache)]
+        G[(lh_gold<br/>star schema + aggregates<br/>ops_* tables)]
+        SM[sm_audience_sentiment<br/>Direct Lake model]
+        R[rpt_audience_sentiment<br/>5-page report]
+        P{{pl_master pipeline}}
+    end
+    subgraph AZ[Azure - rg-audience-sentiment]
+        KV[Key Vault<br/>kv-audsent-sqayl5<br/>secret aoai-key]
+        AO[Azure OpenAI<br/>sentiment-luna = gpt-6-luna<br/>summary-gpt5 = gpt-5]
+    end
+    SRC -->|OneLake DFS upload| L --> B --> SV --> G --> SM --> R
+    P -.runs.-> B & SV & G
+    SV <-->|structured JSON calls| AO
+    KV -.getSecret at runtime.-> SV

@@ -12,6 +12,11 @@ b1, b2 = (sys.argv[1:3] + ["B01", "B02"])[:2] if len(sys.argv) > 2 else ("B01", 
 e1 = json.loads((ROOT / "evidence" / f"evidence_{b1}.json").read_text())
 e2 = json.loads((ROOT / "evidence" / f"evidence_{b2}.json").read_text())
 cfg = json.loads((ROOT / "config" / "environment.json").read_text())
+_fin = ROOT / "evidence" / "evidence_B05-FINAL.json"
+if _fin.exists():  # preference taxonomy was added in the final run; take those fields from its evidence pack
+    _f = json.loads(_fin.read_text())
+    for _k in ("preferences", "preference_examples"):
+        e2[_k] = _f.get(_k)
 notes = {}
 np = ROOT / "evidence" / "scenario_numbers.json"
 if np.exists():
@@ -92,6 +97,17 @@ S.append(("Architecture", "One Fabric workspace, medallion lakehouses, one maste
             "Shared pure-Python transforms are unit-tested locally and inlined into the notebooks",
             "Key read at runtime from Key Vault; never in code, config, logs or Git"]),
 ]))
+import base64 as _b64
+
+
+def img(name):
+    data = _b64.b64encode((ROOT / "deck" / "img" / f"{name}.png").read_bytes()).decode()
+    return ("img", f"data:image/png;base64,{data}", name)
+
+
+S.append(("Data flow", "Bronze to gold, with every quarantine path", [img("data_flow")]))
+S.append(("Sentiment processing", "Cache, structured output, retries, validation, summaries", [img("sentiment_processing")]))
+S.append(("Gold data model", "Star schema, SCD2 subscriber, topic and preference bridges", [img("gold_data_model")]))
 S.append(("Ingestion and Silver controls", "Each defect has a named control and a counter", [
     ("table", ["Issue", "Control", f"Result ({b1} + {b2})"], [
         ["Inconsistent subscriber IDs", "Regex standardisation + map_subscriber_id crosswalk",
@@ -137,6 +153,8 @@ rows = [[k.replace("sentiment_vs_", ""), f"{v:+.2f}"] for k, v in corr.items() i
 S.append(("Insights: sentiment follows experience", f"{corr['n_subscribers_with_feedback']} subscribers with feedback", [
     ("table", ["Sentiment vs", "Pearson r"], rows),
     ("p", "Recurring concerns detected: " + ", ".join(r["topic_name"] for r in recurring) + "."),
+    ("p", "Top viewer preferences (normalised taxonomy): " + ", ".join(f"{r['preference_name']} ({r['count']})" for r in (e2.get("preferences") or [])[:5]
+                                                                     if "preference_name" in r) + "."),
     ("p", "The weakest cohort (SmartTV on the legacy 4.2.0 app build) shows the highest buffering, latency and errors and the most negative feedback, "
           "which points to a platform fix rather than a content problem."),
 ]))
@@ -152,20 +170,44 @@ fail = notes.get("failure", {})
 ai_exc = notes.get("ai_exceptions", {})
 S.append(("Operations and recovery", "Observable, idempotent, recoverable", [
     ("ul", [f"Every stage writes ops_run_log; reconciliation counts go to ops_recon_log; DQ to ops_dq_results; alerts to ops_alerts",
-            "On failure, pl_master runs nb_log_failure (stage + error + alert) and then fails visibly",
+            "On failure, pl_master runs nb_log_failure (stage + error + alert row + email to the owner) and then fails visibly",
+            "Every run emails its data-quality and exception alerts (missing survey, failed DQ rules, AI exceptions); sends logged in ops_notifications",
             (f"Failure drill: {fail.get('summary')}" if fail else "Failure drill: see docs/05_evidence.md"),
             (f"AI outage drill: {ai_exc.get('summary')}" if ai_exc else "AI outage drill: see docs/05_evidence.md"),
             (f"Idempotency: {notes.get('idempotency', {}).get('summary')}" if notes.get("idempotency") else "Re-running a batch reproduces the same gold results")]),
 ]))
+tti_p = ROOT / "evidence" / "time_to_insight.json"
+if tti_p.exists():
+    tti = json.loads(tti_p.read_text())
+    S.append(("Time to insight", "Measured pipeline time vs an estimated manual baseline", [
+        ("kpis", [(f"{tti['weekly_pipeline_minutes']} min", "weekly batch, measured, unattended"),
+                  (f"~{tti['manual_total_hours']} h", "manual effort, ESTIMATE"),
+                  (f"~{tti['speedup']}x", "faster"), ("3", "items left for human review")]),
+        ("table", ["Manual task (assumed)", "Hours"], [[t, h] for t, h in tti["manual_estimate_hours"]]),
+        ("p", "Pipeline minutes come from the Fabric jobs API. Manual hours are assumptions for illustration; replace them with the team's own timings."),
+    ]))
 S.append(("AI usage, approvals, limitations", "What a reviewer should know", [
     ("ul", ["Approved by Giri: new Fabric workspace on the existing trial capacity, Azure OpenAI (pay per token), Key Vault; no paid capacity",
             "Model choice: gpt-6-luna for per-document work (cheapest current model in region), gpt-5 for few summaries (gpt-6.1-terra not offered there)",
             f"Cost: about {recon(e1,'ai','tokens_in'):,} input and {recon(e1,'ai','tokens_out'):,} output tokens for a full run, a few cents",
             "Limitations: synthetic text, no OCR for scanned PDFs, exact-match duplicate detection, simulated streaming, key-based auth"]),
 ]))
+appr = json.loads((ROOT / "docs" / "approvals.json").read_text(encoding="utf-8"))
+
+
+def short(x, n):
+    return x if len(x) <= n else x[: n - 1].rsplit(" ", 1)[0] + "..."
+
+
+S.append(("Approvals record", f"Human decisions, times in {appr['timezone']}", [
+    ("table", ["When", "Approver", "Decision", "Status"],
+     [[r["when"][-5:] if r["when"] != "ongoing" else "ongoing", short(r["approver"], 22), short(r["decision"], 78), short(r["status"], 34)]
+      for r in appr["approvals"]]),
+    ("p", "Full record with scope, evidence, the AI-artifact review log and the sign-off block: docs/03_ai_usage_approvals_limitations.md."),
+]))
 S.append(("Next steps", "From capstone to production", [
     ("ul", ["Eventstream for real-time events; same MERGE logic", "Workspace identity + Entra auth to Azure OpenAI, private endpoints",
-            "Vision model for scanned PDFs; embedding-based near-duplicate detection", "Activator alerts on ops_alerts; incremental gold merges",
+            "Vision model for scanned PDFs; embedding-based near-duplicate detection", "Verified company sender domain and team distribution list for alerts; incremental gold merges",
             "Review workflow that writes reviewer corrections back as labelled data to tune prompts"]),
 ]))
 
@@ -188,6 +230,8 @@ def block_html(b):
         return "<div class='kpis'>" + "".join(f"<div class='kpi'><b>{h(v)}</b><span>{h(l)}</span></div>" for v, l in b[1]) + "</div>"
     if b[0] == "svg":
         return f"<div class='fig'>{b[1]}</div>"
+    if b[0] == "img":
+        return f"<div class='fig'><img src='{b[1]}' alt='{h(b[2])} diagram'></div>"
     return ""
 
 
@@ -210,7 +254,7 @@ table{{border-collapse:collapse;width:100%;font-size:13.5px;margin:0 0 12px}} th
 td{{border-bottom:1px solid var(--line);padding:4px 8px;vertical-align:top}}
 .kpis{{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:8px 0 18px}} .kpi{{background:var(--bg);border-radius:8px;padding:16px}}
 .kpi b{{display:block;font-size:32px;color:var(--accent);font-variant-numeric:tabular-nums}} .kpi span{{color:var(--muted);font-size:14px}}
-.fig svg{{width:100%;height:auto;max-height:330px}}
+.fig svg{{width:100%;height:auto;max-height:330px}} .fig img{{display:block;margin:0 auto;max-width:100%;max-height:min(52vh,470px);object-fit:contain}}
 footer{{position:absolute;right:28px;bottom:14px;color:var(--muted);font-size:13px}}
 .nav{{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);color:#c9d3e0;font-size:13px}}
 @media print{{body{{background:#fff}} .slide{{display:flex!important;page-break-after:always;margin:0;border-radius:0}} .nav{{display:none}}}}
@@ -284,6 +328,15 @@ for i, (t, k, blocks) in enumerate(S):
                         for run in p.runs:
                             run.font.size = Pt(11)
             y += 0.4 * nrows + 0.3
+        elif b[0] == "img":
+            from pptx.util import Inches as _In
+            pic = ROOT / "deck" / "img" / f"{b[2]}.png"
+            from PIL import Image as _Im
+            w_px, h_px = _Im.open(pic).size
+            scale = min(12.1 / w_px, 5.4 / h_px)
+            w_in, h_in = w_px * scale, h_px * scale
+            sl.shapes.add_picture(str(pic), _In(0.6 + (12.1 - w_in) / 2), _In(y), width=_In(w_in), height=_In(h_in))
+            y += h_in + 0.1
         elif b[0] == "svg":
             tb(sl, 0.6, y, 12, 2.5, "Sources -> lh_bronze -> lh_silver (+ Azure OpenAI, Key Vault) -> lh_gold -> Direct Lake model -> Power BI report.\n"
                                     "pl_master orchestrates ingest, silver, AI enrichment, gold and evidence, with an on-failure branch.", 16)

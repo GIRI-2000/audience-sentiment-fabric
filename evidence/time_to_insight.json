@@ -1,0 +1,68 @@
+{
+ "measured_pipeline_runs": [
+  {
+   "job_id": "836f4a33-43cf-4490-a2c7-d3f68764751b",
+   "batch": "B01",
+   "what": "standard run, weeks 1-5 (first full load)",
+   "status": "Completed",
+   "start_utc": "2026-11-28T15:29:48",
+   "minutes": 17.8
+  },
+  {
+   "job_id": "6a9181c8-6b57-4802-9e0f-7bbd631340d3",
+   "batch": "B02",
+   "what": "weekly batch, week 6, with simulated AI outage",
+   "status": "Completed",
+   "start_utc": "2026-11-28T15:50:44",
+   "minutes": 19.1
+  },
+  {
+   "job_id": "df858871-209b-43d8-9d74-86957d147e2b",
+   "batch": "B02",
+   "what": "re-run of the same batch (recovery)",
+   "status": "Completed",
+   "start_utc": "2026-11-28T16:11:44",
+   "minutes": 15.9
+  },
+  {
+   "job_id": "49ba1cdf-1825-43f0-ae1c-d4b3f4c07a2c",
+   "batch": "B03-FAIL",
+   "what": "re-run after restoring config (recovery)",
+   "status": "Completed",
+   "start_utc": "2026-11-28T16:39:19",
+   "minutes": 13.1
+  }
+ ],
+ "b02_stage_seconds": {
+  "nb_ingest_bronze": 60.8,
+  "nb_silver": 153.3,
+  "nb_ai_enrich": 358.9,
+  "nb_gold": 107.6,
+  "nb_evidence": 89.7
+ },
+ "manual_estimate_hours": [
+  [
+   "Collect 7 daily viewing files and 7 event files; fix subscriber IDs and remove duplicates in spreadsheets",
+   3.0
+  ],
+  [
+   "Reconcile the weekly subscriber extract; map the survey format version; chase a missing survey file",
+   1.5
+  ],
+  [
+   "Read and tag ~58 feedback items (transcripts, reviews, PDFs, survey comments) at ~3 min each",
+   2.9
+  ],
+  [
+   "Find malformed or late platform events and correct earlier weeks' figures",
+   1.0
+  ],
+  [
+   "Build the weekly segment summary, recurring-issue list and recommendations",
+   2.0
+  ]
+ ],
+ "manual_total_hours": 10.4,
+ "weekly_pipeline_minutes": 19.1,
+ "speedup": 32.7
+}

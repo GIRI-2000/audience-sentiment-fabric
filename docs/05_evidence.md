@@ -288,6 +288,52 @@ Alert raised in `ops_alerts`:
 
 **Recovery.** The correct config was restored and the same batch id was re-run. Pipeline status: **Completed** (13.1 min). Activities: Set batch_id Succeeded, Ingest to Bronze Succeeded, Silver conform and DQ Succeeded, AI enrichment Succeeded, Gold data product Succeeded, Evidence pack Succeeded.
 
+## 2.9 Alert emails (drill B04-ALERT)
+
+Alerts are emailed to the owner's signed-in account through Azure Communication Services and logged in `ops_notifications`. The bad-config drill was repeated as batch B04-ALERT: first run **Failed** (run id c82f05c1-78b0-4d06-b428-a978f324a268), then config restored and the same batch re-run: **Completed**.
+
+| sent_ts (UTC) | alert_kind | status | subject | provider_message_id |
+|---|---|---|---|---|
+| 2026-11-28 17:43:06 | PIPELINE FAILED | ACCEPTED | [Audience Sentiment] PIPELINE FAILED - batch B04-ALERT (3 items) | 9c14d256-4324-4ae2-a139-471a2e795b70 |
+| 2026-11-28 17:58:34 | Data quality alerts | ACCEPTED | [Audience Sentiment] Data quality alerts - batch B04-ALERT (3 items) | 0a8e79a9-77c8-4d8d-874c-0fb80929f693 |
+
+`ACCEPTED` = Azure Communication Services accepted the email for delivery (HTTP 202). Giri confirmed at 23:22 IST (inbox screenshot) that the smoke-test email (22:59 IST) and the PIPELINE FAILED email (23:13 IST) arrived in the Inbox, not spam.
+
+
+## 2.10 Time to insight
+
+**Measured** (Fabric jobs API, wall clock including Spark session start-up on the shared trial capacity):
+
+| Run | Batch | What | Status | Minutes |
+|---|---|---|---|---|
+| 836f4a33 | B01 | standard run, weeks 1-5 (first full load) | Completed | 17.8 |
+| 6a9181c8 | B02 | weekly batch, week 6, with simulated AI outage | Completed | 19.1 |
+| df858871 | B02 | re-run of the same batch (recovery) | Completed | 15.9 |
+| 49ba1cdf | B03-FAIL | re-run after restoring config (recovery) | Completed | 13.1 |
+
+Time inside each notebook for the weekly batch B02 (from `ops_run_log`, excludes session start-up):
+
+| Notebook | Seconds |
+|---|---|
+| nb_ai_enrich | 359 |
+| nb_evidence | 90 |
+| nb_gold | 108 |
+| nb_ingest_bronze | 61 |
+| nb_silver | 153 |
+
+**Manual baseline: ESTIMATE, not measured.** Assumed effort for one experienced analyst to produce the same weekly output by hand:
+
+| Task | Hours (assumed) |
+|---|---|
+| Collect 7 daily viewing files and 7 event files; fix subscriber IDs and remove duplicates in spreadsheets | 3.0 |
+| Reconcile the weekly subscriber extract; map the survey format version; chase a missing survey file | 1.5 |
+| Read and tag ~58 feedback items (transcripts, reviews, PDFs, survey comments) at ~3 min each | 2.9 |
+| Find malformed or late platform events and correct earlier weeks' figures | 1.0 |
+| Build the weekly segment summary, recurring-issue list and recommendations | 2.0 |
+| **Total** | **10.4** |
+
+**Result.** A weekly batch takes **19.1 minutes** unattended, against an estimated **10.4 hours** of manual work: about **32.7x** faster. Analyst time moves to reviewing the 3 flagged items and acting on the recommendations. The manual figures are assumptions for illustration; replace them with timings from the team's current process to make the comparison exact.
+
 
 ## 3. AI extraction and sentiment evidence
 
@@ -334,6 +380,39 @@ Subscriber-level correlations (243 subscribers with feedback):
 | error_events | -0.221 |
 | watch_hours | 0.296 |
 | completion_rate | 0.269 |
+
+Viewer preferences normalised to the fixed preference taxonomy (`dim_preference`, `fact_feedback_preference`):
+
+| preference_name | count |
+|---|---|
+| Fewer, shorter ads | 53 |
+| Originals and new content | 46 |
+| Reliable, fast playback | 34 |
+| Fair price and clear billing | 33 |
+| Picture quality (4K / HDR) | 23 |
+| Personalised recommendations | 18 |
+| Subtitles and sound | 17 |
+| Helpful customer support | 12 |
+| Works on all my devices | 4 |
+| Live sport and events | 4 |
+| Other / unmapped | 4 |
+
+Example mappings:
+
+| preference_text | preference_code |
+|---|---|
+| considers the price fair | fair_price |
+| short, unobtrusive adverts | fewer_ads |
+| personalised rows that help find new shows | helpful_support |
+| live football coverage | live_sports |
+| likes that it works well on all devices | multi_device |
+| likes original content | original_new_content |
+| wants the issues sorted out soon | other |
+| Recommendations relevant to viewing interests | personalised_recommendations |
+| likes HDR picture quality | picture_quality |
+| likes smooth live sports coverage | reliable_playback |
+| Great surround sound mix | subtitles_audio |
+
 
 Recurring concerns (negative share >= 20% of a week's negative feedback in >= 3 of the last 4 weeks):
 

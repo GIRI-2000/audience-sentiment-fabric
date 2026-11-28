@@ -10,5 +10,8 @@
  },
  "failure": {
   "summary": "bad DQ config -> Failed, failing stage logged and alert raised; restored config and re-ran the same batch -> Completed"
+ },
+ "alerts": {
+  "summary": "failure and data-quality alert emails sent and logged (2 notifications)"
  }
 }

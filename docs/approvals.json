@@ -1,0 +1,177 @@
+{
+ "timezone": "IST (UTC+05:30)",
+ "approvals": [
+  {
+   "when": "2026-11-28 19:49",
+   "approver": "Giri",
+   "decision": "Create a new Fabric workspace for the capstone and proceed",
+   "scope": "Workspace WS_Audience_Sentiment_Analytics on the existing Fabric trial capacity (FT1). No paid capacity.",
+   "evidence": "Giri's message in the project thread: \"create a new workspace for this and proceed\"",
+   "status": "Approved"
+  },
+  {
+   "when": "2026-11-28 19:49",
+   "approver": "Giri",
+   "decision": "Deploy an Azure OpenAI model (none existed) and proceed",
+   "scope": "Resource group rg-audience-sentiment (East US 2): Azure OpenAI aoai-audsent-giri (S0, pay per token) and Key Vault kv-audsent-sqayl5 for the key",
+   "evidence": "Giri's message: \"in azure portal i haven't deployed any model so deploy that and proceed\"; resource list confirmed in the project brief relayed at 19:54",
+   "status": "Approved"
+  },
+  {
+   "when": "2026-11-28 19:49",
+   "approver": "Giri",
+   "decision": "Generate the outputs the capstone brief lists",
+   "scope": "End-to-end solution, evidence, docs, deck, Git repo",
+   "evidence": "Giri's message: \"also generate output as per what is said in screenshot\"",
+   "status": "Approved"
+  },
+  {
+   "when": "2026-11-28 19:54",
+   "approver": "Giri",
+   "decision": "Use a standard PDLC (discovery, design, build, test, deploy, operate) instead of the EY.ai PDLC named in the brief; do not reference EY.ai PDLC",
+   "scope": "All docs and the deck",
+   "evidence": "Instruction from Giri relayed by the project assistant",
+   "status": "Approved"
+  },
+  {
+   "when": "2026-11-28 19:55",
+   "approver": "Giri (rule) / Claude (pick)",
+   "decision": "Model choice: gpt-6-luna for per-document sentiment; gpt-5 for weekly summaries because gpt-6.1-terra is not offered in East US 2",
+   "scope": "Deployments sentiment-luna (GlobalStandard, 100K TPM) and summary-gpt5 (GlobalStandard, 50K TPM)",
+   "evidence": "Selection rule in the approved design and brief (prefer gpt-6-luna; for summaries gpt-6.1-terra else gpt-5); availability checked with az cognitiveservices account list-models",
+   "status": "Applied per approved rule; awaiting Giri's confirmation of the gpt-5 fallback"
+  },
+  {
+   "when": "2026-11-28 20:00",
+   "approver": "Claude (required step)",
+   "decision": "Register the Microsoft.KeyVault resource provider on the subscription",
+   "scope": "Azure subscription 1; one-time registration needed to create the approved Key Vault",
+   "evidence": "az keyvault create failed with MissingSubscriptionRegistration until registered",
+   "status": "Awaiting Giri's confirmation"
+  },
+  {
+   "when": "2026-11-28 20:37",
+   "approver": "Giri",
+   "decision": "Continue the build",
+   "scope": "-",
+   "evidence": "Giri's message: \"no nothing u can continue with your task\"",
+   "status": "Approved"
+  },
+  {
+   "when": "2026-11-28 21:15",
+   "approver": "Claude (disclosed for review)",
+   "decision": "Correct the synthetic ground-truth labels for 'mixed' sentiment",
+   "scope": "Evaluation only. The first labelling called a document negative if its average polarity was below -0.3, which scored 54% exact match. On inspection the model's 'mixed' answers were right. New rule: negative or positive only when every sentence agrees, otherwise mixed. Re-scored: 90.1% exact match, 0.80 score correlation.",
+   "evidence": "docs/05_evidence.md section 3; data_generator/generate.py; lessons learned in this file",
+   "status": "Awaiting Giri's review"
+  },
+  {
+   "when": "2026-11-28 21:50",
+   "approver": "Giri",
+   "decision": "Produce a Word document explaining each notebook with an AI usage demo",
+   "scope": "docs/Notebook_Documentation_and_AI_Demo.docx",
+   "evidence": "Giri's message requesting the Word documentation",
+   "status": "Approved - delivered"
+  },
+  {
+   "when": "2026-11-28 22:53",
+   "approver": "Giri",
+   "decision": "Fix two gaps: real alert notifications (not table-only) and a proper approvals record",
+   "scope": "Alert emails for pipeline failures and data-quality alerts; this approvals record",
+   "evidence": "Giri's message in the project thread: \"correct this 2\"",
+   "status": "Approved - delivered"
+  },
+  {
+   "when": "2026-11-28 22:58",
+   "approver": "Claude (mechanism) under Giri's 22:53 request",
+   "decision": "Send alerts by email through Azure Communication Services to Giri's signed-in account",
+   "scope": "acs-audsent-giri + ecs-audsent-giri (Azure-managed sender domain), billed per email; connection string in Key Vault secret acs-connection-string; recipient: Giri's signed-in work account (address kept in config/environment.local.json, not committed). The Fabric Office 365 Outlook activity was not used because it needs a one-time interactive sign-in in the Fabric UI.",
+   "evidence": "Smoke-test email (22:59) and B04-ALERT 'PIPELINE FAILED' email (23:13) both arrived in the Inbox (not spam) of Giri's mailbox; Giri confirmed with an inbox screenshot at 23:22",
+   "status": "Approved - receipt confirmed by Giri"
+  },
+  {
+   "when": "2026-11-28 23:22",
+   "approver": "Giri",
+   "decision": "Confirm alert emails are received",
+   "scope": "Giri's work inbox",
+   "evidence": "Giri's reply \"got it\" with an inbox screenshot showing both alert emails",
+   "status": "Approved"
+  },
+  {
+   "when": "ongoing",
+   "approver": "Giri (reviewer)",
+   "decision": "Human-in-the-loop review of AI results flagged needs_review",
+   "scope": "Items with confidence < 0.6, a quote not found verbatim in the source, an unknown document type or a validation issue. Current queue: 3 items (CALL-00007_20261015.txt, REV-00053.txt, CALL-00011_20261106.txt), all with stitched quotes.",
+   "evidence": "silver.slv_feedback_enriched where needs_review = true; Drivers & complaints report page",
+   "status": "Pending reviewer"
+  }
+ ],
+ "ai_artifact_reviews": [
+  {
+   "artifact": "Solution design doc (Fabric design)",
+   "produced_by": "Claude",
+   "reviewed_by": "Giri",
+   "outcome": "Accepted with one change: standard PDLC instead of EY.ai PDLC"
+  },
+  {
+   "artifact": "Synthetic data generator and injected defects",
+   "produced_by": "Claude",
+   "reviewed_by": "Automated: tests/test_generator.py (4 tests)",
+   "outcome": "Pass; human review by Giri pending"
+  },
+  {
+   "artifact": "Shared transform logic (transforms.py)",
+   "produced_by": "Claude",
+   "reviewed_by": "Automated: 34 pytest cases in tests/test_transforms.py",
+   "outcome": "Pass; one wrong expected value in a test was found and corrected"
+  },
+  {
+   "artifact": "Notebooks (6) and pl_master",
+   "produced_by": "Claude",
+   "reviewed_by": "Execution in Fabric: test runs, B01, B02, drills",
+   "outcome": "Pass after fixes (recurring-concern threshold, missing quarantine table, MERGE metrics on re-runs)"
+  },
+  {
+   "artifact": "AI prompts and JSON schemas",
+   "produced_by": "Claude",
+   "reviewed_by": "Ground-truth evaluation in nb_evidence",
+   "outcome": "90.1% exact label, 0.80 score correlation, 98.7% topic recall, 99.1% quotes grounded"
+  },
+  {
+   "artifact": "AI enrichment outputs (342 items)",
+   "produced_by": "gpt-6-luna",
+   "reviewed_by": "Automated validation + needs_review queue",
+   "outcome": "339 accepted automatically; 3 awaiting human review"
+  },
+  {
+   "artifact": "AI segment summaries and recommendations",
+   "produced_by": "gpt-5",
+   "reviewed_by": "Giri",
+   "outcome": "Pending; recommendations are advisory until reviewed"
+  },
+  {
+   "artifact": "Semantic model and report",
+   "produced_by": "Claude",
+   "reviewed_by": "DAX query checks; PDF export of all 5 pages",
+   "outcome": "Pass; visual layout review by Giri pending"
+  },
+  {
+   "artifact": "Docs, evidence doc, Word guide, deck",
+   "produced_by": "Claude (numbers generated from evidence files)",
+   "reviewed_by": "Giri",
+   "outcome": "Pending"
+  }
+ ],
+ "sign_off": [
+  {
+   "role": "Prepared by",
+   "name": "Claude (AI assistant) for Giri",
+   "date": "2026-11-28"
+  },
+  {
+   "role": "Reviewed and approved by",
+   "name": "Giri",
+   "date": ""
+  }
+ ]
+}
