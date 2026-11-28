@@ -1,0 +1,2410 @@
+{
+ "batch_id": "B02",
+ "generated_utc": "2026-11-28T16:25:43.598183",
+ "table_row_counts": {
+  "bronze.brz_content": 60,
+  "bronze.brz_feedback_docs": 153,
+  "bronze.brz_platform_events": 10282,
+  "bronze.brz_subscribers": 2954,
+  "bronze.brz_surveys": 400,
+  "bronze.brz_viewing": 20724,
+  "bronze.cfg_dq_rules": 11,
+  "bronze.cfg_sources": 6,
+  "bronze.cfg_survey_mapping": 2,
+  "bronze.cfg_topic_taxonomy": 10,
+  "bronze.ingest_file_log": 249,
+  "silver.ai_cache": 340,
+  "silver.ai_exceptions": 18,
+  "silver.ai_summary_cache": 47,
+  "silver.map_subscriber_id": 1461,
+  "silver.quarantine_events": 146,
+  "silver.quarantine_events_dq": 36,
+  "silver.quarantine_feedback": 2,
+  "silver.quarantine_subscribers": 0,
+  "silver.quarantine_survey": 0,
+  "silver.quarantine_viewing": 91,
+  "silver.slv_content": 60,
+  "silver.slv_feedback": 151,
+  "silver.slv_feedback_enriched": 342,
+  "silver.slv_platform_events": 10186,
+  "silver.slv_segment_insights": 18,
+  "silver.slv_subscriber": 2900,
+  "silver.slv_survey": 400,
+  "silver.slv_viewing": 20225,
+  "gold.agg_recurring_concerns": 10,
+  "gold.agg_segment_insights": 18,
+  "gold.agg_segment_recommendations": 72,
+  "gold.agg_sentiment_trend_segment": 72,
+  "gold.agg_subscriber_experience": 500,
+  "gold.agg_viewer_satisfaction": 18,
+  "gold.dim_content": 61,
+  "gold.dim_date": 122,
+  "gold.dim_platform_device": 26,
+  "gold.dim_segment": 4,
+  "gold.dim_subscriber": 539,
+  "gold.dim_topic": 10,
+  "gold.fact_feedback_sentiment": 342,
+  "gold.fact_feedback_topic": 714,
+  "gold.fact_platform_usage": 10186,
+  "gold.fact_survey_response": 400,
+  "gold.fact_viewing_activity": 20225,
+  "gold.ops_alerts": 3,
+  "gold.ops_dq_results": 36,
+  "gold.ops_recon_log": 130,
+  "gold.ops_run_log": 86
+ },
+ "recon_log_this_batch": [
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "tokens_in",
+   "row_count": 9392
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "model_calls_failed",
+   "row_count": 0
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "needs_review",
+   "row_count": 3
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "model_calls_failed",
+   "row_count": 18
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "needs_review",
+   "row_count": 3
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "enriched_items",
+   "row_count": 324
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "items_total",
+   "row_count": 342
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "enriched_items",
+   "row_count": 342
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "items_total",
+   "row_count": 342
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "model_calls_ok",
+   "row_count": 18
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "tokens_out",
+   "row_count": 7838
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "model_calls_ok",
+   "row_count": 33
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "tokens_out",
+   "row_count": 4027
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "cache_hits",
+   "row_count": 324
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "cache_hits",
+   "row_count": 291
+  },
+  {
+   "source": "ai",
+   "layer": "silver",
+   "metric": "tokens_in",
+   "row_count": 17824
+  },
+  {
+   "source": "content",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 0
+  },
+  {
+   "source": "content",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 0
+  },
+  {
+   "source": "events",
+   "layer": "bronze",
+   "metric": "rows_in_batch",
+   "row_count": 1899
+  },
+  {
+   "source": "events",
+   "layer": "bronze",
+   "metric": "rows_landed",
+   "row_count": 1899
+  },
+  {
+   "source": "events",
+   "layer": "bronze",
+   "metric": "rows_in_batch",
+   "row_count": 1899
+  },
+  {
+   "source": "events",
+   "layer": "bronze",
+   "metric": "rows_landed",
+   "row_count": 1899
+  },
+  {
+   "source": "events",
+   "layer": "gold",
+   "metric": "rows",
+   "row_count": 10186
+  },
+  {
+   "source": "events",
+   "layer": "gold",
+   "metric": "rows",
+   "row_count": 10186
+  },
+  {
+   "source": "events",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 7
+  },
+  {
+   "source": "events",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 7
+  },
+  {
+   "source": "events",
+   "layer": "quarantine",
+   "metric": "dq_failed",
+   "row_count": 5
+  },
+  {
+   "source": "events",
+   "layer": "quarantine",
+   "metric": "malformed_json",
+   "row_count": 20
+  },
+  {
+   "source": "events",
+   "layer": "quarantine",
+   "metric": "dq_failed",
+   "row_count": 5
+  },
+  {
+   "source": "events",
+   "layer": "quarantine",
+   "metric": "malformed_json",
+   "row_count": 20
+  },
+  {
+   "source": "events",
+   "layer": "silver",
+   "metric": "rows_inserted",
+   "row_count": 1834
+  },
+  {
+   "source": "events",
+   "layer": "silver",
+   "metric": "late_events_in_batch",
+   "row_count": 240
+  },
+  {
+   "source": "events",
+   "layer": "silver",
+   "metric": "rows_inserted",
+   "row_count": 1834
+  },
+  {
+   "source": "events",
+   "layer": "silver",
+   "metric": "rows_updated_revised",
+   "row_count": 60
+  },
+  {
+   "source": "events",
+   "layer": "silver",
+   "metric": "late_events_in_batch",
+   "row_count": 240
+  },
+  {
+   "source": "events",
+   "layer": "silver",
+   "metric": "rows_updated_revised",
+   "row_count": 60
+  },
+  {
+   "source": "feedback",
+   "layer": "bronze",
+   "metric": "rows_landed",
+   "row_count": 25
+  },
+  {
+   "source": "feedback",
+   "layer": "bronze",
+   "metric": "docs_in_batch",
+   "row_count": 25
+  },
+  {
+   "source": "feedback",
+   "layer": "bronze",
+   "metric": "rows_landed",
+   "row_count": 25
+  },
+  {
+   "source": "feedback",
+   "layer": "bronze",
+   "metric": "docs_in_batch",
+   "row_count": 25
+  },
+  {
+   "source": "feedback",
+   "layer": "gold",
+   "metric": "rows",
+   "row_count": 324
+  },
+  {
+   "source": "feedback",
+   "layer": "gold",
+   "metric": "rows",
+   "row_count": 342
+  },
+  {
+   "source": "feedback",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 25
+  },
+  {
+   "source": "feedback",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 25
+  },
+  {
+   "source": "feedback",
+   "layer": "quarantine",
+   "metric": "extraction_or_dq_failed",
+   "row_count": 2
+  },
+  {
+   "source": "feedback",
+   "layer": "quarantine",
+   "metric": "extraction_or_dq_failed",
+   "row_count": 2
+  },
+  {
+   "source": "feedback",
+   "layer": "silver",
+   "metric": "duplicates_total",
+   "row_count": 9
+  },
+  {
+   "source": "feedback",
+   "layer": "silver",
+   "metric": "docs_extracted",
+   "row_count": 24
+  },
+  {
+   "source": "feedback",
+   "layer": "silver",
+   "metric": "duplicates_total",
+   "row_count": 9
+  },
+  {
+   "source": "feedback",
+   "layer": "silver",
+   "metric": "docs_extracted",
+   "row_count": 24
+  },
+  {
+   "source": "subscribers",
+   "layer": "bronze",
+   "metric": "rows_landed",
+   "row_count": 513
+  },
+  {
+   "source": "subscribers",
+   "layer": "bronze",
+   "metric": "rows_landed",
+   "row_count": 513
+  },
+  {
+   "source": "subscribers",
+   "layer": "gold",
+   "metric": "subscribers_with_history",
+   "row_count": 38
+  },
+  {
+   "source": "subscribers",
+   "layer": "gold",
+   "metric": "scd2_rows",
+   "row_count": 539
+  },
+  {
+   "source": "subscribers",
+   "layer": "gold",
+   "metric": "subscribers_with_history",
+   "row_count": 38
+  },
+  {
+   "source": "subscribers",
+   "layer": "gold",
+   "metric": "scd2_rows",
+   "row_count": 539
+  },
+  {
+   "source": "subscribers",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 1
+  },
+  {
+   "source": "subscribers",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 1
+  },
+  {
+   "source": "subscribers",
+   "layer": "quarantine",
+   "metric": "dq_failed",
+   "row_count": 0
+  },
+  {
+   "source": "subscribers",
+   "layer": "quarantine",
+   "metric": "dq_failed",
+   "row_count": 0
+  },
+  {
+   "source": "subscribers",
+   "layer": "silver",
+   "metric": "duplicates_removed",
+   "row_count": 54
+  },
+  {
+   "source": "subscribers",
+   "layer": "silver",
+   "metric": "rows",
+   "row_count": 2900
+  },
+  {
+   "source": "subscribers",
+   "layer": "silver",
+   "metric": "duplicates_removed",
+   "row_count": 54
+  },
+  {
+   "source": "subscribers",
+   "layer": "silver",
+   "metric": "rows",
+   "row_count": 2900
+  },
+  {
+   "source": "subscribers",
+   "layer": "silver",
+   "metric": "raw_id_variants",
+   "row_count": 1461
+  },
+  {
+   "source": "subscribers",
+   "layer": "silver",
+   "metric": "raw_id_variants",
+   "row_count": 1461
+  },
+  {
+   "source": "surveys",
+   "layer": "bronze",
+   "metric": "rows_landed",
+   "row_count": 80
+  },
+  {
+   "source": "surveys",
+   "layer": "bronze",
+   "metric": "rows_landed",
+   "row_count": 80
+  },
+  {
+   "source": "surveys",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 1
+  },
+  {
+   "source": "surveys",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 1
+  },
+  {
+   "source": "surveys",
+   "layer": "silver",
+   "metric": "rows",
+   "row_count": 400
+  },
+  {
+   "source": "surveys",
+   "layer": "silver",
+   "metric": "rows",
+   "row_count": 400
+  },
+  {
+   "source": "viewing",
+   "layer": "bronze",
+   "metric": "rows_in_batch",
+   "row_count": 3366
+  },
+  {
+   "source": "viewing",
+   "layer": "bronze",
+   "metric": "rows_landed",
+   "row_count": 3366
+  },
+  {
+   "source": "viewing",
+   "layer": "bronze",
+   "metric": "rows_in_batch",
+   "row_count": 3366
+  },
+  {
+   "source": "viewing",
+   "layer": "bronze",
+   "metric": "rows_landed",
+   "row_count": 3366
+  },
+  {
+   "source": "viewing",
+   "layer": "gold",
+   "metric": "rows",
+   "row_count": 20225
+  },
+  {
+   "source": "viewing",
+   "layer": "gold",
+   "metric": "rows",
+   "row_count": 20225
+  },
+  {
+   "source": "viewing",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 7
+  },
+  {
+   "source": "viewing",
+   "layer": "landing",
+   "metric": "new_files",
+   "row_count": 7
+  },
+  {
+   "source": "viewing",
+   "layer": "quarantine",
+   "metric": "dq_failed",
+   "row_count": 12
+  },
+  {
+   "source": "viewing",
+   "layer": "quarantine",
+   "metric": "dq_failed",
+   "row_count": 12
+  },
+  {
+   "source": "viewing",
+   "layer": "silver",
+   "metric": "duplicates_removed",
+   "row_count": 57
+  },
+  {
+   "source": "viewing",
+   "layer": "silver",
+   "metric": "rows_inserted",
+   "row_count": 3297
+  },
+  {
+   "source": "viewing",
+   "layer": "silver",
+   "metric": "duplicates_removed",
+   "row_count": 57
+  },
+  {
+   "source": "viewing",
+   "layer": "silver",
+   "metric": "rows_inserted",
+   "row_count": 3297
+  }
+ ],
+ "dq_results_this_batch": [
+  {
+   "rule_id": "FB_TEXT_PRESENT",
+   "table_name": "slv_feedback",
+   "severity": "error",
+   "rows_checked": 24,
+   "rows_failed": 1,
+   "pass_rate": 0.9583,
+   "status": "FAIL",
+   "detail": "Extracted text has at least 20 characters"
+  },
+  {
+   "rule_id": "FB_TEXT_PRESENT",
+   "table_name": "slv_feedback",
+   "severity": "error",
+   "rows_checked": 24,
+   "rows_failed": 1,
+   "pass_rate": 0.9583,
+   "status": "FAIL",
+   "detail": "Extracted text has at least 20 characters"
+  },
+  {
+   "rule_id": "VIEW_MINUTES_RANGE",
+   "table_name": "slv_viewing",
+   "severity": "error",
+   "rows_checked": 3309,
+   "rows_failed": 12,
+   "pass_rate": 0.9964,
+   "status": "FAIL",
+   "detail": "Watch minutes between 0 and 600"
+  },
+  {
+   "rule_id": "VIEW_MINUTES_RANGE",
+   "table_name": "slv_viewing",
+   "severity": "error",
+   "rows_checked": 3309,
+   "rows_failed": 12,
+   "pass_rate": 0.9964,
+   "status": "FAIL",
+   "detail": "Watch minutes between 0 and 600"
+  },
+  {
+   "rule_id": "SUB_ID_VALID",
+   "table_name": "slv_subscriber",
+   "severity": "error",
+   "rows_checked": 2954,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "Subscriber ID could be standardised"
+  },
+  {
+   "rule_id": "SUB_ID_VALID",
+   "table_name": "slv_subscriber",
+   "severity": "error",
+   "rows_checked": 2954,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "Subscriber ID could be standardised"
+  },
+  {
+   "rule_id": "VIEW_CONTENT_KNOWN",
+   "table_name": "slv_viewing",
+   "severity": "warning",
+   "rows_checked": 3309,
+   "rows_failed": 7,
+   "pass_rate": 0.9979,
+   "status": "WARN",
+   "detail": "Content ID exists in the catalogue"
+  },
+  {
+   "rule_id": "VIEW_CONTENT_KNOWN",
+   "table_name": "slv_viewing",
+   "severity": "warning",
+   "rows_checked": 3309,
+   "rows_failed": 7,
+   "pass_rate": 0.9979,
+   "status": "WARN",
+   "detail": "Content ID exists in the catalogue"
+  },
+  {
+   "rule_id": "VIEW_SUB_VALID",
+   "table_name": "slv_viewing",
+   "severity": "error",
+   "rows_checked": 3309,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "Viewing row has a valid subscriber"
+  },
+  {
+   "rule_id": "VIEW_SUB_VALID",
+   "table_name": "slv_viewing",
+   "severity": "error",
+   "rows_checked": 3309,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "Viewing row has a valid subscriber"
+  },
+  {
+   "rule_id": "EVT_TS_NOT_NULL",
+   "table_name": "slv_platform_events",
+   "severity": "error",
+   "rows_checked": 1899,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "Event timestamp parses"
+  },
+  {
+   "rule_id": "EVT_TS_NOT_NULL",
+   "table_name": "slv_platform_events",
+   "severity": "error",
+   "rows_checked": 1899,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "Event timestamp parses"
+  },
+  {
+   "rule_id": "SUB_PLAN_SET",
+   "table_name": "slv_subscriber",
+   "severity": "error",
+   "rows_checked": 2954,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "Plan tier is a known value"
+  },
+  {
+   "rule_id": "SUB_PLAN_SET",
+   "table_name": "slv_subscriber",
+   "severity": "error",
+   "rows_checked": 2954,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "Plan tier is a known value"
+  },
+  {
+   "rule_id": "SURVEY_WEEK_PRESENT",
+   "table_name": "slv_survey",
+   "severity": "error",
+   "rows_checked": 6,
+   "rows_failed": 1,
+   "pass_rate": 0.8333,
+   "status": "FAIL",
+   "detail": "missing weeks: 2026-10-25"
+  },
+  {
+   "rule_id": "SURVEY_WEEK_PRESENT",
+   "table_name": "slv_survey",
+   "severity": "error",
+   "rows_checked": 6,
+   "rows_failed": 1,
+   "pass_rate": 0.8333,
+   "status": "FAIL",
+   "detail": "missing weeks: 2026-10-25"
+  },
+  {
+   "rule_id": "EVT_ID_NOT_NULL",
+   "table_name": "slv_platform_events",
+   "severity": "error",
+   "rows_checked": 1899,
+   "rows_failed": 5,
+   "pass_rate": 0.9974,
+   "status": "FAIL",
+   "detail": "Event has an ID"
+  },
+  {
+   "rule_id": "EVT_ID_NOT_NULL",
+   "table_name": "slv_platform_events",
+   "severity": "error",
+   "rows_checked": 1899,
+   "rows_failed": 5,
+   "pass_rate": 0.9974,
+   "status": "FAIL",
+   "detail": "Event has an ID"
+  },
+  {
+   "rule_id": "SURVEY_CSAT_RANGE",
+   "table_name": "slv_survey",
+   "severity": "error",
+   "rows_checked": 400,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "CSAT between 1 and 5"
+  },
+  {
+   "rule_id": "SURVEY_CSAT_RANGE",
+   "table_name": "slv_survey",
+   "severity": "error",
+   "rows_checked": 400,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "CSAT between 1 and 5"
+  },
+  {
+   "rule_id": "SURVEY_NPS_RANGE",
+   "table_name": "slv_survey",
+   "severity": "error",
+   "rows_checked": 400,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "NPS between 0 and 10"
+  },
+  {
+   "rule_id": "SURVEY_NPS_RANGE",
+   "table_name": "slv_survey",
+   "severity": "error",
+   "rows_checked": 400,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "NPS between 0 and 10"
+  },
+  {
+   "rule_id": "EVT_TYPE_SET",
+   "table_name": "slv_platform_events",
+   "severity": "warning",
+   "rows_checked": 1899,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "Known event type"
+  },
+  {
+   "rule_id": "EVT_TYPE_SET",
+   "table_name": "slv_platform_events",
+   "severity": "warning",
+   "rows_checked": 1899,
+   "rows_failed": 0,
+   "pass_rate": 1.0,
+   "status": "PASS",
+   "detail": "Known event type"
+  }
+ ],
+ "run_log_this_batch": [
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "load_config",
+   "status": "SUCCEEDED",
+   "duration_s": 13.562432,
+   "rows_out": 6,
+   "message": ""
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_subscribers",
+   "status": "SUCCEEDED",
+   "duration_s": 7.962463,
+   "rows_out": 513,
+   "message": "files=1 quarantined=0"
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_events",
+   "status": "SUCCEEDED",
+   "duration_s": 10.051986,
+   "rows_out": 1899,
+   "message": "files=7 quarantined=20"
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_feedback",
+   "status": "SUCCEEDED",
+   "duration_s": 10.45616,
+   "rows_out": 25,
+   "message": "files=25 quarantined=0"
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_content",
+   "status": "SUCCEEDED",
+   "duration_s": 1.975955,
+   "rows_out": 0,
+   "message": "no new files"
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_surveys",
+   "status": "SUCCEEDED",
+   "duration_s": 7.957176,
+   "rows_out": 80,
+   "message": "files=1 quarantined=0"
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_viewing",
+   "status": "SUCCEEDED",
+   "duration_s": 8.848563,
+   "rows_out": 3366,
+   "message": "files=7 quarantined=0"
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "subscribers",
+   "status": "SUCCEEDED",
+   "duration_s": 51.304299,
+   "rows_out": 2900,
+   "message": "duplicates_removed=54"
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "content",
+   "status": "SUCCEEDED",
+   "duration_s": 3.857214,
+   "rows_out": 60,
+   "message": ""
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "viewing",
+   "status": "SUCCEEDED",
+   "duration_s": 36.458627,
+   "rows_out": 3297,
+   "message": "in=3366 dup=57 quarantined=12"
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "platform_events",
+   "status": "SUCCEEDED",
+   "duration_s": 17.535863,
+   "rows_out": 1894,
+   "message": "in=1899 late=240 inserted=1834 updated=60 dq_quarantined=5"
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "surveys",
+   "status": "SUCCEEDED",
+   "duration_s": 23.987286,
+   "rows_out": 400,
+   "message": "versions=['v1', 'v2'] missing_weeks=['2026-10-25']"
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "feedback_docs",
+   "status": "SUCCEEDED",
+   "duration_s": 20.130299,
+   "rows_out": 24,
+   "message": "docs=25 extracted=24 quarantined=2 duplicates_total=9"
+  },
+  {
+   "notebook": "nb_ai_enrich",
+   "stage": "feedback_enrichment",
+   "status": "SUCCEEDED",
+   "duration_s": 222.875475,
+   "rows_out": 33,
+   "message": "calls_ok=33 failed=18 cache_hits=291 tokens_in=17824 tokens_out=7838"
+  },
+  {
+   "notebook": "nb_ai_enrich",
+   "stage": "validate_results",
+   "status": "SUCCEEDED",
+   "duration_s": 14.62795,
+   "rows_out": 324,
+   "message": "enriched=324 needs_review=3"
+  },
+  {
+   "notebook": "nb_ai_enrich",
+   "stage": "segment_summaries",
+   "status": "SUCCEEDED",
+   "duration_s": 121.392328,
+   "rows_out": 18,
+   "message": "segments=18 new_calls=17"
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "dim_date",
+   "status": "SUCCEEDED",
+   "duration_s": 3.632453,
+   "rows_out": 122,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "dim_subscriber_scd2",
+   "status": "SUCCEEDED",
+   "duration_s": 19.017237,
+   "rows_out": 539,
+   "message": "subscribers_with_changes=38"
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "small_dims",
+   "status": "SUCCEEDED",
+   "duration_s": 16.856876,
+   "rows_out": 97,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "fact_viewing_activity",
+   "status": "SUCCEEDED",
+   "duration_s": 9.881988,
+   "rows_out": 20225,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "fact_platform_usage",
+   "status": "SUCCEEDED",
+   "duration_s": 4.992835,
+   "rows_out": 10186,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "fact_feedback_sentiment",
+   "status": "SUCCEEDED",
+   "duration_s": 8.508321,
+   "rows_out": 324,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "fact_survey_response",
+   "status": "SUCCEEDED",
+   "duration_s": 5.723299,
+   "rows_out": 400,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "agg_viewer_satisfaction",
+   "status": "SUCCEEDED",
+   "duration_s": 14.09376,
+   "rows_out": 18,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "agg_sentiment_trend_segment",
+   "status": "SUCCEEDED",
+   "duration_s": 5.658912,
+   "rows_out": 72,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "agg_recurring_concerns",
+   "status": "SUCCEEDED",
+   "duration_s": 6.151143,
+   "rows_out": 10,
+   "message": "recurring=ads,app_stability,pricing_billing,streaming_quality"
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "agg_subscriber_experience",
+   "status": "SUCCEEDED",
+   "duration_s": 8.999865,
+   "rows_out": 500,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "agg_segment_insights",
+   "status": "SUCCEEDED",
+   "duration_s": 4.130784,
+   "rows_out": 18,
+   "message": ""
+  },
+  {
+   "notebook": "nb_evidence",
+   "stage": "collect_evidence",
+   "status": "SUCCEEDED",
+   "duration_s": 89.696851,
+   "rows_out": 50,
+   "message": ""
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "load_config",
+   "status": "SUCCEEDED",
+   "duration_s": 13.966607,
+   "rows_out": 6,
+   "message": ""
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_subscribers",
+   "status": "SUCCEEDED",
+   "duration_s": 8.318623,
+   "rows_out": 513,
+   "message": "files=1 quarantined=0"
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_events",
+   "status": "SUCCEEDED",
+   "duration_s": 17.479816,
+   "rows_out": 1899,
+   "message": "files=7 quarantined=20"
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_feedback",
+   "status": "SUCCEEDED",
+   "duration_s": 7.051894,
+   "rows_out": 25,
+   "message": "files=25 quarantined=0"
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_content",
+   "status": "SUCCEEDED",
+   "duration_s": 2.007834,
+   "rows_out": 0,
+   "message": "no new files"
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_surveys",
+   "status": "SUCCEEDED",
+   "duration_s": 6.310613,
+   "rows_out": 80,
+   "message": "files=1 quarantined=0"
+  },
+  {
+   "notebook": "nb_ingest_bronze",
+   "stage": "ingest_viewing",
+   "status": "SUCCEEDED",
+   "duration_s": 9.770681,
+   "rows_out": 3366,
+   "message": "files=7 quarantined=0"
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "subscribers",
+   "status": "SUCCEEDED",
+   "duration_s": 62.687245,
+   "rows_out": 2900,
+   "message": "duplicates_removed=54"
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "content",
+   "status": "SUCCEEDED",
+   "duration_s": 4.561201,
+   "rows_out": 60,
+   "message": ""
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "viewing",
+   "status": "SUCCEEDED",
+   "duration_s": 30.913783,
+   "rows_out": 3297,
+   "message": "in=3366 dup=57 quarantined=12"
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "platform_events",
+   "status": "SUCCEEDED",
+   "duration_s": 24.790821,
+   "rows_out": 1894,
+   "message": "in=1899 late=240 inserted=1834 updated=60 dq_quarantined=5"
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "surveys",
+   "status": "SUCCEEDED",
+   "duration_s": 21.69907,
+   "rows_out": 400,
+   "message": "versions=['v1', 'v2'] missing_weeks=['2026-10-25']"
+  },
+  {
+   "notebook": "nb_silver",
+   "stage": "feedback_docs",
+   "status": "SUCCEEDED",
+   "duration_s": 18.748788,
+   "rows_out": 24,
+   "message": "docs=25 extracted=24 quarantined=2 duplicates_total=9"
+  },
+  {
+   "notebook": "nb_ai_enrich",
+   "stage": "feedback_enrichment",
+   "status": "SUCCEEDED",
+   "duration_s": 30.021849,
+   "rows_out": 18,
+   "message": "calls_ok=18 failed=0 cache_hits=324 tokens_in=9392 tokens_out=4027"
+  },
+  {
+   "notebook": "nb_ai_enrich",
+   "stage": "validate_results",
+   "status": "SUCCEEDED",
+   "duration_s": 8.000579,
+   "rows_out": 342,
+   "message": "enriched=342 needs_review=3"
+  },
+  {
+   "notebook": "nb_ai_enrich",
+   "stage": "segment_summaries",
+   "status": "SUCCEEDED",
+   "duration_s": 119.725582,
+   "rows_out": 18,
+   "message": "segments=18 new_calls=15"
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "dim_date",
+   "status": "SUCCEEDED",
+   "duration_s": 3.797348,
+   "rows_out": 122,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "dim_subscriber_scd2",
+   "status": "SUCCEEDED",
+   "duration_s": 18.853269,
+   "rows_out": 539,
+   "message": "subscribers_with_changes=38"
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "small_dims",
+   "status": "SUCCEEDED",
+   "duration_s": 16.377289,
+   "rows_out": 97,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "fact_viewing_activity",
+   "status": "SUCCEEDED",
+   "duration_s": 10.149401,
+   "rows_out": 20225,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "fact_platform_usage",
+   "status": "SUCCEEDED",
+   "duration_s": 5.087908,
+   "rows_out": 10186,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "fact_feedback_sentiment",
+   "status": "SUCCEEDED",
+   "duration_s": 8.821142,
+   "rows_out": 342,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "fact_survey_response",
+   "status": "SUCCEEDED",
+   "duration_s": 5.805422,
+   "rows_out": 400,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "agg_viewer_satisfaction",
+   "status": "SUCCEEDED",
+   "duration_s": 4.364825,
+   "rows_out": 18,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "agg_sentiment_trend_segment",
+   "status": "SUCCEEDED",
+   "duration_s": 4.755316,
+   "rows_out": 72,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "agg_recurring_concerns",
+   "status": "SUCCEEDED",
+   "duration_s": 8.777051,
+   "rows_out": 10,
+   "message": "recurring=ads,app_stability,device_compatibility,pricing_billing,streaming_quality"
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "agg_subscriber_experience",
+   "status": "SUCCEEDED",
+   "duration_s": 9.401779,
+   "rows_out": 500,
+   "message": ""
+  },
+  {
+   "notebook": "nb_gold",
+   "stage": "agg_segment_insights",
+   "status": "SUCCEEDED",
+   "duration_s": 4.699797,
+   "rows_out": 18,
+   "message": ""
+  }
+ ],
+ "quarantine_events_sample": [
+  {
+   "raw_record": "{\"event_id\": \"E00003967\", \"event_ts\": \"2026-10-21T07:26:31Z\", \"subscriber_id\": \"SUB-00368\", \"event_type\": \"search\", \"session_id\": \"S05891690\", \"device\": {\"type\"",
+   "reason": "malformed_json_or_type_mismatch",
+   "file": "events_20261021.json",
+   "_batch_id": "B01"
+  },
+  {
+   "raw_record": "{\"event_id\": \"E00003635\", \"event_t",
+   "reason": "malformed_json_or_type_mismatch",
+   "file": "events_20261021.json",
+   "_batch_id": "B01"
+  },
+  {
+   "raw_record": "{\"event_id\": \"E00004017\", \"event_ts\": \"2026-10-21T17:47:21Z\", \"subscriber_id\": \"SUB-00281\", \"event_type\": \"buffering\", \"session_id\": \"S07811220\", \"device\": {\"ty",
+   "reason": "malformed_json_or_type_mismatch",
+   "file": "events_20261021.json",
+   "_batch_id": "B01"
+  },
+  {
+   "raw_record": "{\"event_id\": \"E00003948\", \"event_ts\": \"2026-10-21T07:51:22Z\", \"subscriber_id\": \"SUB-00207\", \"event_type\": \"app_start\", \"session_id\": \"S01794072\", \"device\": {\"ty",
+   "reason": "malformed_json_or_type_mismatch",
+   "file": "events_20261021.json",
+   "_batch_id": "B01"
+  },
+  {
+   "raw_record": "{\"event_id\": \"E00003844\", \"event_ts\": \"2026-10-21T23:29:41Z\", \"subscriber_id\": \"sub00007\", \"event_type\": \"login\", \"session_id\": \"S08823427\", \"device\": {\"type\": ",
+   "reason": "malformed_json_or_type_mismatch",
+   "file": "events_20261021.json",
+   "_batch_id": "B01"
+  },
+  {
+   "raw_record": "{\"event_id\": \"E00002149\", \"event_ts\": \"2026-10-14T22:5",
+   "reason": "malformed_json_or_type_mismatch",
+   "file": "events_20261014.json",
+   "_batch_id": "B01"
+  },
+  {
+   "raw_record": "<html>502 Bad Gateway</html>",
+   "reason": "malformed_json_or_type_mismatch",
+   "file": "events_20261018.json",
+   "_batch_id": "B01"
+  },
+  {
+   "raw_record": "{\"event_id\": \"E00003211\", \"event_ts\": \"2026-10-18T11:38:19Z\", \"subscriber_id\": \"SUB-00324",
+   "reason": "malformed_json_or_type_mismatch",
+   "file": "events_20261018.json",
+   "_batch_id": "B01"
+  }
+ ],
+ "quarantine_events_by_batch": [
+  {
+   "_batch_id": "B01",
+   "count": 126
+  },
+  {
+   "_batch_id": "B02",
+   "count": 20
+  }
+ ],
+ "quarantine_events_dq": [
+  {
+   "_batch_id": "B01",
+   "rules": "EVT_ID_NOT_NULL",
+   "count": 31
+  },
+  {
+   "_batch_id": "B02",
+   "rules": "EVT_ID_NOT_NULL",
+   "count": 5
+  }
+ ],
+ "quarantine_viewing": [
+  {
+   "rules": "VIEW_MINUTES_RANGE",
+   "count": 91
+  }
+ ],
+ "quarantine_feedback": [
+  {
+   "file": "FORM-A-99901_CORRUPT.pdf",
+   "reason": "extraction_failed: PdfStreamError: Stream has ended unexpectedly",
+   "_batch_id": "B02"
+  },
+  {
+   "file": "SCAN-99902_IMAGE_ONLY.pdf",
+   "reason": "dq_failed:FB_TEXT_PRESENT",
+   "_batch_id": "B02"
+  }
+ ],
+ "subscriber_id_crosswalk_sample": [
+  {
+   "subscriber_id_raw": " SUB_00101 ",
+   "subscriber_id": "SUB-00101",
+   "first_seen_ts": "2026-11-28T15:30:37.496464",
+   "occurrences": 1,
+   "is_mapped": true
+  },
+  {
+   "subscriber_id_raw": "SUB-00012",
+   "subscriber_id": "SUB-00012",
+   "first_seen_ts": "2026-11-28T15:30:37.496464",
+   "occurrences": 3,
+   "is_mapped": true
+  },
+  {
+   "subscriber_id_raw": "SUB-00101",
+   "subscriber_id": "SUB-00101",
+   "first_seen_ts": "2026-11-28T15:30:37.496464",
+   "occurrences": 5,
+   "is_mapped": true
+  },
+  {
+   "subscriber_id_raw": "sub-00012",
+   "subscriber_id": "SUB-00012",
+   "first_seen_ts": "2026-11-28T15:30:37.496464",
+   "occurrences": 2,
+   "is_mapped": true
+  },
+  {
+   "subscriber_id_raw": "sub00012",
+   "subscriber_id": "SUB-00012",
+   "first_seen_ts": "2026-11-28T15:30:37.496464",
+   "occurrences": 1,
+   "is_mapped": true
+  }
+ ],
+ "subscriber_id_variants": 1461,
+ "subscriber_unmapped_ids": 0,
+ "feedback_duplicates": [
+  {
+   "duplicate_file": "RESUBMIT-00143_CALL-00012_20261105.txt",
+   "original_file": "CALL-00012_20261105.txt",
+   "_batch_id": "B02"
+  },
+  {
+   "duplicate_file": "RESUBMIT-00151_CALL-00034_20261102.txt",
+   "original_file": "CALL-00034_20261102.txt",
+   "_batch_id": "B02"
+  },
+  {
+   "duplicate_file": "RESUBMIT-00144_CALL-00028_20261027.txt",
+   "original_file": "CALL-00028_20261027.txt",
+   "_batch_id": "B01"
+  },
+  {
+   "duplicate_file": "RESUBMIT-00145_CALL-00007_20261015.txt",
+   "original_file": "CALL-00007_20261015.txt",
+   "_batch_id": "B01"
+  },
+  {
+   "duplicate_file": "RESUBMIT-00148_CALL-00037_20261104.txt",
+   "original_file": "CALL-00037_20261104.txt",
+   "_batch_id": "B02"
+  },
+  {
+   "duplicate_file": "REV-00071.txt",
+   "original_file": "RESUBMIT-00149_REV-00071.txt",
+   "_batch_id": "B01"
+  },
+  {
+   "duplicate_file": "REV-00065.txt",
+   "original_file": "RESUBMIT-00147_REV-00065.txt",
+   "_batch_id": "B01"
+  },
+  {
+   "duplicate_file": "RESUBMIT-00150_REV-00044.txt",
+   "original_file": "REV-00044.txt",
+   "_batch_id": "B02"
+  },
+  {
+   "duplicate_file": "REV-00132.txt",
+   "original_file": "RESUBMIT-00146_REV-00132.txt",
+   "_batch_id": "B02"
+  }
+ ],
+ "late_events": {
+  "total_late": 495,
+  "by_late_days": [
+   {
+    "late_days": 1,
+    "count": 315
+   },
+   {
+    "late_days": 2,
+    "count": 3
+   },
+   {
+    "late_days": 3,
+    "count": 4
+   },
+   {
+    "late_days": 4,
+    "count": 9
+   },
+   {
+    "late_days": 5,
+    "count": 11
+   },
+   {
+    "late_days": 6,
+    "count": 16
+   },
+   {
+    "late_days": 7,
+    "count": 8
+   },
+   {
+    "late_days": 8,
+    "count": 13
+   },
+   {
+    "late_days": 9,
+    "count": 13
+   },
+   {
+    "late_days": 10,
+    "count": 11
+   },
+   {
+    "late_days": 11,
+    "count": 12
+   },
+   {
+    "late_days": 12,
+    "count": 13
+   },
+   {
+    "late_days": 13,
+    "count": 16
+   },
+   {
+    "late_days": 14,
+    "count": 16
+   },
+   {
+    "late_days": 15,
+    "count": 11
+   },
+   {
+    "late_days": 16,
+    "count": 8
+   },
+   {
+    "late_days": 17,
+    "count": 7
+   },
+   {
+    "late_days": 18,
+    "count": 3
+   },
+   {
+    "late_days": 19,
+    "count": 4
+   },
+   {
+    "late_days": 20,
+    "count": 2
+   }
+  ],
+  "revised_events": 60,
+  "late_by_batch": [
+   {
+    "_batch_id": "B01",
+    "count": 255
+   },
+   {
+    "_batch_id": "B02",
+    "count": 240
+   }
+  ],
+  "sample_revised": [
+   {
+    "event_id": "E00005045",
+    "event_ts": "2026-10-26T14:19:27",
+    "_file_date": "2026-11-11",
+    "late_days": 16,
+    "revision": 2,
+    "latency_ms": 5811,
+    "event_type": "playback_error"
+   },
+   {
+    "event_id": "E00005142",
+    "event_ts": "2026-10-26T16:06:24",
+    "_file_date": "2026-11-09",
+    "late_days": 14,
+    "revision": 2,
+    "latency_ms": 5670,
+    "event_type": "playback_error"
+   },
+   {
+    "event_id": "E00005155",
+    "event_ts": "2026-10-26T15:49:34",
+    "_file_date": "2026-11-14",
+    "late_days": 19,
+    "revision": 2,
+    "latency_ms": 5604,
+    "event_type": "playback_error"
+   },
+   {
+    "event_id": "E00005172",
+    "event_ts": "2026-10-26T11:44:56",
+    "_file_date": "2026-11-15",
+    "late_days": 20,
+    "revision": 2,
+    "latency_ms": 5781,
+    "event_type": "playback_error"
+   },
+   {
+    "event_id": "E00005292",
+    "event_ts": "2026-10-27T18:26:56",
+    "_file_date": "2026-11-11",
+    "late_days": 15,
+    "revision": 2,
+    "latency_ms": 6008,
+    "event_type": "playback_error"
+   }
+  ]
+ },
+ "surveys": {
+  "rows_by_version_week": [
+   {
+    "survey_version": "v1",
+    "survey_date": "2026-10-11",
+    "count": 80
+   },
+   {
+    "survey_version": "v1",
+    "survey_date": "2026-10-18",
+    "count": 80
+   },
+   {
+    "survey_version": "v2",
+    "survey_date": "2026-11-01",
+    "count": 80
+   },
+   {
+    "survey_version": "v2",
+    "survey_date": "2026-11-08",
+    "count": 80
+   },
+   {
+    "survey_version": "v2",
+    "survey_date": "2026-11-15",
+    "count": 80
+   }
+  ],
+  "alerts": [
+   {
+    "batch_id": "B02",
+    "alert_type": "MISSING_SURVEY",
+    "message": "Weekly survey file not received for week ending 2026-10-25"
+   },
+   {
+    "batch_id": "B01",
+    "alert_type": "MISSING_SURVEY",
+    "message": "Weekly survey file not received for week ending 2026-10-25"
+   }
+  ]
+ },
+ "ai": {
+  "items": 342,
+  "needs_review": 3,
+  "quote_grounded_rate": 0.9912280701754386,
+  "avg_confidence": 0.9626900584795318,
+  "sentiment_distribution": [
+   {
+    "sentiment": "positive",
+    "count": 85
+   },
+   {
+    "sentiment": "mixed",
+    "count": 160
+   },
+   {
+    "sentiment": "negative",
+    "count": 97
+   }
+  ],
+  "doc_type_by_source": [
+   {
+    "source_kind": "call_transcripts",
+    "doc_type": "call_transcript",
+    "count": 42
+   },
+   {
+    "source_kind": "content_reviews",
+    "doc_type": "content_review",
+    "count": 38
+   },
+   {
+    "source_kind": "feedback_pdfs",
+    "doc_type": "partner_report",
+    "count": 7
+   },
+   {
+    "source_kind": "feedback_pdfs",
+    "doc_type": "feedback_form",
+    "count": 18
+   },
+   {
+    "source_kind": "feedback_pdfs",
+    "doc_type": "complaint_letter",
+    "count": 12
+   },
+   {
+    "source_kind": "survey_comment",
+    "doc_type": "survey_free_text",
+    "count": 200
+   },
+   {
+    "source_kind": "survey_freetext",
+    "doc_type": "survey_free_text",
+    "count": 25
+   }
+  ],
+  "new_layout_classification": [
+   {
+    "file": "PARTNER-C-00136.pdf",
+    "doc_type": "partner_report",
+    "sentiment": "mixed",
+    "confidence": 0.96,
+    "topics": [
+     "ads",
+     "pricing_billing"
+    ],
+    "evidence_quote": "Honestly, the Basic plan now has far too many adverts while watching Quiet Frontier.",
+    "source_page": 1
+   },
+   {
+    "file": "PARTNER-C-00139.pdf",
+    "doc_type": "partner_report",
+    "sentiment": "mixed",
+    "confidence": 0.98,
+    "topics": [
+     "content_library",
+     "ads",
+     "device_compatibility"
+    ],
+    "evidence_quote": "I love the new documentaries. This week, adverts interrupt the film at the worst moments",
+    "source_page": 1
+   },
+   {
+    "file": "PARTNER-C-00142.pdf",
+    "doc_type": "partner_report",
+    "sentiment": "mixed",
+    "confidence": 0.98,
+    "topics": [
+     "streaming_quality",
+     "app_stability",
+     "device_compatibility"
+    ],
+    "evidence_quote": "playback freezes during the most important scenes. Lately, the new app version feels fast and stable.",
+    "source_page": 1
+   },
+   {
+    "file": "PARTNER-C-00137.pdf",
+    "doc_type": "partner_report",
+    "sentiment": "positive",
+    "confidence": 0.91,
+    "topics": [
+     "content_library"
+    ],
+    "evidence_quote": "there is always something new to watch",
+    "source_page": 1
+   },
+   {
+    "file": "PARTNER-C-00141.pdf",
+    "doc_type": "partner_report",
+    "sentiment": "mixed",
+    "confidence": 0.99,
+    "topics": [
+     "recommendations",
+     "streaming_quality"
+    ],
+    "evidence_quote": "the recommendations are completely irrelevant to what I watch",
+    "source_page": 1
+   },
+   {
+    "file": "PARTNER-C-00140.pdf",
+    "doc_type": "partner_report",
+    "sentiment": "mixed",
+    "confidence": 0.97,
+    "topics": [
+     "streaming_quality",
+     "subtitles_audio",
+     "customer_support"
+    ],
+    "evidence_quote": "the stream drops to blurry low resolution in the evenings while watching Iron Atlas.",
+    "source_page": 1
+   },
+   {
+    "file": "PARTNER-C-00138.pdf",
+    "doc_type": "partner_report",
+    "sentiment": "mixed",
+    "confidence": 0.91,
+    "topics": [
+     "streaming_quality",
+     "content_library",
+     "ads",
+     "customer_support"
+    ],
+    "evidence_quote": "the video stutters even though my broadband is fast",
+    "source_page": 1
+   }
+  ],
+  "exceptions": [
+   {
+    "batch_id": "B02",
+    "error": "RuntimeError: HTTP 503 (simulated outage for exception-scenario test)",
+    "count": 18
+   }
+  ],
+  "sample_outputs": [
+   {
+    "file": "CALL-00004_20261104.txt",
+    "source_page": 1,
+    "doc_type": "call_transcript",
+    "sentiment": "negative",
+    "sentiment_score": -0.8,
+    "confidence": 0.98,
+    "topics": [
+     "streaming_quality"
+    ],
+    "complaints": [
+     "Stream drops to blurry low resolution in the evenings",
+     "LS-504 error appears while watching"
+    ],
+    "evidence_quote": "Overall, the stream drops to blurry low resolution in the evenings while watching Glass Hour.",
+    "needs_review": false,
+    "validation_issues": []
+   },
+   {
+    "file": "SFT-00090.txt",
+    "source_page": 1,
+    "doc_type": "survey_free_text",
+    "sentiment": "negative",
+    "sentiment_score": -0.8,
+    "confidence": 0.98,
+    "topics": [
+     "customer_support",
+     "subtitles_audio"
+    ],
+    "complaints": [
+     "Email response took three days",
+     "Subtitles are out of sync"
+    ],
+    "evidence_quote": "support took three days to answer my email. This week, the subtitles are out of sync.",
+    "needs_review": false,
+    "validation_issues": []
+   },
+   {
+    "file": "REV-00130.txt",
+    "source_page": 1,
+    "doc_type": "content_review",
+    "sentiment": "mixed",
+    "sentiment_score": -0.2,
+    "confidence": 0.84,
+    "topics": [
+     "streaming_quality",
+     "app_stability"
+    ],
+    "complaints": [],
+    "evidence_quote": "Stars: 1/5",
+    "needs_review": false,
+    "validation_issues": []
+   },
+   {
+    "file": "FORM-A-00099.pdf",
+    "source_page": 1,
+    "doc_type": "feedback_form",
+    "sentiment": "mixed",
+    "sentiment_score": -0.45,
+    "confidence": 0.94,
+    "topics": [
+     "pricing_billing",
+     "device_compatibility"
+    ],
+    "complaints": [
+     "price went up again without more value",
+     "casting to TV fails half the time"
+    ],
+    "evidence_quote": "the price went up again and I do not see more value. Overall, casting to my TV fails half the time",
+    "needs_review": false,
+    "validation_issues": []
+   },
+   {
+    "file": "CALL-00030_20261005.txt",
+    "source_page": 1,
+    "doc_type": "call_transcript",
+    "sentiment": "mixed",
+    "sentiment_score": 0.0,
+    "confidence": 0.97,
+    "topics": [
+     "ads",
+     "recommendations"
+    ],
+    "complaints": [
+     "adverts interrupt the film at the worst moments"
+    ],
+    "evidence_quote": "Since the update, adverts interrupt the film at the worst moments while watching Glass Hour.",
+    "needs_review": false,
+    "validation_issues": []
+   },
+   {
+    "file": "SFT-00073.txt",
+    "source_page": 1,
+    "doc_type": "survey_free_text",
+    "sentiment": "mixed",
+    "sentiment_score": -0.2,
+    "confidence": 0.95,
+    "topics": [
+     "live_events",
+     "ads"
+    ],
+    "complaints": [
+     "too many adverts on the Basic plan",
+     "the same advert plays three times in one episode"
+    ],
+    "evidence_quote": "the live football coverage was smooth and exciting. Overall, the Basic plan now has far too many adverts.",
+    "needs_review": false,
+    "validation_issues": []
+   },
+   {
+    "file": "FORM-A-00096.pdf",
+    "source_page": 1,
+    "doc_type": "feedback_form",
+    "sentiment": "mixed",
+    "sentiment_score": 0.0,
+    "confidence": 0.98,
+    "topics": [
+     "customer_support",
+     "ads"
+    ],
+    "complaints": [
+     "The same advert plays three times in one episode"
+    ],
+    "evidence_quote": "the same advert plays three times in one episode.",
+    "needs_review": false,
+    "validation_issues": []
+   },
+   {
+    "file": "CALL-00023_20261017.txt",
+    "source_page": 1,
+    "doc_type": "call_transcript",
+    "sentiment": "mixed",
+    "sentiment_score": 0.2,
+    "confidence": 0.95,
+    "topics": [
+     "pricing_billing",
+     "subtitles_audio"
+    ],
+    "complaints": [
+     "Premium upgrade is too expensive"
+    ],
+    "evidence_quote": "Since the update, the Premium upgrade is far too expensive while watching Crimson Signal.",
+    "needs_review": false,
+    "validation_issues": []
+   }
+  ],
+  "tokens": [
+   {
+    "batch_id": "B01",
+    "metric": "model_calls_ok",
+    "n": 289
+   },
+   {
+    "batch_id": "B02",
+    "metric": "model_calls_ok",
+    "n": 51
+   },
+   {
+    "batch_id": "B01",
+    "metric": "tokens_out",
+    "n": 73609
+   },
+   {
+    "batch_id": "B02",
+    "metric": "tokens_out",
+    "n": 11865
+   },
+   {
+    "batch_id": "B02",
+    "metric": "cache_hits",
+    "n": 615
+   },
+   {
+    "batch_id": "B01",
+    "metric": "tokens_in",
+    "n": 157294
+   },
+   {
+    "batch_id": "B02",
+    "metric": "tokens_in",
+    "n": 27216
+   },
+   {
+    "batch_id": "B01",
+    "metric": "cache_hits",
+    "n": 1
+   }
+  ],
+  "accuracy_vs_ground_truth": {
+   "documents_scored": 142,
+   "sentiment_accuracy": 0.901,
+   "topic_recall": 0.987,
+   "confusion": {
+    "mixed->mixed": 98,
+    "positive->positive": 14,
+    "negative->mixed": 5,
+    "negative->negative": 16,
+    "mixed->negative": 5,
+    "positive->mixed": 4
+   },
+   "score_correlation": 0.7970432088114895,
+   "direction_accuracy_polarised_docs": 0.885,
+   "polarised_docs": 61,
+   "note": "neutral predictions are counted as mixed; labels are synthetic"
+  }
+ },
+ "correlations_subscriber_level": {
+  "n_subscribers_with_feedback": 243,
+  "sentiment_vs_buffering_per_view": -0.3714837492133164,
+  "sentiment_vs_watch_hours": 0.29578784592076285,
+  "sentiment_vs_completion_rate": 0.26918150928591167,
+  "sentiment_vs_error_events": -0.22051952791145982,
+  "sentiment_vs_avg_latency_ms": -0.3708931224197122
+ },
+ "satisfaction_by_segment_week": [
+  {
+   "week_start": "2026-10-05",
+   "segment_key": "Basic",
+   "satisfaction_score": 45.0,
+   "avg_sentiment": -0.08548387096774195,
+   "avg_csat": 3.1794871794871793,
+   "completion_rate": 0.16635041113219481,
+   "buffering_per_view": 2.9222011385199242,
+   "nps": -25.6
+  },
+  {
+   "week_start": "2026-10-05",
+   "segment_key": "Premium",
+   "satisfaction_score": 51.5,
+   "avg_sentiment": 0.03500000000000002,
+   "avg_csat": 3.75,
+   "completion_rate": 0.16266666666666665,
+   "buffering_per_view": 3.064,
+   "nps": -16.7
+  },
+  {
+   "week_start": "2026-10-05",
+   "segment_key": "Standard",
+   "satisfaction_score": 57.9,
+   "avg_sentiment": 0.28235294117647064,
+   "avg_csat": 3.8275862068965516,
+   "completion_rate": 0.1827364554637282,
+   "buffering_per_view": 2.6143250688705235,
+   "nps": 3.4
+  },
+  {
+   "week_start": "2026-10-12",
+   "segment_key": "Basic",
+   "satisfaction_score": 42.4,
+   "avg_sentiment": -0.2104166666666667,
+   "avg_csat": 3.1470588235294117,
+   "completion_rate": 0.17065287653522948,
+   "buffering_per_view": 2.9469941822883,
+   "nps": -35.3
+  },
+  {
+   "week_start": "2026-10-12",
+   "segment_key": "Premium",
+   "satisfaction_score": 50.5,
+   "avg_sentiment": -0.13125,
+   "avg_csat": 4.045454545454546,
+   "completion_rate": 0.15254237288135594,
+   "buffering_per_view": 2.7953063885267273,
+   "nps": 13.6
+  },
+  {
+   "week_start": "2026-10-12",
+   "segment_key": "Standard",
+   "satisfaction_score": 49.7,
+   "avg_sentiment": 0.041666666666666664,
+   "avg_csat": 3.4166666666666665,
+   "completion_rate": 0.1861281826163301,
+   "buffering_per_view": 2.932396839332748,
+   "nps": -16.7
+  },
+  {
+   "week_start": "2026-10-19",
+   "segment_key": "Basic",
+   "satisfaction_score": 37.0,
+   "avg_sentiment": -0.225,
+   "avg_csat": null,
+   "completion_rate": 0.16722632639355273,
+   "buffering_per_view": 2.923438549361988,
+   "nps": null
+  },
+  {
+   "week_start": "2026-10-19",
+   "segment_key": "Premium",
+   "satisfaction_score": 44.5,
+   "avg_sentiment": 0.025000000000000005,
+   "avg_csat": null,
+   "completion_rate": 0.1842456608811749,
+   "buffering_per_view": 3.006675567423231,
+   "nps": null
+  },
+  {
+   "week_start": "2026-10-19",
+   "segment_key": "Standard",
+   "satisfaction_score": 43.5,
+   "avg_sentiment": -0.019999999999999997,
+   "avg_csat": null,
+   "completion_rate": 0.18047882136279927,
+   "buffering_per_view": 2.7550644567219154,
+   "nps": null
+  },
+  {
+   "week_start": "2026-10-26",
+   "segment_key": "Basic",
+   "satisfaction_score": 43.0,
+   "avg_sentiment": -0.24516129032258066,
+   "avg_csat": 3.3125,
+   "completion_rate": 0.17208016586040084,
+   "buffering_per_view": 2.9094678645473393,
+   "nps": -21.9
+  },
+  {
+   "week_start": "2026-10-26",
+   "segment_key": "Premium",
+   "satisfaction_score": 52.6,
+   "avg_sentiment": 0.09166666666666666,
+   "avg_csat": 3.6666666666666665,
+   "completion_rate": 0.18890356671070013,
+   "buffering_per_view": 2.9907529722589166,
+   "nps": -4.8
+  },
+  {
+   "week_start": "2026-10-26",
+   "segment_key": "Standard",
+   "satisfaction_score": 52.1,
+   "avg_sentiment": -0.006250000000000001,
+   "avg_csat": 3.8518518518518516,
+   "completion_rate": 0.18052930056710775,
+   "buffering_per_view": 2.81758034026465,
+   "nps": 0.0
+  },
+  {
+   "week_start": "2026-11-02",
+   "segment_key": "Basic",
+   "satisfaction_score": 47.7,
+   "avg_sentiment": -0.11025641025641023,
+   "avg_csat": 3.586206896551724,
+   "completion_rate": 0.17564996829422955,
+   "buffering_per_view": 3.0177552314521243,
+   "nps": -13.8
+  },
+  {
+   "week_start": "2026-11-02",
+   "segment_key": "Premium",
+   "satisfaction_score": 53.1,
+   "avg_sentiment": 0.14333333333333334,
+   "avg_csat": 3.6,
+   "completion_rate": 0.18541409147095178,
+   "buffering_per_view": 2.9851668726823237,
+   "nps": 0.0
+  },
+  {
+   "week_start": "2026-11-02",
+   "segment_key": "Standard",
+   "satisfaction_score": 53.5,
+   "avg_sentiment": 0.14761904761904762,
+   "avg_csat": 3.6129032258064515,
+   "completion_rate": 0.1809787626962142,
+   "buffering_per_view": 2.703601108033241,
+   "nps": -12.9
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Basic",
+   "satisfaction_score": 42.5,
+   "avg_sentiment": -0.24782608695652175,
+   "avg_csat": 3.25,
+   "completion_rate": 0.16746085772634445,
+   "buffering_per_view": 2.7665078284547313,
+   "nps": -27.8
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Premium",
+   "satisfaction_score": 49.2,
+   "avg_sentiment": 0.01250000000000003,
+   "avg_csat": 3.526315789473684,
+   "completion_rate": 0.1473429951690821,
+   "buffering_per_view": 2.9794685990338166,
+   "nps": -21.1
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Standard",
+   "satisfaction_score": 50.3,
+   "avg_sentiment": -0.08235294117647059,
+   "avg_csat": 3.8,
+   "completion_rate": 0.18,
+   "buffering_per_view": 2.693,
+   "nps": 20.0
+  }
+ ],
+ "recurring_concerns": [
+  {
+   "topic_code": "ads",
+   "topic_name": "Advertising",
+   "negative_mentions_total": 93,
+   "negative_mentions_last_week": 21,
+   "weeks_present_last4": 4,
+   "trend": "rising",
+   "is_recurring": true,
+   "sample_evidence": "Since the update, playback freezes during the most important scenes while watching Last Circuit."
+  },
+  {
+   "topic_code": "streaming_quality",
+   "topic_name": "Streaming quality",
+   "negative_mentions_total": 91,
+   "negative_mentions_last_week": 14,
+   "weeks_present_last4": 4,
+   "trend": "stable",
+   "is_recurring": true,
+   "sample_evidence": "Honestly, the picture keeps buffering every few minutes."
+  },
+  {
+   "topic_code": "app_stability",
+   "topic_name": "App stability",
+   "negative_mentions_total": 73,
+   "negative_mentions_last_week": 10,
+   "weeks_present_last4": 4,
+   "trend": "stable",
+   "is_recurring": true,
+   "sample_evidence": "the app crashes when I open the downloads page"
+  },
+  {
+   "topic_code": "pricing_billing",
+   "topic_name": "Pricing and billing",
+   "negative_mentions_total": 73,
+   "negative_mentions_last_week": 8,
+   "weeks_present_last4": 4,
+   "trend": "rising",
+   "is_recurring": true,
+   "sample_evidence": "the recommendations are completely irrelevant to what I watch."
+  },
+  {
+   "topic_code": "device_compatibility",
+   "topic_name": "Device compatibility",
+   "negative_mentions_total": 66,
+   "negative_mentions_last_week": 8,
+   "weeks_present_last4": 3,
+   "trend": "rising",
+   "is_recurring": true,
+   "sample_evidence": "Since the update, the app crashes when I open the downloads page while watching Winter Coast."
+  },
+  {
+   "topic_code": "recommendations",
+   "topic_name": "Recommendations",
+   "negative_mentions_total": 42,
+   "negative_mentions_last_week": 3,
+   "weeks_present_last4": 4,
+   "trend": "n/a",
+   "is_recurring": false,
+   "sample_evidence": "my favourite series was removed without warning"
+  },
+  {
+   "topic_code": "customer_support",
+   "topic_name": "Customer support",
+   "negative_mentions_total": 39,
+   "negative_mentions_last_week": 8,
+   "weeks_present_last4": 4,
+   "trend": "n/a",
+   "is_recurring": false,
+   "sample_evidence": "the app does not work properly on my older smart TV."
+  },
+  {
+   "topic_code": "content_library",
+   "topic_name": "Content library",
+   "negative_mentions_total": 38,
+   "negative_mentions_last_week": 7,
+   "weeks_present_last4": 4,
+   "trend": "n/a",
+   "is_recurring": false,
+   "sample_evidence": "my favourite series was removed without warning"
+  },
+  {
+   "topic_code": "subtitles_audio",
+   "topic_name": "Subtitles and audio",
+   "negative_mentions_total": 32,
+   "negative_mentions_last_week": 4,
+   "weeks_present_last4": 4,
+   "trend": "n/a",
+   "is_recurring": false,
+   "sample_evidence": "the audio is too quiet compared to the adverts"
+  },
+  {
+   "topic_code": "live_events",
+   "topic_name": "Live events",
+   "negative_mentions_total": 31,
+   "negative_mentions_last_week": 3,
+   "weeks_present_last4": 4,
+   "trend": "n/a",
+   "is_recurring": false,
+   "sample_evidence": "Overall, casting to my TV fails half the time"
+  }
+ ],
+ "segment_insights_sample": [
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Standard",
+   "feedback_items": 17,
+   "avg_sentiment": -0.0823529411764706,
+   "summary": "17 Standard plan feedback items this week skew slightly negative (avg sentiment -0.082; ~35% negative). The biggest pain points are buffering/freezes and app instability\u2014especially on older smart TVs and when casting\u2014plus slow, ineffective support and disruptive/repetitive ads. Some positives surfaced around HDR quality, recommendations, and smooth live sports on certain streams.",
+   "top_issues_text": "Frequent buffering/stuttering and freezes during playback, including key scenes; App instability: home screen freezes and needing to restart the app; Device compatibility problems on older smart TVs and unreliable casting to TV; Slow support response (three days) and low first-contact resolution; Ad experience issues: poorly timed mid-rolls and repeated ads; Subtitle/audio problems: out-of-sync subtitles and loudness mismatch vs adverts"
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Basic",
+   "feedback_items": 23,
+   "avg_sentiment": -0.24782608695652175,
+   "summary": "Basic plan feedback skewed negative this week (23 items; avg sentiment -0.248; 43% negative), dominated by complaints about ads\u2014too many spots, the same creative repeating up to three times in one episode, and poorly timed interruptions during films. Users also reported duplicate billing, playback/casting instability (stutter, TV casting failures, older smart TV issues), a live stream crash at kick-off, and concerns about fewer new films and unexpected removals without notice.",
+   "top_issues_text": "Excessive ad load and repetitive creatives on the Basic plan; Ad breaks interrupt films at disruptive moments; Duplicate charges/billing errors; Playback/casting instability and older smart TV compatibility issues; one live stream crash; Perceived content gaps and removals without advance notice"
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Premium",
+   "feedback_items": 12,
+   "avg_sentiment": 0.01250000000000003,
+   "summary": "Premium plan feedback was mixed-neutral (12 items; avg sentiment ~0.01), with praise for live sports smoothness, content variety, device reliability, recommendations, and fast support. Key negatives centered on evening streaming degradation and stutter, intrusive/poorly timed ads and loudness imbalance, subtitle sync issues, live-event latency, and surprise removals from the library.",
+   "top_issues_text": "Evening streaming quality drops (blurry resolution) and stutter despite fast broadband; Intrusive ad breaks that interrupt films; complaints about ad load and loudness vs. content; Subtitle out-of-sync and audio balance issues; Live event latency (~1 minute lag reported); Content removals without prior warning"
+  },
+  {
+   "week_start": "2026-11-02",
+   "segment_key": "Standard",
+   "feedback_items": 21,
+   "avg_sentiment": 0.14761904761904762,
+   "summary": "Sentiment is mildly positive (avg 0.148; 14% negative), but Standard users flagged recurring stream quality drops in the evenings, intrusive ad breaks, unexpected content removals, and device issues on older TVs/casting. There are positives on live-event stability, HDR quality, and app stability for some, yet pricing/value perceptions and recommendations relevance are mixed.",
+   "top_issues_text": "Streaming quality degrades in evenings (blurry video, stutter) and LS-504 errors reported while watching Winter Line; Intrusive ad breaks and perceived high ad load during films/series (e.g., Winter Frontier); Content removed without warning (favorite series disappearing); Device compatibility problems: older smart TVs not working properly and casting to TV failing intermittently; Pricing/value concerns: price increase without added value; Premium upgrade seen as too expensive"
+  },
+  {
+   "week_start": "2026-11-02",
+   "segment_key": "Basic",
+   "feedback_items": 39,
+   "avg_sentiment": -0.11025641025641025,
+   "summary": "Sentiment for the Basic plan skewed slightly negative this week (39 items; avg sentiment -0.11), driven primarily by billing/value concerns and the ad experience. Users reported duplicate charges, heavy/repetitive ads, peak-hour playback issues (including live lag), device/casting instability, and slower support; some also noted a thinner film slate and unexpected removals.",
+   "top_issues_text": "Billing/value: duplicate charges and price increases without added value; Premium upsell seen as too expensive; Ads: too many ads, same creative repeating up to 3x per episode, and poorly timed mid-rolls that interrupt films; Playback: evening buffering/low resolution, LS-504 errors, and live-event lag of ~1 minute; program audio quieter than ads and some subtitle sync issues; Device/app stability: casting to TV fails about half the time, TV app home screen freezes, downloads page crashes, frequent logouts; Customer support: slow email responses (up to 3 days) and unresolved chat interactions; Content/library and UX: fewer new films and unannounced removals; home page over-indexes kids content for non-kids viewers"
+  },
+  {
+   "week_start": "2026-11-02",
+   "segment_key": "Premium",
+   "feedback_items": 15,
+   "avg_sentiment": 0.14333333333333337,
+   "summary": "Premium plan feedback was slightly positive overall (avg sentiment 0.143) with 13% negative, but recurring stability and reliability pain points stood out. Users praised HDR quality, fast startup, and the content library, yet reported TV app freezes, live event crashes at kick-off, casting failures, playback stalls, out-of-sync subtitles, and frustrating/repetitive ads.",
+   "top_issues_text": "App stability problems: TV app freezes on home screen and playback freezes; Live events reliability: live stream crashed at kick-off (reported repeatedly, including post-update); Device compatibility: casting to TV fails frequently; issues on older smart TVs; Ads experience: same advert repeats; ad breaks interrupt films; Subtitles out of sync on some titles"
+  }
+ ],
+ "recommendations_sample": [
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Basic",
+   "date_key": 20261109,
+   "action": "Enforce strict ad frequency caps (e.g., limit a single creative to max 2 impressions per episode/hour), expand creative rotation, and block back-to-back identical ads on Basic.",
+   "owner_team": "Ad Sales",
+   "priority": "high",
+   "rationale": "14 ad-related mentions with repeated reports of the same advert playing three times in one episode; reducing repetition will immediately lower perceived ad annoyance."
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Premium",
+   "date_key": 20261109,
+   "action": "Mitigate evening bitrate drops and stutter by rebalancing CDN traffic, tuning ABR ladders for peak hours, and adding proactive congestion monitoring/alerts.",
+   "owner_team": "Platform Engineering",
+   "priority": "high",
+   "rationale": "Streaming quality issues were the most frequent complaint and directly impact perceived Premium value during peak viewing."
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Standard",
+   "date_key": 20261109,
+   "action": "Stabilize playback on Standard plan: analyze stall/freeze logs, tune ABR, verify CDN routing, and hotfix player freezes during scenes.",
+   "owner_team": "Platform Engineering",
+   "priority": "high",
+   "rationale": "Users report \u201cpicture buffers every few minutes,\u201d \u201cvideo stutters,\u201d and \u201cplayback freezes during important scenes.\u201d"
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Premium",
+   "date_key": 20261109,
+   "action": "Rework ad break insertion rules to avoid mid-scene interruptions (favor scene/act boundaries and cap back-to-back pods).",
+   "owner_team": "Product",
+   "priority": "high",
+   "rationale": "Multiple users cited ads interrupting films at the worst moments, driving dissatisfaction even among Premium viewers discussing ad experiences."
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Basic",
+   "date_key": 20261109,
+   "action": "Investigate and patch the duplicate-charge path; deploy automatic detection/refund for duplicate transactions and add an in\u2011app alert to affected Basic users.",
+   "owner_team": "Platform Engineering",
+   "priority": "high",
+   "rationale": "Multiple explicit \u201ccharged twice this month\u201d reports indicate a billing defect that erodes trust and can drive churn if not resolved quickly."
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Premium",
+   "date_key": 20261109,
+   "action": "Enforce ad loudness normalization to platform standards and reject non-compliant creatives; audit top ad partners.",
+   "owner_team": "Ad Sales",
+   "priority": "medium",
+   "rationale": "Users reported content being quieter than adverts, indicating inconsistent ad loudness that breaks immersion and triggers complaints."
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Standard",
+   "date_key": 20261109,
+   "action": "Fix app stability and device compatibility on older smart TVs and casting: reproduce home-screen freeze, add watchdog/retry, and patch casting reliability.",
+   "owner_team": "Platform Engineering",
+   "priority": "high",
+   "rationale": "\u201cApp does not work properly on older smart TV,\u201d \u201ccasting to TV fails half the time,\u201d \u201cApp freezes on the home screen,\u201d and \u201cMust restart the app.\u201d"
+  },
+  {
+   "week_start": "2026-11-09",
+   "segment_key": "Premium",
+   "date_key": 20261109,
+   "action": "Audit and correct subtitle timing on affected titles; add automated QA checks for subtitle/audio sync in ingest.",
+   "owner_team": "Content",
+   "priority": "medium",
+   "rationale": "Subtitle out-of-sync and audio balance issues were repeatedly mentioned under subtitles/audio and are fixable with targeted content updates and QA."
+  }
+ ]
+}

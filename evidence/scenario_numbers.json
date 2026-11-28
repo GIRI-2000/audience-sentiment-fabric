@@ -1,0 +1,14 @@
+{
+ "ai_exceptions": {
+  "summary": "18 items failed under a simulated outage, logged to ai_exceptions, recovered on re-run",
+  "count": 18
+ },
+ "idempotency": {
+  "summary": "re-running B02 left 41 of 50 tables unchanged; only AI outputs and ops logs grew",
+  "same": 41,
+  "total": 50
+ },
+ "failure": {
+  "summary": "bad DQ config -> Failed, failing stage logged and alert raised; restored config and re-ran the same batch -> Completed"
+ }
+}
