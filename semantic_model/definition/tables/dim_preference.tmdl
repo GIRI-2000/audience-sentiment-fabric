@@ -1,0 +1,46 @@
+table dim_preference
+	lineageTag: ecf43f23-34ba-5f22-876f-53acd5fb2a21
+	sourceLineageTag: [dbo].[dim_preference]
+
+	column preference_code
+		dataType: string
+		lineageTag: 03aa2bcb-587a-5c8c-975f-fae70a8b6182
+		sourceLineageTag: preference_code
+		summarizeBy: none
+		sourceColumn: preference_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column preference_name
+		dataType: string
+		lineageTag: c482030b-e18a-5ac9-bad2-33f88d3caf70
+		sourceLineageTag: preference_name
+		summarizeBy: none
+		sourceColumn: preference_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column preference_group
+		dataType: string
+		lineageTag: 66ec36c3-f44c-56b6-967e-766fa76909de
+		sourceLineageTag: preference_group
+		summarizeBy: none
+		sourceColumn: preference_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column keywords
+		dataType: string
+		lineageTag: e9b25ec5-e01b-5c17-b64a-73802705b2a1
+		sourceLineageTag: keywords
+		summarizeBy: none
+		sourceColumn: keywords
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_preference = entity
+		mode: directLake
+		source
+			entityName: dim_preference
+			schemaName: dbo
+			expressionSource: DatabaseQuery

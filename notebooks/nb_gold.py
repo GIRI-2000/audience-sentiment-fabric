@@ -148,6 +148,32 @@ with stage(batch_id, NB, "fact_feedback_sentiment") as st:
     st["rows"] = f.count()
     log_recon(batch_id, "feedback", "gold", "rows", st["rows"])
 
+# %% [markdown]
+# ## Preference taxonomy: free-text preferences -> fixed categories (dim_preference + bridge)
+
+# %%
+with stage(batch_id, NB, "preference_taxonomy") as st:
+    ptax = [r.asDict() for r in read("bronze", "cfg_preference_taxonomy").collect()]
+    for r in ptax:
+        r["keywords"] = json.loads(r["keywords"]) if isinstance(r["keywords"], str) else r["keywords"]
+    dim_pref = spark.createDataFrame([(r["preference_code"], r["preference_name"], r["preference_group"], ", ".join(r["keywords"]))
+                                      for r in ptax] + [("other", "Other / unmapped", "Other", "")],
+                                     "preference_code string, preference_name string, preference_group string, keywords string")
+    write(dim_pref, "gold", "dim_preference")
+    map_udf = F.udf(lambda txt: normalize_preference(txt, ptax), T.StringType())
+    fp = (read("silver", "slv_feedback_enriched")
+          .select("item_id", "item_date", "sentiment", F.explode("preferences").alias("preference_text"))
+          .where(F.length(F.trim("preference_text")) > 0)
+          .withColumn("preference_code", map_udf("preference_text"))
+          .withColumn("date_key", date_key("item_date")))
+    fp = fp.join(read("gold", "fact_feedback_sentiment").select("item_id", "segment_key"), "item_id", "left")
+    write(fp, "gold", "fact_feedback_preference")
+    total, other = fp.count(), fp.where("preference_code = 'other'").count()
+    log_recon(batch_id, "feedback", "gold", "preferences_total", total)
+    log_recon(batch_id, "feedback", "gold", "preferences_unmapped", other)
+    st["rows"] = total
+    st["message"] = f"preferences={total} mapped={total - other} unmapped={other}"
+
 # %%
 with stage(batch_id, NB, "fact_survey_response") as st:
     s = with_sk(read("silver", "slv_survey"), "survey_date")

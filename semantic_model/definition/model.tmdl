@@ -17,6 +17,8 @@ ref table fact_platform_usage
 ref table fact_feedback_sentiment
 ref table fact_feedback_topic
 ref table fact_survey_response
+ref table dim_preference
+ref table fact_feedback_preference
 ref table agg_viewer_satisfaction
 ref table agg_sentiment_trend_segment
 ref table agg_recurring_concerns

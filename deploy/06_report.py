@@ -114,10 +114,12 @@ pages.append(("Sentiment trend by segment", [
 ]))
 pages.append(("Drivers & complaints", [
     textbox(20, 5, 900, 40, "Experience drivers, complaints and recurring concerns"),
-    visual("tableEx", 20, 55, 620, 260, {"Values": [C("agg_recurring_concerns", "topic_name"), A("agg_recurring_concerns", "negative_mentions_total"),
+    visual("clusteredBarChart", 440, 55, 400, 260, {"Category": [C("dim_preference", "preference_name")], "Y": [M("fact_feedback_preference", "Preference Mentions")]},
+           "Viewer preferences (normalised taxonomy)"),
+    visual("tableEx", 20, 55, 410, 260, {"Values": [C("agg_recurring_concerns", "topic_name"), A("agg_recurring_concerns", "negative_mentions_total"),
                                                    A("agg_recurring_concerns", "weeks_present_last4"), C("agg_recurring_concerns", "trend"),
                                                    C("agg_recurring_concerns", "is_recurring")]}, "Recurring concerns (auto-detected)"),
-    visual("tableEx", 660, 55, 600, 260, {"Values": [C("agg_segment_recommendations", "priority"), C("agg_segment_recommendations", "owner_team"),
+    visual("tableEx", 860, 55, 400, 260, {"Values": [C("agg_segment_recommendations", "priority"), C("agg_segment_recommendations", "owner_team"),
                                                     C("agg_segment_recommendations", "segment_key"), C("agg_segment_recommendations", "action")]},
            "AI recommendations"),
     visual("tableEx", 20, 330, 1240, 375, {"Values": [C(FS, "item_date"), C(FS, "doc_type"), C(FS, "sentiment"), A(FS, "sentiment_score", 1),

@@ -1,0 +1,12 @@
+[
+  {"preference_code": "picture_quality", "preference_name": "Picture quality (4K / HDR)", "preference_group": "Platform", "keywords": ["4k", "hdr", "picture", "resolution", "image quality", "video quality", "quality"], "priority": 10},
+  {"preference_code": "reliable_playback", "preference_name": "Reliable, fast playback", "preference_group": "Platform", "keywords": ["stable", "stability", "no crash", "fast", "instant", "smooth", "never buffer", "reliable", "login"], "priority": 20},
+  {"preference_code": "multi_device", "preference_name": "Works on all my devices", "preference_group": "Platform", "keywords": ["device", "devices", "cast", "casting", "tv app", "smart tv", "mobile", "tablet"], "priority": 30},
+  {"preference_code": "live_sports", "preference_name": "Live sport and events", "preference_group": "Content", "keywords": ["live", "football", "match", "sport", "kick-off"], "priority": 40},
+  {"preference_code": "original_new_content", "preference_name": "Originals and new content", "preference_group": "Content", "keywords": ["original", "new", "documentar", "film", "series", "catalogue", "library", "show"], "priority": 50},
+  {"preference_code": "personalised_recommendations", "preference_name": "Personalised recommendations", "preference_group": "Content", "keywords": ["recommend", "personalis", "personaliz", "suggest", "rows"], "priority": 60},
+  {"preference_code": "subtitles_audio", "preference_name": "Subtitles and sound", "preference_group": "Content", "keywords": ["subtitle", "caption", "audio", "sound", "surround"], "priority": 70},
+  {"preference_code": "fewer_ads", "preference_name": "Fewer, shorter ads", "preference_group": "Commercial", "keywords": ["advert", " ad ", "ads", "commercial", "ad-free", "ad free"], "priority": 5},
+  {"preference_code": "fair_price", "preference_name": "Fair price and clear billing", "preference_group": "Commercial", "keywords": ["price", "pricing", "value", "cheap", "billing", "bill", "cost", "charge"], "priority": 15},
+  {"preference_code": "helpful_support", "preference_name": "Helpful customer support", "preference_group": "Service", "keywords": ["support", "agent", "customer service", "help"], "priority": 25}
+]

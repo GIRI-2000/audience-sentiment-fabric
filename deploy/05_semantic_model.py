@@ -7,10 +7,8 @@ import json
 import pathlib
 import uuid
 
-import pyarrow as pa
-
 import fabric as f
-from peek import read_table
+from peek import read_schema
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 cfg_path = ROOT / "config" / "environment.json"
@@ -20,7 +18,7 @@ OUT = ROOT / "semantic_model" / "definition"
 
 TABLES = ["dim_date", "dim_subscriber", "dim_content", "dim_platform_device", "dim_topic", "dim_segment",
           "fact_viewing_activity", "fact_platform_usage", "fact_feedback_sentiment", "fact_feedback_topic",
-          "fact_survey_response", "agg_viewer_satisfaction", "agg_sentiment_trend_segment", "agg_recurring_concerns",
+          "fact_survey_response", "dim_preference", "fact_feedback_preference", "agg_viewer_satisfaction", "agg_sentiment_trend_segment", "agg_recurring_concerns",
           "agg_subscriber_experience", "agg_segment_insights", "agg_segment_recommendations",
           "ops_run_log", "ops_recon_log", "ops_dq_results", "ops_alerts"]
 
@@ -53,6 +51,9 @@ RELATIONSHIPS = [
     ("agg_segment_recommendations", "date_key", "dim_date", "date_key"),
     ("agg_segment_recommendations", "segment_key", "dim_segment", "segment_key"),
     ("agg_recurring_concerns", "topic_code", "dim_topic", "topic_code"),
+    ("fact_feedback_preference", "preference_code", "dim_preference", "preference_code"),
+    ("fact_feedback_preference", "date_key", "dim_date", "date_key"),
+    ("fact_feedback_preference", "segment_key", "dim_segment", "segment_key"),
 ]
 
 MEASURES = {
@@ -88,6 +89,10 @@ MEASURES = {
         ("Topic Mentions", "COUNTROWS(fact_feedback_topic)", "#,0"),
         ("Negative Topic Mentions", "SUM(fact_feedback_topic[is_negative])", "#,0"),
     ],
+    "fact_feedback_preference": [
+        ("Preference Mentions", "COUNTROWS(fact_feedback_preference)", "#,0"),
+        ("% Preferences Mapped", "DIVIDE(CALCULATE(COUNTROWS(fact_feedback_preference), fact_feedback_preference[preference_code] <> \"other\"), COUNTROWS(fact_feedback_preference))", "0.0%"),
+    ],
     "fact_survey_response": [
         ("Survey Responses", "COUNTROWS(fact_survey_response)", "#,0"),
         ("Avg CSAT", "AVERAGE(fact_survey_response[csat_score])", "0.00"),
@@ -111,17 +116,19 @@ MEASURES = {
 
 
 def tmdl_type(t):
-    if pa.types.is_integer(t):
+    if not isinstance(t, str):
+        return None  # arrays / structs / maps are not supported in Direct Lake
+    if t in ("integer", "long", "short", "byte"):
         return "int64"
-    if pa.types.is_floating(t) or pa.types.is_decimal(t):
+    if t in ("double", "float") or t.startswith("decimal"):
         return "double"
-    if pa.types.is_boolean(t):
+    if t == "boolean":
         return "boolean"
-    if pa.types.is_date(t) or pa.types.is_timestamp(t):
+    if t in ("date", "timestamp", "timestamp_ntz"):
         return "dateTime"
-    if pa.types.is_string(t) or pa.types.is_large_string(t):
+    if t == "string":
         return "string"
-    return None  # arrays / structs are not supported in Direct Lake
+    return None
 
 
 def q(name):
@@ -133,14 +140,14 @@ def table_tmdl(name, schema):
     for mname, expr, fmt in MEASURES.get(name, []):
         lines += [f"\tmeasure {q(mname)} = {expr}", f"\t\tformatString: {fmt}",
                   f"\t\tlineageTag: {uuid.uuid5(uuid.NAMESPACE_URL, name + mname)}", ""]
-    for field in schema:
-        dt = tmdl_type(field.type)
+    for fname, ftype in schema:
+        dt = tmdl_type(ftype)
         if dt is None:
             continue
-        summ = "sum" if dt in ("int64", "double") and not field.name.endswith(("_key", "_sk", "_id")) else "none"
-        lines += [f"\tcolumn {q(field.name)}", f"\t\tdataType: {dt}",
-                  f"\t\tlineageTag: {uuid.uuid5(uuid.NAMESPACE_URL, name + '.' + field.name)}",
-                  f"\t\tsourceLineageTag: {field.name}", f"\t\tsummarizeBy: {summ}", f"\t\tsourceColumn: {field.name}"]
+        summ = "sum" if dt in ("int64", "double") and not fname.endswith(("_key", "_sk", "_id")) else "none"
+        lines += [f"\tcolumn {q(fname)}", f"\t\tdataType: {dt}",
+                  f"\t\tlineageTag: {uuid.uuid5(uuid.NAMESPACE_URL, name + '.' + fname)}",
+                  f"\t\tsourceLineageTag: {fname}", f"\t\tsummarizeBy: {summ}", f"\t\tsourceColumn: {fname}"]
         if dt == "dateTime":
             lines.append("\t\tformatString: yyyy-mm-dd")
         lines += ["", f"\t\tannotation SummarizationSetBy = Automatic", ""]
@@ -168,9 +175,9 @@ def main():
         "\tannotation PBI_IncludeFutureArtifacts = False\n")
     schemas = {}
     for t in TABLES:
-        tbl = read_table("gold", t)
-        schemas[t] = {fld.name for fld in tbl.schema}
-        parts[f"definition/tables/{t}.tmdl"] = table_tmdl(t, tbl.schema)
+        sch = read_schema("gold", t)
+        schemas[t] = {n for n, _ in sch}
+        parts[f"definition/tables/{t}.tmdl"] = table_tmdl(t, sch)
     rel = []
     for ft, fc, tt, tc in RELATIONSHIPS:
         assert fc in schemas[ft] and tc in schemas[tt], (ft, fc, tt, tc)

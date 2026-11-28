@@ -42,6 +42,21 @@ def read_table(layer, table):
     return pa.concat_tables(tables, promote_options="default") if tables else None
 
 
+def read_schema(layer, table):
+    """Column (name, spark_type) list from the latest Delta metaData action: no data files downloaded."""
+    lh = cfg["lakehouses"][f"lh_{layer}"]
+    base = f"{f.ONELAKE}/{cfg['workspace_id']}/{lh}/Tables/{table}"
+    listing = requests.get(f"{f.ONELAKE}/{cfg['workspace_id']}?resource=filesystem&recursive=false&directory={lh}/Tables/{table}/_delta_log",
+                           headers={"Authorization": f"Bearer {f.token('https://storage.azure.com')}"}).json()
+    commits = sorted((p["name"] for p in listing.get("paths", []) if p["name"].endswith(".json")), reverse=True)
+    for c in commits:
+        for line in _get(f"{base}/_delta_log/{c.split('/')[-1]}").decode().splitlines():
+            a = json.loads(line)
+            if "metaData" in a:
+                return [(fld["name"], fld["type"]) for fld in json.loads(a["metaData"]["schemaString"])["fields"]]
+    raise RuntimeError(f"no metaData found for {table}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("layer")

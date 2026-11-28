@@ -25,7 +25,7 @@ print("batch", batch_id)
 
 # %%
 with stage(batch_id, NB, "load_config") as st:
-    for name in ["cfg_sources", "cfg_dq_rules", "cfg_topic_taxonomy"]:
+    for name in ["cfg_sources", "cfg_dq_rules", "cfg_topic_taxonomy", "cfg_preference_taxonomy"]:
         rows = json.loads(notebookutils.fs.head(fpath("bronze", f"config/{name}.json"), 10_000_000))
         for r in rows:
             for k, v in list(r.items()):

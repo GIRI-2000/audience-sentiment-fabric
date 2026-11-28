@@ -1,0 +1,82 @@
+table fact_feedback_preference
+	lineageTag: a0521aeb-2d0b-56df-ba24-6eae5948d9a0
+	sourceLineageTag: [dbo].[fact_feedback_preference]
+
+	measure 'Preference Mentions' = COUNTROWS(fact_feedback_preference)
+		formatString: #,0
+		lineageTag: 0ff7698e-22a1-58b2-8025-05ce5d491460
+
+	measure '% Preferences Mapped' = DIVIDE(CALCULATE(COUNTROWS(fact_feedback_preference), fact_feedback_preference[preference_code] <> "other"), COUNTROWS(fact_feedback_preference))
+		formatString: 0.0%
+		lineageTag: e6fe30f2-d0d0-5da7-8b75-b0119b6c5d7f
+
+	column item_id
+		dataType: string
+		lineageTag: 1c370cfd-1715-5044-9e55-abf98960be2c
+		sourceLineageTag: item_id
+		summarizeBy: none
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_date
+		dataType: dateTime
+		lineageTag: e9c773a9-1bb9-51ef-859f-c15d56e64e7d
+		sourceLineageTag: item_date
+		summarizeBy: none
+		sourceColumn: item_date
+		formatString: yyyy-mm-dd
+
+		annotation SummarizationSetBy = Automatic
+
+	column sentiment
+		dataType: string
+		lineageTag: 3f529389-90f2-5b5d-b103-7bda13dd9653
+		sourceLineageTag: sentiment
+		summarizeBy: none
+		sourceColumn: sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column preference_text
+		dataType: string
+		lineageTag: f8823979-b912-5f80-907e-81e500c4e2bd
+		sourceLineageTag: preference_text
+		summarizeBy: none
+		sourceColumn: preference_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column preference_code
+		dataType: string
+		lineageTag: bcb9fc93-220f-55e1-a26e-f5580a9e6750
+		sourceLineageTag: preference_code
+		summarizeBy: none
+		sourceColumn: preference_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		lineageTag: 335fb715-2f35-5296-93d4-d38da72169e4
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_key
+		dataType: string
+		lineageTag: 728ccbbb-5332-579f-bc10-54d9f6557dbb
+		sourceLineageTag: segment_key
+		summarizeBy: none
+		sourceColumn: segment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_feedback_preference = entity
+		mode: directLake
+		source
+			entityName: fact_feedback_preference
+			schemaName: dbo
+			expressionSource: DatabaseQuery

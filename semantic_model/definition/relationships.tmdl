@@ -109,3 +109,15 @@ relationship e764f199-dfc3-5838-9ed5-4e072a1ee6f9
 relationship 021a7f26-cd37-51ed-9e7b-e3ec8863953f
 	fromColumn: agg_recurring_concerns.topic_code
 	toColumn: dim_topic.topic_code
+
+relationship 4facd155-5346-50b4-b625-7c485fdebabe
+	fromColumn: fact_feedback_preference.preference_code
+	toColumn: dim_preference.preference_code
+
+relationship 8b912bb1-61a8-5d8d-8e4b-883316ae3a0e
+	fromColumn: fact_feedback_preference.date_key
+	toColumn: dim_date.date_key
+
+relationship 4f676310-6037-5b96-bbcf-c669b8ef8cac
+	fromColumn: fact_feedback_preference.segment_key
+	toColumn: dim_segment.segment_key
