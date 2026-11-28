@@ -138,7 +138,17 @@ def apply_dq(df, table, batch_id):
     return df.where(~is_bad), df.where(is_bad)
 
 
-normalize_subscriber_id_udf = F.udf(normalize_subscriber_id, T.StringType())
+def table_version(dt):
+    return dt.history(1).select("version").first()[0]
+
+
+def merge_metrics(dt, version_before):
+    """operationMetrics of the MERGE just run; {} when it committed nothing (a no-op MERGE writes no new version)."""
+    h = dt.history(1).select("version", "operationMetrics").first()
+    return {} if h[0] == version_before else dict(h[1])
+
+
+normalize_subscriber_id_udf =F.udf(normalize_subscriber_id, T.StringType())
 content_hash_udf = F.udf(content_hash, T.StringType())
 
 

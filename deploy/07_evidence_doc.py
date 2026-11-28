@@ -25,8 +25,12 @@ def fetch(batch):
 
 
 def recon(ev, source, metric, layer=None):
-    return sum(r["row_count"] for r in ev["recon_log_this_batch"]
-               if r["source"] == source and r["metric"] == metric and (layer is None or r["layer"] == layer))
+    # a batch re-run logs the same metrics again: count identical rows once; cache hits = latest (max)
+    vals = {(r["layer"], r["row_count"]) for r in ev["recon_log_this_batch"]
+            if r["source"] == source and r["metric"] == metric and (layer is None or r["layer"] == layer)}
+    if metric == "cache_hits":
+        return max((v for _, v in vals), default=0)
+    return sum(v for _, v in vals)
 
 
 def table(rows, cols):

@@ -105,8 +105,9 @@ with stage(batch_id, NB, "viewing") as st:
     if not exists("silver", "slv_viewing"):
         write(good.limit(0), "silver", "slv_viewing")
     tgt = DeltaTable.forPath(spark, tpath("silver", "slv_viewing"))
+    v0 = table_version(tgt)
     tgt.alias("t").merge(good.alias("s"), "t.view_id = s.view_id").whenNotMatchedInsertAll().execute()
-    m = tgt.history(1).select("operationMetrics").first()[0]
+    m = merge_metrics(tgt, v0)
     delete_batch("silver", "quarantine_viewing", batch_id)
     write(bad, "silver", "quarantine_viewing", mode="append", merge_schema=True)
     log_recon(batch_id, "viewing", "bronze", "rows_in_batch", raw_rows)
@@ -142,13 +143,14 @@ with stage(batch_id, NB, "platform_events") as st:
     if not exists("silver", "slv_platform_events"):
         write(good.limit(0).withColumn("was_revised", F.lit(False)), "silver", "slv_platform_events")
     tgt = DeltaTable.forPath(spark, tpath("silver", "slv_platform_events"))
+    v0 = table_version(tgt)
     upd = {c: f"s.{c}" for c in good.columns}
     upd["was_revised"] = "true"
     ins = dict(upd, was_revised="false")
     (tgt.alias("t").merge(good.alias("s"), "t.event_id = s.event_id")
         .whenMatchedUpdate(condition="s.revision > t.revision", set=upd)
         .whenNotMatchedInsert(values=ins).execute())
-    m = tgt.history(1).select("operationMetrics").first()[0]
+    m = merge_metrics(tgt, v0)
     delete_batch("silver", "quarantine_events_dq", batch_id)
     write(bad, "silver", "quarantine_events_dq", mode="append", merge_schema=True)
     ins_n, upd_n = int(m.get("numTargetRowsInserted", 0)), int(m.get("numTargetRowsUpdated", 0))

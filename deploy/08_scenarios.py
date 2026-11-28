@@ -113,7 +113,10 @@ elif step == "notes":
     if fr:
         lines += ["**Bad configuration deployed (B03-FAIL).** A DQ rule with an invalid `rule_type` was uploaded to `lh_bronze/Files/config`. "
                   f"Pipeline status: **{fr['status']}**. Activity outcome:", "", "| Activity | Status |", "|---|---|"]
-        lines += [f"| {a} | {s} |" for a, s in fr["activities"]]
+        seen = {}
+        for a, s in fr["activities"]:
+            seen[a] = seen.get(a, 0) + 1
+            lines.append(f"| {a}{' (automatic retry, policy retry = 1)' if seen[a] > 1 else ''} | {s} |")
         lines += ["", "Failure rows in `ops_run_log`:", "", "| notebook | stage | status | message |", "|---|---|---|---|"]
         lines += [f"| {r['notebook']} | {r['stage']} | {r['status']} | {r['message'][:160].replace('|', '/').replace(chr(10), ' ')} |"
                   for r in state.get("fail_run_log", [])]
